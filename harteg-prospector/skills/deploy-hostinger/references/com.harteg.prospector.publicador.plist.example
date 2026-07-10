@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  EXEMPLO — NÃO INSTALADO. Este ficheiro tem a extensão ".plist.example" de
+  propósito e não está em ~/Library/LaunchAgents. Não foi carregado com
+  launchctl. Serve apenas de referência para uma fase futura, sujeita a
+  aprovação humana explícita — ver docs/macos-publicador.md.
+
+  Se um dia for ativado: copiar para
+  ~/Library/LaunchAgents/com.harteg.prospector.publicador.plist,
+  substituir /CAMINHO/ABSOLUTO/PARA/ pelo caminho real da pasta ligada,
+  e correr: launchctl load ~/Library/LaunchAgents/com.harteg.prospector.publicador.plist
+-->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.harteg.prospector.publicador</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/bash</string>
+        <string>/CAMINHO/ABSOLUTO/PARA/publicar-agora.sh</string>
+    </array>
+    <key>StartInterval</key>
+    <integer>60</integer>
+    <key>RunAtLoad</key>
+    <false/>
+    <key>StandardOutPath</key>
+    <string>/CAMINHO/ABSOLUTO/PARA/publicador-log.txt</string>
+    <key>StandardErrorPath</key>
+    <string>/CAMINHO/ABSOLUTO/PARA/publicador-log.txt</string>
+</dict>
+</plist>

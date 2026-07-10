@@ -32,6 +32,10 @@ Antes de acionar o utilizador, tenta publicar tu mesmo: `curl -sS --connect-time
 
 Se os métodos 1 e 2 falharem (ex.: curl.exe ausente no Windows do utilizador): Gestor de Ficheiros do hPanel pelo Claude in Chrome — o UTILIZADOR faz o login dele (nunca peças a palavra-passe no chat), tu navegas, crias as pastas e fazes upload pela interface.
 
+## Nota — macOS/Linux
+
+O Método 1 (publicador automático — `instalar-publicador.bat`, `publicador-oculto.vbs`, `publicar-agora.ps1`) depende de ferramentas exclusivas do Windows (`schtasks`, `wscript`). Em macOS/Linux, usa o Método 2 (FTP direto) ou o Método 3 (browser). Existe um plano técnico documentado para um publicador automático equivalente em macOS via `launchd` — ver `docs/macos-publicador.md` e `references/publicar-agora.sh` (atualmente só em modo dry-run; a ativação real depende de aprovação humana futura).
+
 ## Verificação (obrigatória, após qualquer método)
 
 1. Abre `https://[dominio]/[pastaBase]/[slug]/` e a capa `.../proposta.html` — confirma que carregam com o conteúdo certo.
