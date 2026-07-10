@@ -14,6 +14,21 @@ CONFIG = os.path.join(PASTA, 'prospector-config.json')
 def ler_config():
     try: return json.load(open(CONFIG, encoding='utf-8'))
     except Exception: return {}
+
+def obter_bloco_hostinger(cfg):
+    """Lê o bloco de hospedagem: primeiro a chave atual 'hostinger'; se não
+    existir, cai para a chave legada 'hostgator' (usada antes do rebrand para
+    Hostinger) apenas para LEITURA. Nunca escreve, migra ou apaga a chave
+    antiga automaticamente — isso ficaria a cargo do utilizador ao correr
+    /setup de novo, que grava sempre em 'hostinger'.
+    Devolve (dados, legado) em que 'legado' indica se os dados vieram da
+    chave antiga."""
+    if 'hostinger' in cfg:
+        return dict(cfg.get('hostinger') or {}), False
+    if 'hostgator' in cfg:
+        return dict(cfg.get('hostgator') or {}), True
+    return {}, False
+
 PORTA = 8765
 CAMPOS = ['slug','nome','nicho','cidade','nota','avaliacoes','email','telefone','whatsapp',
           'siteAntigo','motivo','status','urlNova','dataProposta','valor','obs',
@@ -62,9 +77,12 @@ class App(SimpleHTTPRequestHandler):
     def do_GET(self):
         if self.path.split('?')[0] == '/api/config':
             cfg = ler_config()
-            hg = dict(cfg.get('hostinger', {}))
+            hg, legado = obter_bloco_hostinger(cfg)
             hg['senhaDefinida'] = bool(hg.get('senha'))
             hg.pop('senha', None)  # a palavra-passe NUNCA sai do ficheiro
+            hg['configLegada'] = legado
+            if legado:
+                print('[aviso] prospector-config.json usa a chave antiga "hostgator" — corre /setup de novo para migrar para "hostinger".')
             return self._json(200, {'contratante': cfg.get('contratante', {}), 'hostinger': hg})
         if self.path.split('?')[0] == '/api/leads':
             c = conexao(); c.row_factory = sqlite3.Row
