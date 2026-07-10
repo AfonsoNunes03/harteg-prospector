@@ -1,0 +1,77 @@
+# Harteg Prospector — .gitignore
+# Protege credenciais, dados de clientes e artefactos gerados localmente
+# pelo plugin. Não ignora código, templates ou documentação necessários
+# ao funcionamento do plugin.
+
+# --- Variáveis de ambiente e segredos ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+id_rsa
+id_rsa.pub
+id_ed25519
+id_ed25519.pub
+*.ppk
+
+# --- Configuração local do plugin (contém credenciais FTP em texto simples) ---
+prospector-config.json
+**/prospector-config.json
+
+# --- Dados de leads e clientes gerados localmente ---
+prospector.db
+*.db
+*.sqlite
+*.sqlite3
+leads.md
+sites/
+dashboard.html
+comparar.html
+*.docx
+fila-publicacao*.txt
+fila-publicada-*.txt
+publicador-log.txt
+
+# --- Logs e ficheiros temporários ---
+*.log
+*.tmp
+*.temp
+*.bak
+*.orig
+*~
+
+# --- Caches Python ---
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+.venv/
+venv/
+
+# --- Node (não usado atualmente, mantido por precaução) ---
+node_modules/
+
+# --- Sistema macOS ---
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# --- Sistema Windows ---
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# --- Cópias de segurança locais ---
+*.backup
+backup/
+backups/
