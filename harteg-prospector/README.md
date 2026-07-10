@@ -1,0 +1,34 @@
+# Harteg Prospector
+
+Prospeção semiautomática de clientes com sites fracos: encontra, redesenha, publica e propõe.
+
+## O ciclo
+
+1. `/setup` — corre uma vez: assinatura, nichos padrão, dados do hPanel da Hostinger (com teste de publicação).
+2. `/prospectar [nicho] [cidade]` — procura no Google Maps negócios com nota ≥ 4.7 e site fraco, e gera `leads.md` com e-mail, motivo e ranking (padrão: 10 leads).
+3. `/redesenhar` — recria as páginas dos 5+ melhores leads com estética premium, mantendo o conteúdo, logótipo e paleta reais do cliente.
+4. `/editor [cliente]` — gera a versão editável no browser (textos e imagens) com exportação da página final.
+5. `/publicar [cliente|todos]` — publica em `dominio.com/clientes/[slug]/`, gera a página-capa de apresentação (antes/depois personalizado, `proposta.html`) e só conclui com HTTPS validado.
+6. `/proposta [cliente|todos]` — escreve o e-mail (rapport, sem preço), passa pela checklist anti-spam e cria o rascunho no Gmail com a página-capa como único link.
+7. `/respostas` — verifica no Gmail quem respondeu e atualiza o dashboard sozinho (dica: agenda a verificação diária).
+8. `/followup [cliente]` — 3+ dias sem resposta? Gera o follow-up gentil (1 por lead, nunca repete) já verificando quem já respondeu.
+9. `/contrato [cliente]` — cliente fechou negócio? Gera a minuta do contrato (pronta para PDF) com os dados do negócio e deixa o rascunho no Gmail.
+
+## Manual e publicação automática
+
+O pacote inclui `manual.html` — o manual completo do utilizador, copiado para a pasta no `/setup` e **atualizado a cada versão do plugin**. A publicação na Hostinger é automática: palavra-passe preenchida uma vez no `prospector-config.json` + `publicar-agora.bat` (2 cliques) quando a rede da sandbox não alcança o FTP — sem login no hPanel.
+
+## Dashboard local
+
+O plugin mantém um painel de controlo na tua pasta: `prospector.db` (base de dados SQLite) + `dashboard.html`. Duplo clique em `iniciar-dashboard.bat` (requer Python) abre o painel completo em http://localhost:8765 — kanban com drag & drop, edição, eliminação, funil, comparador antes/depois integrado, follow-ups, controlo de contratos (pendente/enviado/assinado) e painel financeiro (recebido, a receber e MRR das manutenções), tudo guardado na base de dados.
+
+## Requisitos
+
+- Extensão Claude in Chrome ligada (prospeção no Maps e fallback de deploy)
+- Conector do Gmail (rascunhos de proposta)
+- Pasta ligada no Cowork (armazena config, leads e sites)
+- Hospedagem Hostinger com acesso ao hPanel
+
+## Onde ficam os dados
+
+Tudo na pasta ligada: `prospector-config.json` (preferências e credenciais — a palavra-passe do hPanel fica em texto no teu computador), `leads.md` (pipeline) e `sites/[slug]/` (páginas criadas).

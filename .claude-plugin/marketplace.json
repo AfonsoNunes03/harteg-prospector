@@ -1,21 +1,21 @@
 {
-  "name": "arrecheneto-plugins",
+  "name": "harteg-plugins",
   "owner": {
-    "name": "Helio Arreche"
+    "name": "Afonso Nunes"
   },
   "metadata": {
-    "description": "Plugins de IA para negócios do Helio Arreche",
-    "version": "2.0.0"
+    "description": "Plugins de IA para negócios da Harteg",
+    "version": "1.0.0"
   },
   "plugins": [
     {
-      "name": "prospector-de-sites",
-      "source": "./prospector-de-sites",
-      "description": "Prospecção semi-automática com CRM local: encontra negócios bem avaliados com sites ruins no Google Maps, redesenha as páginas com estética premium (editor visual + comparador antes/depois), publica na HostGator sozinho (publicador automático + HTTPS), envia proposta anti-spam com página-capa personalizada via Gmail, faz follow-up, lê as respostas e gera contrato em Word travado — tudo administrado num dashboard local com kanban e financeiro. Comece pelo /setup.",
+      "name": "harteg-prospector",
+      "source": "./harteg-prospector",
+      "description": "Prospeção semiautomática com CRM local: encontra negócios bem avaliados com sites fracos no Google Maps, redesenha as páginas com estética premium (editor visual + comparador antes/depois), publica na Hostinger sozinho (publicador automático + HTTPS), envia proposta anti-spam com página-capa personalizada via Gmail, faz follow-up, lê as respostas e gera contrato em Word protegido — tudo gerido num dashboard local com kanban e financeiro. Comece pelo /setup.",
       "author": {
-        "name": "Helio Arreche"
+        "name": "Afonso Nunes"
       },
-      "keywords": ["prospeccao", "landing-page", "redesign", "hostgator", "google-maps", "gmail", "crm", "dashboard"]
+      "keywords": ["prospeção", "landing-page", "redesign", "hostinger", "google-maps", "gmail", "crm", "dashboard"]
     }
   ]
 }

@@ -1,0 +1,56 @@
+---
+name: dashboard-leads
+description: Esta skill deve ser usada para criar e ATUALIZAR o dashboard de leads — o painel de controlo local (SQLite + página web) onde o utilizador gere prospeções, sites, publicações e propostas. Aciona sempre que qualquer comando do plugin mudar dados de leads (/prospectar, /redesenhar, /publicar, /proposta), ou quando o utilizador disser "dashboard", "painel", "os meus leads", "controlo de clientes", "base de dados de leads".
+---
+
+# Dashboard de leads (SQLite + página local)
+
+Arquitetura na RAIZ da pasta ligada:
+
+- **`prospector.db`** — base de dados SQLite, a FONTE DA VERDADE dos leads.
+- **`dashboard-server.py` + `iniciar-dashboard.bat`** — mini-servidor local (Python padrão, sem dependências). O utilizador dá duplo clique no .bat → abre `http://localhost:8765` com o painel completo: editar, eliminar e arrastar cartões guarda diretamente na base de dados.
+- **`dashboard.html`** — a página do painel (gerada do template). Servida pelo servidor (modo base de dados) ou aberta por duplo clique (modo ficheiro: só leitura + edições presas ao browser). O emblema no topo indica o modo.
+
+## Setup (uma vez, no /setup ou na primeira utilização)
+
+1. Copia `references/dashboard-server.py` e `references/iniciar-dashboard.bat` desta skill para a raiz da pasta ligada.
+2. Cria o `prospector.db` com o esquema abaixo (via python3/sqlite3 no bash).
+3. Gera o `dashboard.html` a partir de `references/dashboard-template.html` substituindo `__DADOS__` pelo snapshot JSON.
+4. Diz ao utilizador: "duplo clique em `iniciar-dashboard.bat` abre o painel com a base de dados ligada" (requer Python instalado no Windows — se não tiver, o dashboard.html funciona em modo ficheiro).
+
+## Esquema da base de dados
+
+```sql
+CREATE TABLE IF NOT EXISTS leads(
+  slug TEXT PRIMARY KEY, nome TEXT, nicho TEXT, cidade TEXT, nota REAL, avaliacoes INTEGER,
+  email TEXT, telefone TEXT, whatsapp TEXT, siteAntigo TEXT, motivo TEXT,
+  status TEXT DEFAULT 'novo', urlNova TEXT, dataProposta TEXT, valor REAL, obs TEXT,
+  contratoStatus TEXT DEFAULT 'pendente', contratoEm TEXT, manutencao REAL, pago INTEGER DEFAULT 0,
+  docCliente TEXT, endCliente TEXT,
+  atualizado TEXT DEFAULT (datetime('now','localtime')));
+```
+
+Estados: `novo | redesenhado | publicado | proposta | respondeu | fechado | descartado`. `slug` é a chave.
+
+## Como os comandos atualizam (SEMPRE os 2 passos)
+
+1. **Upsert na base de dados** via bash (exemplo):
+```bash
+python3 - <<'EOF'
+import sqlite3
+c = sqlite3.connect('CAMINHO/prospector.db')
+c.execute("INSERT INTO leads (slug,nome,status,...) VALUES (?,?,?,...) ON CONFLICT(slug) DO UPDATE SET status=excluded.status, atualizado=datetime('now','localtime')", (...))
+c.commit()
+EOF
+```
+   - `/prospectar` → insere leads (`novo`) e descartados (`descartado`, motivo em `obs`). NUNCA sobrescreva um lead cujo estado já avançou.
+   - `/redesenhar` → `status='redesenhado'` · `/publicar` → `status='publicado'`, `urlNova` · `/proposta` → `status='proposta'`, `dataProposta`.
+   - Utilizador conta que respondeu/fechou negócio → `status='respondeu'|'fechado'`, `valor` (+ `manutencao` se houver mensalidade).
+   - `/contrato` → `contratoStatus='enviado'` + `contratoEm`. Cliente assinou → `contratoStatus='assinado'`. Pagamento recebido → `pago=1`.
+2. **Regenerar o snapshot**: lê todos os leads da base de dados e regrava `dashboard.html` do template com o JSON incorporado atualizado (`{"atualizado": "...", "leads": [...]}`) — é o fallback para quem abre sem servidor.
+
+Se a base de dados não existir ainda (utilizador antigo), cria-a e importa os leads do snapshot incorporado no `dashboard.html` atual antes do upsert. Respeita edições do utilizador: antes de regravar um lead, lê o registo atual da base de dados.
+
+## O que o painel faz sozinho (não reimplementar)
+
+Kanban drag & drop, edição em modal, eliminação, pesquisa, paginação automática, funil, follow-ups (proposta 4+ dias), receita fechada/potencial, vista Contratos (estado pendente/enviado/assinado + link do documento + pago) e vista Financeiro (recebido, a receber, MRR de manutenções, projeção a 12 meses) — tudo no template. O plugin só mantém a BASE DE DADOS correta e o snapshot atualizado.

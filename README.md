@@ -1,38 +1,38 @@
-# Prospector de Sites — Marketplace de plugins do Helio Arreche
+# Harteg Prospector — Marketplace de plugins da Harteg
 
-Plugin para Claude (Cowork / Claude Code) que roda o ciclo completo de prospecção e venda de sites:
+Plugin para Claude (Cowork / Claude Code) que corre o ciclo completo de prospeção e venda de sites:
 
-**Achou → Refez → Publicou → Ofertou.**
+**Encontrou → Refez → Publicou → Ofereceu.**
 
-1. `/prospectar` — varre o Google Maps atrás de negócios bem avaliados (nota ≥ 4.7) com site ruim e e-mail público, e salva os leads numa planilha do Google Sheets.
-2. `/redesenhar` — recria as páginas dos leads com estética premium: conteúdo real aprimorado, fotos e logo originais, seções novas relevantes. Gera junto o editor visual e o comparador antes/depois.
-3. `/editor` — edita textos e imagens da página direto no navegador e exporta a versão final.
-4. `/publicar` — sobe as páginas na sua hospedagem HostGator e devolve as URLs públicas.
-5. `/proposta` — escreve o e-mail de proposta (rapport real, sem preço) e cria o rascunho no seu Gmail.
-6. `/setup` — configura tudo uma única vez (assinatura, nichos, conexão com a HostGator).
+1. `/prospectar` — percorre o Google Maps à procura de negócios bem avaliados (nota ≥ 4.7) com site fraco e e-mail público, e guarda os leads numa folha de cálculo do Google Sheets.
+2. `/redesenhar` — recria as páginas dos leads com estética premium: conteúdo real melhorado, fotos e logótipo originais, secções novas relevantes. Gera também o editor visual e o comparador antes/depois.
+3. `/editor` — edita textos e imagens da página diretamente no browser e exporta a versão final.
+4. `/publicar` — publica as páginas na tua hospedagem Hostinger e devolve os URLs públicos.
+5. `/proposta` — escreve o e-mail de proposta (rapport real, sem preço) e cria o rascunho no teu Gmail.
+6. `/setup` — configura tudo uma única vez (assinatura, nichos, ligação à Hostinger).
 
 ## Como instalar
 
 No Claude Code:
 
 ```
-/plugin marketplace add ArrecheNeto/PROSPECTOR-DE-SITES
-/plugin install prospector-de-sites@arrecheneto-plugins
+/plugin marketplace add afonsonunes/harteg-prospector
+/plugin install harteg-prospector@harteg-plugins
 ```
 
-No Claude Cowork (desktop): Configurações → Plugins → Adicionar marketplace → cole a URL deste repositório → instale o **prospector-de-sites**.
+No Claude Cowork (desktop): Definições → Plugins → Adicionar marketplace → cola o URL deste repositório → instala o **harteg-prospector**.
 
 ## Requisitos
 
-- Claude Cowork (ou Claude Code) com extensão Claude in Chrome conectada
+- Claude Cowork (ou Claude Code) com a extensão Claude in Chrome ligada
 - Conector do Gmail e do Google Drive
-- Uma pasta conectada no Cowork (config, leads e sites ficam nela)
-- Hospedagem HostGator com acesso ao cPanel
+- Uma pasta ligada no Cowork (config, leads e sites ficam lá)
+- Hospedagem Hostinger com acesso ao hPanel
 
 ## Segurança
 
-A senha do cPanel nunca é digitada no chat: você preenche o campo `"senha"` no arquivo `prospector-config.json`, que fica somente no seu computador.
+A palavra-passe do hPanel nunca é escrita no chat: preenches o campo `"senha"` no ficheiro `prospector-config.json`, que fica apenas no teu computador.
 
 ---
 
-Criado por [Helio Arreche](https://github.com/ArrecheNeto) · Aprenda a usar no meu canal do YouTube
+Criado por [Afonso Nunes](https://github.com/afonsonunes)
