@@ -212,6 +212,8 @@ ALLOWLIST_TERMOS_ANTIGOS = {
     rel(os.path.join(PLUGIN, 'manual.html')),
     rel(os.path.join(pasta_skills, 'dashboard-leads', 'references', 'dashboard-server.py')),
     rel(os.path.join(pasta_skills, 'dashboard-leads', 'references', 'dashboard-template.html')),
+    rel(os.path.join(pasta_skills, 'deploy-hostinger', 'references', 'publicar-agora.sh')),
+    rel(os.path.join(RAIZ, 'docs', 'macos-publicador.md')),
     rel(os.path.abspath(__file__)),
 }
 
@@ -230,7 +232,7 @@ PADROES_ANTIGOS = [
 ]
 
 IGNORAR_DIRS = {'.git', 'node_modules', '__pycache__', 'sites'}
-EXT_TEXTO = {'.md', '.html', '.py', '.ps1', '.bat', '.vbs', '.json', '.txt', ''}
+EXT_TEXTO = {'.md', '.html', '.py', '.ps1', '.bat', '.vbs', '.sh', '.json', '.txt', ''}
 
 for pasta_atual, dirs, ficheiros in os.walk(RAIZ):
     dirs[:] = [d for d in dirs if d not in IGNORAR_DIRS]
