@@ -5,15 +5,62 @@ Uso: python3 gerar-docx.py dados.json saida.docx
 dados.json: mesmas chaves do contrato-template.html (NOME_CLIENTE, VALOR, ... ) +
   "MANUTENCAO": true/false e "VALOR_MANUTENCAO" quando houver.
 Campos que o CLIENTE preenche (regiões editáveis): NIF_CLIENTE, ENDERECO_CLIENTE (se vierem
-como "(preencher)"), data e assinatura do primeiro contratante."""
-import json, sys
-from docx import Document
-from docx.shared import Pt, Cm
-from docx.enum.text import WD_ALIGN_PARAGRAPH
-from docx.oxml import OxmlElement
-from docx.oxml.ns import qn
+como "(preencher)"), data e assinatura do primeiro contratante.
 
-d = json.load(open(sys.argv[1], encoding='utf-8'))
+Em caso de erro de validação, o script imprime uma mensagem legível em
+stderr (sem stacktrace nem dados sensíveis) e termina com exit code 1."""
+import json, sys, os
+
+CAMPOS_OBRIGATORIOS = [
+    'NOME_CLIENTE', 'NOME_PRESTADOR', 'NIF_PRESTADOR', 'ENDERECO_PRESTADOR',
+    'CIDADE_DISTRITO_CLIENTE', 'CIDADE_DISTRITO_PRESTADOR',
+    'URL_SITE_ANTIGO', 'URL_PUBLICADA', 'VALOR', 'VALOR_EXTENSO',
+    'FORMA_PAGAMENTO', 'PRAZO_ENTREGA', 'RODADAS_AJUSTES',
+    'TEXTO_HOSPEDAGEM', 'CIDADE_FORO', 'CIDADE_ASSINATURA',
+]
+# NIF_CLIENTE e ENDERECO_CLIENTE são opcionais: se vierem vazios/ausentes,
+# o documento gera uma região editável "(preencher)" para o cliente.
+
+
+def erro(msg):
+    print('ERRO: ' + msg, file=sys.stderr)
+    sys.exit(1)
+
+
+if len(sys.argv) != 3:
+    erro('uso: python3 gerar-docx.py dados.json saida.docx')
+
+caminho_dados, caminho_saida = sys.argv[1], sys.argv[2]
+
+if not os.path.isfile(caminho_dados):
+    erro('ficheiro de dados não encontrado: %s' % caminho_dados)
+
+try:
+    with open(caminho_dados, encoding='utf-8') as f_dados:
+        d = json.load(f_dados)
+except json.JSONDecodeError as e:
+    erro('%s não é um JSON válido (linha %d, coluna %d): %s' % (caminho_dados, e.lineno, e.colno, e.msg))
+except OSError:
+    erro('não foi possível ler o ficheiro de dados: %s' % caminho_dados)
+
+if not isinstance(d, dict):
+    erro('%s tem de conter um objeto JSON (chave: valor), não uma lista ou valor simples.' % caminho_dados)
+
+campos_em_falta = [c for c in CAMPOS_OBRIGATORIOS if not d.get(c)]
+if d.get('MANUTENCAO') and not d.get('VALOR_MANUTENCAO'):
+    campos_em_falta.append('VALOR_MANUTENCAO (obrigatório porque MANUTENCAO=true)')
+if campos_em_falta:
+    erro('faltam campos obrigatórios em %s: %s' % (caminho_dados, ', '.join(campos_em_falta)))
+
+try:
+    from docx import Document
+    from docx.shared import Pt, Cm
+    from docx.enum.text import WD_ALIGN_PARAGRAPH
+    from docx.oxml import OxmlElement
+    from docx.oxml.ns import qn
+except ImportError:
+    erro('dependência "python-docx" não está instalada. Corre: pip install python-docx --break-system-packages')
+
 PID = [100]
 
 def par(doc, texto='', bold=False, center=False, size=11, antes=6):
@@ -95,5 +142,9 @@ dp = OxmlElement('w:documentProtection')
 dp.set(qn('w:edit'), 'readOnly'); dp.set(qn('w:enforcement'), '1')
 doc.settings.element.append(dp)
 
-doc.save(sys.argv[2])
-print('docx gerado:', sys.argv[2])
+try:
+    doc.save(caminho_saida)
+except OSError:
+    erro('não foi possível gravar o ficheiro de saída: %s (confirma que a pasta existe)' % caminho_saida)
+
+print('docx gerado:', caminho_saida)
