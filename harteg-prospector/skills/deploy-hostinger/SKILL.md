@@ -11,6 +11,10 @@ Publicar páginas em `public_html/[pastaBase]/[slug]/` e garantir que o URL púb
 
 Tudo vem de `prospector-config.json` (bloco `hostinger`): `usuario`, `dominio`, `servidor`, `senha`, `pastaBase` (padrão `clientes`). **A palavra-passe vive SÓ nesse ficheiro, no computador do utilizador — nunca é escrita no chat, nunca é exibida em nenhuma saída, log ou comando mostrado ao utilizador.** Se a palavra-passe estiver vazia, orienta o utilizador: dashboard → separador Definições → Ligação Hostinger → colar a palavra-passe e guardar (ou editar o ficheiro à mão). Nunca pelo chat.
 
+## Aprovação humana obrigatória
+
+Esta skill nunca publica por iniciativa própria. Quem decide QUANDO publicar é o comando `/publicar`, que apresenta primeiro uma pré-visualização (domínio, pasta, slugs e ficheiros a enviar — nunca a palavra-passe) e só avança depois de o utilizador responder exatamente `PUBLICAR`. Se esta skill for invocada fora desse fluxo (ex.: teste de ligação do `/setup`), aplica a mesma regra: mostra o que vai ser feito e só publica depois de confirmação explícita — nunca infiras "sim" a partir do pedido inicial do utilizador.
+
 ## Método 1 — Publicador automático local (RECOMENDADO: instala uma vez, nunca mais clicas)
 
 A rede da sandbox do Cowork NÃO alcança FTP nem o hPanel — isto aplica-se a todos os utilizadores. A publicação corre na máquina do utilizador via um publicador instalado no agendador do Windows: a cada minuto verifica a fila e publica o que houver, escondido, lendo as credenciais do config. O utilizador instala UMA vez e o /publicar passa a 100% automático.

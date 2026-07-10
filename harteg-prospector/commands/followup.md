@@ -13,7 +13,20 @@ Gera follow-ups educados para propostas paradas, seguindo a skill `proposta-emai
    - Referência leve ao primeiro e-mail ("escrevi-te na semana passada sobre o site").
    - Pergunta única: "conseguiste ver a página que preparei?" + o mesmo link da capa (único link).
    - Sem preço, sem urgência, sem "última oportunidade". Passar pela checklist anti-spam da skill.
-4. Cria os rascunhos no Gmail (mesmo modo do config). **1 follow-up por lead, para sempre** — se não responder ao follow-up, o lead é marcado como frio manualmente pelo utilizador no dashboard.
+   - Nunca afirmar consentimento prévio ou que o lead pediu este contacto.
+
+## Aprovação humana obrigatória (BLOQUEANTE — antes de criar rascunho ou enviar seja o que for)
+
+Aplica exatamente a mesma regra do comando `/proposta`:
+
+1. Apresenta no chat o lote inteiro de follow-ups elegíveis, cada um com nome do lead, e-mail, assunto e corpo integral.
+2. Termina com: **"Confirmas o envio destes follow-ups? Responde PROPOR para continuar."**
+3. Só `PROPOR` autoriza avançar; qualquer outra resposta cancela. Aprovação parcial do lote (ex.: só um nome) é válida e restringe-se a esse follow-up.
+4. Nunca infiras a confirmação a partir do pedido inicial `/followup`.
+
+## Criação dos rascunhos (só depois da confirmação `PROPOR`)
+
+4. Cria os rascunhos no Gmail (mesmo modo do config — criar rascunho nunca envia por si só). **1 follow-up por lead, para sempre** — se não responder ao follow-up, o lead é marcado como frio manualmente pelo utilizador no dashboard.
 5. Regista em cada lead: `obs` += "Follow-up enviado em [data]" (na base de dados via API do dashboard se estiver a correr, senão diretamente no SQLite/`leads.md`).
 
 ## Saída

@@ -40,11 +40,16 @@ Revê o e-mail pronto contra CADA item; se falhar em qualquer um, reescreve ante
 - [ ] **Primeira linha 100% personalizada** (nome + facto real das avaliações) — filtros de spam e humanos reconhecem template genérico.
 - [ ] **Remetente = conta Gmail pessoal ativa do utilizador** (já tem SPF/DKIM da Google). Nunca sugerir envio em massa: os envios são 1 a 1, poucos por dia — padrão humano.
 
+## Aprovação humana obrigatória
+
+Esta skill nunca cria rascunhos nem envia e-mails por iniciativa própria. É sempre o comando (`/proposta` ou `/followup`) que apresenta o conteúdo completo (destinatário, assunto, corpo) no chat e espera a confirmação explícita `PROPOR` antes de qualquer ação no Gmail. Nunca inferir essa confirmação a partir do pedido inicial do utilizador, e nunca tratar múltiplos leads como um lote silencioso — o lote inteiro é sempre mostrado antes de qualquer aprovação.
+
 ## Envio
 
-- Modo **rascunho** (padrão): criar via conector do Gmail (`create_draft`) com destinatário, assunto e corpo prontos. Avisar o utilizador para rever antes de enviar.
-- Modo **enviar direto**: se o conector não suportar envio, abrir o Gmail web via Claude in Chrome, ou criar o rascunho e avisar.
+- Modo **rascunho** (padrão): criar via conector do Gmail (`create_draft`) com destinatário, assunto e corpo prontos, só depois da aprovação acima. Avisar o utilizador para rever antes de enviar — criar o rascunho não envia o e-mail.
+- Modo **enviar direto**: mesmo assim, só depois da aprovação `PROPOR`. Se o conector não suportar envio, abrir o Gmail web via Claude in Chrome, ou criar o rascunho e avisar.
 - Nunca enviar para lead sem e-mail confirmado; nesses casos, sugerir contacto via WhatsApp com a mesma mensagem adaptada.
+- Nunca afirmar, no e-mail ou em qualquer texto gerado, que o lead deu consentimento prévio ou solicitou o contacto — é sempre abordagem fria.
 
 ## Página-capa (o que o cliente vê ao clicar)
 
