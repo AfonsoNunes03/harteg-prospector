@@ -1,0 +1,18 @@
+# Harteg Prospector — normalização de fins de linha e tratamento de binários
+#
+# Todo o texto usa LF, incluindo os scripts Windows (.bat/.ps1/.vbs): cmd.exe,
+# PowerShell e cscript/wscript executam corretamente ficheiros com LF, e os
+# ficheiros deste repositório já estão guardados assim. Não forçamos CRLF
+# aqui para não gerar uma renormalização em massa desses ficheiros.
+
+* text=auto eol=lf
+
+# Binários gerados (não deveriam estar versionados, mas por segurança)
+*.docx binary
+*.db binary
+*.sqlite binary
+*.sqlite3 binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.pdf binary
