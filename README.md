@@ -16,7 +16,7 @@ Plugin para Claude (Cowork / Claude Code) que corre o ciclo completo de prospeç
 No Claude Code:
 
 ```
-/plugin marketplace add afonsonunes/harteg-prospector
+/plugin marketplace add AfonsoNunes03/harteg-prospector
 /plugin install harteg-prospector@harteg-plugins
 ```
 
@@ -33,6 +33,19 @@ No Claude Cowork (desktop): Definições → Plugins → Adicionar marketplace �
 
 A palavra-passe do hPanel nunca é escrita no chat: preenches o campo `"senha"` no ficheiro `prospector-config.json`, que fica apenas no teu computador.
 
+## Proveniência
+
+Harteg Prospector é uma adaptação mantida pela HARTEG, baseada no projeto original [Prospector de Sites](https://github.com/ArrecheNeto/PROSPECTOR-DE-SITES), criado por Helio Arreche / ArrecheNeto.
+
+Principais adaptações realizadas nesta versão:
+
+- rebrand para Harteg Prospector;
+- tradução do conteúdo de português do Brasil para português europeu;
+- adaptação da hospedagem de HostGator para Hostinger;
+- adaptação do enquadramento fiscal e de dados pessoais do contexto brasileiro para o contexto português (NIF, euro, formato de contacto português).
+
+Esta nota não constitui uma declaração de licenciamento para exploração comercial; a posição de licenciamento do projeto está em avaliação.
+
 ---
 
-Criado por [Afonso Nunes](https://github.com/afonsonunes)
+Criado por [Afonso Nunes](https://github.com/AfonsoNunes03)

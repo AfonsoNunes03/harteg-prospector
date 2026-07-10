@@ -32,3 +32,16 @@ O plugin mantém um painel de controlo na tua pasta: `prospector.db` (base de da
 ## Onde ficam os dados
 
 Tudo na pasta ligada: `prospector-config.json` (preferências e credenciais — a palavra-passe do hPanel fica em texto no teu computador), `leads.md` (pipeline) e `sites/[slug]/` (páginas criadas).
+
+## Proveniência
+
+Harteg Prospector é uma adaptação mantida pela HARTEG, baseada no projeto original [Prospector de Sites](https://github.com/ArrecheNeto/PROSPECTOR-DE-SITES), criado por Helio Arreche / ArrecheNeto.
+
+Principais adaptações realizadas nesta versão:
+
+- rebrand para Harteg Prospector;
+- tradução do conteúdo de português do Brasil para português europeu;
+- adaptação da hospedagem de HostGator para Hostinger;
+- adaptação do enquadramento fiscal e de dados pessoais do contexto brasileiro para o contexto português (NIF, euro, formato de contacto português).
+
+Esta nota não constitui uma declaração de licenciamento para exploração comercial; a posição de licenciamento do projeto está em avaliação.
