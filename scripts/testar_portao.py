@@ -60,6 +60,19 @@ verifica('outreach_strategy=DEMO_FIRST com human_approved=true: autorizado',
 verifica('human_override=true: autorizado mesmo sem mais nada',
           portao.avaliar_portao({'human_override': True})['autorizado'] is True)
 
+# --- Fase 2: production_approved autoriza (via chamada CLIENTE_AUTORIZOU_SITE ou modal "Autorizar produção") ---
+verifica('production_approved=True (bool): autorizado',
+          portao.avaliar_portao({'production_approved': True})['autorizado'] is True)
+verifica('production_approved=1 (int, formato SQLite): autorizado',
+          portao.avaliar_portao({'production_approved': 1})['autorizado'] is True)
+verifica('production_approved=0: continua bloqueado (não é um "sempre true")',
+          portao.avaliar_portao({'production_approved': 0})['autorizado'] is False)
+verifica('production_approved=True autoriza independentemente de outros campos hostis',
+          portao.avaliar_portao({'production_approved': True, 'interest_status': 'SEM_INTERESSE',
+                                  'outreach_strategy': 'HUMAN_REVIEW'})['autorizado'] is True)
+verifica('production_approved ausente (lead antigo, coluna nova): não quebra, só não autoriza sozinho',
+          portao.avaliar_portao({'nome': 'Lead Antigo'})['autorizado'] is False)
+
 # --- opportunity_score alto sozinho, sem mais nada, NUNCA autoriza (regra de ouro) ---
 verifica('opportunity_score alto sozinho não é um campo considerado pelo portão (só outreach_strategy+human_approved contam)',
           portao.avaliar_portao({'opportunity_score': 100})['autorizado'] is False)

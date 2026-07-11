@@ -134,7 +134,7 @@ def atualizar_catalogo_localidade(nome):
     _gravar_json(LOCALIDADES_LOCAL, overlay)
 
 PORTA = 8765
-SCHEMA_VERSAO = 3  # v1 = schema original; v2 = MVP Comercial 1; v3 = Fase 1 Fundação (concelho/distrito, dedup, tabela sites)
+SCHEMA_VERSAO = 4  # v1 = schema original; v2 = MVP Comercial 1; v3 = Fase 1 Fundação; v4 = Fase 2 Geração de sites via Kanban
 
 # Colunas do MVP Comercial 1 — "campos equivalentes a" da secção 17 do briefing.
 # 'atualizado' (já existente) cumpre o papel de updated_at; created_at é novo.
@@ -180,14 +180,44 @@ COLUNAS_FASE1 = [
     ('dedup_reviewed', 'INTEGER DEFAULT 0'),
 ]
 
+# Colunas da Fase 2 — Geração de sites via Kanban. `production_approved` é a segunda
+# via de autorização do portão (a par de demo_approved/concept_approved/interest_status/
+# outreach_strategy+human_approved/human_override já existentes) — ver
+# skills/portao-producao/references/portao_producao.py.
+COLUNAS_FASE2_LEADS = [
+    ('production_approved', 'INTEGER DEFAULT 0'), ('approval_source', 'TEXT'),
+    ('approval_date', 'TEXT'), ('approval_notes', 'TEXT'), ('approved_by', 'TEXT'),
+]
+
+# Colunas novas na tabela `sites` (Fase 1) para suportar o ciclo de vida completo do
+# pedido de geração: auditoria (2 campos que /auditar-site já calculava mas nunca
+# persistia em lado nenhum), validação responsiva manual (sem ferramentas automáticas —
+# ver skill dashboard-leads/SKILL.md), e o comando exato mostrado/copiado no dashboard.
+COLUNAS_FASE2_SITES = [
+    ('accessibility_score', 'INTEGER'), ('performance_score', 'INTEGER'), ('audit_date', 'TEXT'),
+    ('desktop_validated', 'INTEGER DEFAULT 0'), ('tablet_validated', 'INTEGER DEFAULT 0'), ('mobile_validated', 'INTEGER DEFAULT 0'),
+    ('responsive_status', 'TEXT'), ('responsive_notes', 'TEXT'), ('responsive_validated_at', 'TEXT'),
+    ('desktop_notes', 'TEXT'), ('tablet_notes', 'TEXT'), ('mobile_notes', 'TEXT'),
+    ('request_command', 'TEXT'), ('noindex_confirmed', 'INTEGER DEFAULT 0'),
+]
+
 CAMPOS = ['slug','nome','nicho','cidade','nota','avaliacoes','email','telefone','whatsapp',
           'siteAntigo','motivo','status','urlNova','dataProposta','valor','obs',
           'contratoStatus','contratoEm','manutencao','pago','docCliente','endCliente'
-          ] + [c for c, _ in COLUNAS_MVP1] + [c for c, _ in COLUNAS_FASE1]
+          ] + [c for c, _ in COLUNAS_MVP1] + [c for c, _ in COLUNAS_FASE1] + [c for c, _ in COLUNAS_FASE2_LEADS]
+
+# Colunas da tabela `sites` que podem ser atualizadas via PUT /api/sites/<id> — tudo
+# exceto site_id/lead_id (chaves, nunca mudam depois de criadas) e created_at.
+SITES_CAMPOS = [
+    'client_name', 'niche', 'city', 'municipality', 'district', 'site_origin',
+    'original_site_url', 'original_snapshot_path', 'current_site_path', 'preview_path',
+    'editor_path', 'comparison_path', 'status', 'audit_status', 'seo_score', 'aeo_score',
+    'geo_score', 'factuality_score',
+] + [c for c, _ in COLUNAS_FASE2_SITES]
 
 
-def colunas_existentes(c):
-    return {linha[1] for linha in c.execute('PRAGMA table_info(leads)').fetchall()}
+def colunas_existentes(c, tabela='leads'):
+    return {linha[1] for linha in c.execute('PRAGMA table_info(%s)' % tabela).fetchall()}
 
 
 def fazer_backup(caminho):
@@ -210,20 +240,45 @@ def conexao():
         atualizado TEXT DEFAULT (datetime('now','localtime')))''')
     c.execute('CREATE TABLE IF NOT EXISTS schema_info(versao INTEGER NOT NULL)')
 
-    existentes = colunas_existentes(c)
-    precisa_migrar_mvp1 = any(col not in existentes for col, _ in COLUNAS_MVP1)
-    precisa_migrar_fase1 = any(col not in existentes for col, _ in COLUNAS_FASE1)
-    if (precisa_migrar_mvp1 or precisa_migrar_fase1) and ja_existia:
+    # Tabela de sites (Fase 1) — separada de `leads`, ligada por lead_id (= leads.slug,
+    # referência lógica, sem PRAGMA foreign_keys — o resto do schema também não usa FK
+    # enforcement). site_origin: 'NEW_SITE' | 'REDESIGN' | 'CONCEPT'. status/site_origin
+    # ficam sem CHECK de propósito (permitiu à Fase 2 introduzir 'PENDING_GERACAO',
+    # 'GERADO', etc. sem nova migração de schema — só colunas novas, nunca um CHECK).
+    # Criada aqui, antes do cálculo das flags de migração, porque colunas_existentes()
+    # precisa de encontrar a tabela já criada para poder inspecionar as suas colunas.
+    c.execute('''CREATE TABLE IF NOT EXISTS sites(
+        site_id INTEGER PRIMARY KEY AUTOINCREMENT,
+        lead_id TEXT NOT NULL,
+        client_name TEXT, niche TEXT, city TEXT, municipality TEXT, district TEXT,
+        site_origin TEXT NOT NULL,
+        original_site_url TEXT, original_snapshot_path TEXT, current_site_path TEXT,
+        preview_path TEXT, editor_path TEXT, comparison_path TEXT,
+        status TEXT NOT NULL DEFAULT 'DRAFT',
+        audit_status TEXT, seo_score INTEGER, aeo_score INTEGER, geo_score INTEGER, factuality_score INTEGER,
+        created_at TEXT NOT NULL DEFAULT (datetime('now','localtime')), updated_at TEXT)''')
+
+    existentes_leads = colunas_existentes(c, 'leads')
+    existentes_sites = colunas_existentes(c, 'sites')
+    precisa_migrar_mvp1 = any(col not in existentes_leads for col, _ in COLUNAS_MVP1)
+    precisa_migrar_fase1 = any(col not in existentes_leads for col, _ in COLUNAS_FASE1)
+    precisa_migrar_fase2_leads = any(col not in existentes_leads for col, _ in COLUNAS_FASE2_LEADS)
+    precisa_migrar_fase2_sites = any(col not in existentes_sites for col, _ in COLUNAS_FASE2_SITES)
+    if (precisa_migrar_mvp1 or precisa_migrar_fase1 or precisa_migrar_fase2_leads or precisa_migrar_fase2_sites) and ja_existia:
         # backup antes de qualquer ALTER TABLE — reversível: basta repor este ficheiro.
-        # uma única cópia mesmo que as duas migrações disparem na mesma execução.
+        # uma única cópia mesmo que várias migrações disparem na mesma execução.
         c.close()
         fazer_backup(DB)
         c = sqlite3.connect(DB)
 
     for col, tipo in [('contratoStatus',"TEXT DEFAULT 'pendente'"),('contratoEm','TEXT'),('manutencao','REAL'),
                       ('pago','INTEGER DEFAULT 0'),('docCliente','TEXT'),('endCliente','TEXT')
-                      ] + COLUNAS_MVP1 + COLUNAS_FASE1:
+                      ] + COLUNAS_MVP1 + COLUNAS_FASE1 + COLUNAS_FASE2_LEADS:
         try: c.execute('ALTER TABLE leads ADD COLUMN %s %s' % (col, tipo))
+        except sqlite3.OperationalError: pass  # coluna já existe — migração idempotente
+
+    for col, tipo in COLUNAS_FASE2_SITES:
+        try: c.execute('ALTER TABLE sites ADD COLUMN %s %s' % (col, tipo))
         except sqlite3.OperationalError: pass  # coluna já existe — migração idempotente
 
     # backfill idempotente (created_at não pode ter default de função — ver COLUNAS_MVP1)
@@ -236,25 +291,19 @@ def conexao():
     c.execute('''CREATE UNIQUE INDEX IF NOT EXISTS idx_leads_place_id
         ON leads(google_place_id) WHERE google_place_id IS NOT NULL''')
 
-    # Tabela de sites (Fase 1) — separada de `leads`, ligada por lead_id (= leads.slug,
-    # referência lógica, sem PRAGMA foreign_keys — o resto do schema também não usa FK
-    # enforcement). site_origin: 'NEW_SITE' | 'REDESIGN' | 'CONCEPT'. status/site_origin
-    # ficam sem CHECK de propósito, para a Fase 2 poder introduzir 'PENDING_GERACAO'
-    # sem nova migração.
-    c.execute('''CREATE TABLE IF NOT EXISTS sites(
-        site_id INTEGER PRIMARY KEY AUTOINCREMENT,
-        lead_id TEXT NOT NULL,
-        client_name TEXT, niche TEXT, city TEXT, municipality TEXT, district TEXT,
-        site_origin TEXT NOT NULL,
-        original_site_url TEXT, original_snapshot_path TEXT, current_site_path TEXT,
-        preview_path TEXT, editor_path TEXT, comparison_path TEXT,
-        status TEXT NOT NULL DEFAULT 'DRAFT',
-        audit_status TEXT, seo_score INTEGER, aeo_score INTEGER, geo_score INTEGER, factuality_score INTEGER,
-        created_at TEXT NOT NULL DEFAULT (datetime('now','localtime')), updated_at TEXT)''')
-    # Impede um segundo pedido de geração pendente para o mesmo lead+origem (secção 14 do
-    # briefing) — mecanismo pronto para a Fase 2 (botão "Gerar site"/"Redesenhar site").
+    # Impede um segundo pedido de geração pendente para o mesmo lead+origem — usado pela
+    # Fase 2 (botão "Gerar site"/"Redesenhar site", ver criar_pedido_site()).
     c.execute('''CREATE UNIQUE INDEX IF NOT EXISTS idx_sites_lead_origin_pending
         ON sites(lead_id, site_origin) WHERE status='PENDING_GERACAO' ''')
+
+    # Histórico de transições de estado de cada site/pedido (Fase 2) — uma linha por
+    # mudança, nunca apagada nem sobrescrita. Ver registar_historico_site().
+    c.execute('''CREATE TABLE IF NOT EXISTS sites_historico_estado(
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        site_id INTEGER NOT NULL,
+        estado_anterior TEXT, estado_novo TEXT NOT NULL,
+        criado_em TEXT NOT NULL DEFAULT (datetime('now','localtime')),
+        nota TEXT)''')
 
     # Fila de revisão de duplicados prováveis (Fase 1: só a tabela, sem UI ainda).
     c.execute('''CREATE TABLE IF NOT EXISTS leads_revisao_duplicados(
@@ -303,6 +352,22 @@ try:
 except Exception:
     dedup = None
 
+# Portão de produção (Fase 2): mesmo padrão defensivo de import da linha anterior —
+# reutiliza avaliar_portao() em vez de reimplementar a lógica de autorização em JS
+# (o dashboard nunca decide sozinho se um lead pode avançar para produção).
+try:
+    _portao_py = os.path.join(PASTA, '..', '..', 'portao-producao', 'references', 'portao_producao.py')
+    _spec_portao = _ilu.spec_from_file_location('portao_producao_mod', _portao_py)
+    portao = _ilu.module_from_spec(_spec_portao)
+    _spec_portao.loader.exec_module(portao)
+except Exception:
+    portao = None
+
+def _avaliar_portao_seguro(lead_dict):
+    if portao is None:
+        return {'autorizado': False, 'motivo': 'módulo portao-producao indisponível', 'recomendacao': None}
+    return portao.avaliar_portao(lead_dict)
+
 def _mapear_candidato(l):
     return {
         'nome': l.get('nome'), 'morada': l.get('morada'),
@@ -343,6 +408,81 @@ def _mesclar_em_lead_existente(c, match_slug, l):
     vals.append(match_slug)
     c.execute('UPDATE leads SET %s WHERE slug=?' % ','.join(sets), vals)
 
+# Vocabulário completo do ciclo de vida de um pedido/site (Fase 2). Sem CHECK a nível
+# de BD (mesma convenção do resto do schema) — esta lista é só documentação/UI (o
+# dropdown de estado no painel do dashboard usa exatamente estes valores).
+ESTADOS_SITE = ['PENDING_GERACAO', 'EM_GERACAO', 'GERADO', 'FALHOU', 'CANCELADO', 'EM_EDICAO',
+                'EM_AUDITORIA', 'RESPONSIVIDADE_PENDENTE', 'RESPONSIVIDADE_FALHOU', 'DEMO_PRONTA',
+                'ENVIADO_AO_CLIENTE', 'APROVADO_PELO_CLIENTE', 'PUBLICADO']
+
+
+def registar_historico_site(c, site_id, estado_anterior, estado_novo, nota=None):
+    c.execute('INSERT INTO sites_historico_estado(site_id, estado_anterior, estado_novo, nota) VALUES (?,?,?,?)',
+              (site_id, estado_anterior, estado_novo, nota))
+
+
+def criar_pedido_site(c, lead_id, site_origin):
+    """Cria um pedido de geração/redesign persistente (tabela `sites`, status
+    PENDING_GERACAO) depois de validar dados mínimos, o portão de produção, e a
+    ausência de pedidos/sites duplicados para o mesmo lead+origem. NUNCA invoca o
+    Claude Code — só prepara o comando exato para o utilizador copiar e correr
+    manualmente (ver request_command no registo devolvido).
+
+    Devolve sempre {'ok': bool, ...} — nunca levanta exceção nem depende de código
+    de erro HTTP para comunicar bloqueio (mesma convenção de portao_producao.py:
+    o motivo vai sempre no próprio JSON)."""
+    c.row_factory = sqlite3.Row
+    lead = c.execute('SELECT * FROM leads WHERE slug=?', (lead_id,)).fetchone()
+    c.row_factory = None
+    if lead is None:
+        return {'ok': False, 'motivo': 'Lead "%s" não encontrado.' % lead_id, 'recomendacao': None}
+    lead = dict(lead)
+
+    em_falta = []
+    if not lead.get('nome'): em_falta.append('nome')
+    if not lead.get('nicho'): em_falta.append('nicho')
+    if not (lead.get('email') or lead.get('telefone') or lead.get('whatsapp')): em_falta.append('contacto (email/telefone/whatsapp)')
+    if not (lead.get('concelho') or lead.get('cidade')): em_falta.append('concelho/cidade')
+    if em_falta:
+        return {'ok': False, 'motivo': 'Dados mínimos em falta: %s.' % ', '.join(em_falta), 'recomendacao': None}
+
+    decisao = _avaliar_portao_seguro(lead)
+    if not decisao.get('autorizado'):
+        return {'ok': False, 'motivo': decisao.get('motivo'), 'recomendacao': decisao.get('recomendacao')}
+
+    pendente = c.execute(
+        "SELECT site_id FROM sites WHERE lead_id=? AND site_origin=? AND status='PENDING_GERACAO'",
+        (lead_id, site_origin)).fetchone()
+    if pendente:
+        return {'ok': False, 'motivo': 'Já existe um pedido pendente para este lead e esta origem.',
+                'recomendacao': 'Abre o pedido existente em vez de criar outro.'}
+
+    # Qualquer estado que não seja PENDING_GERACAO (já tratado acima), CANCELADO ou
+    # FALHOU conta como "já existe um site" — bloqueia um novo pedido automático
+    # (secção 15: só com confirmação humana, ou seja, cancelar o existente primeiro).
+    ativo = c.execute(
+        "SELECT site_id FROM sites WHERE lead_id=? AND site_origin=? AND status NOT IN ('PENDING_GERACAO','CANCELADO','FALHOU')",
+        (lead_id, site_origin)).fetchone()
+    if ativo:
+        return {'ok': False, 'motivo': 'Já existe um site para este lead e esta origem.',
+                'recomendacao': 'Cancela o site existente primeiro para pedir uma nova versão.'}
+
+    request_command = ('/criar-site %s' % lead_id) if site_origin in ('NEW_SITE', 'CONCEPT') else ('/redesenhar %s' % lead_id)
+
+    cursor = c.execute(
+        'INSERT INTO sites(lead_id, client_name, niche, city, municipality, district, site_origin, status, request_command) '
+        'VALUES (?,?,?,?,?,?,?,?,?)',
+        (lead_id, lead.get('nome'), lead.get('nicho'), lead.get('cidade'), lead.get('concelho'), lead.get('distrito'),
+         site_origin, 'PENDING_GERACAO', request_command))
+    novo_id = cursor.lastrowid
+    registar_historico_site(c, novo_id, None, 'PENDING_GERACAO', 'pedido criado via dashboard')
+    c.commit()
+
+    c.row_factory = sqlite3.Row
+    novo = dict(c.execute('SELECT * FROM sites WHERE site_id=?', (novo_id,)).fetchone())
+    c.row_factory = None
+    return {'ok': True, 'site': novo}
+
 class App(SimpleHTTPRequestHandler):
     def _json(self, code, obj):
         corpo = json.dumps(obj, ensure_ascii=False).encode('utf-8')
@@ -367,6 +507,17 @@ class App(SimpleHTTPRequestHandler):
         if self.path.split('?')[0] == '/api/leads':
             c = conexao(); c.row_factory = sqlite3.Row
             rows = [dict(r) for r in c.execute('SELECT * FROM leads').fetchall()]; c.close()
+            # Campo calculado (nunca gravado) — única fonte de verdade sobre se o
+            # portão de produção autoriza este lead. O Kanban usa isto para decidir o
+            # estado do botão "Gerar site"/"Redesenhar site" sem reimplementar a
+            # lógica do portão em JavaScript (a decisão real é sempre reconfirmada,
+            # autoritativamente, dentro de POST /api/sites/pedido).
+            for r in rows:
+                r['producao_autorizada'] = bool(_avaliar_portao_seguro(r).get('autorizado'))
+            return self._json(200, rows)
+        if self.path.split('?')[0] == '/api/sites':
+            c = conexao(); c.row_factory = sqlite3.Row
+            rows = [dict(r) for r in c.execute('SELECT * FROM sites ORDER BY site_id DESC').fetchall()]; c.close()
             return self._json(200, rows)
         if self.path.split('?')[0] == '/api/nichos':
             c = conexao()
@@ -434,6 +585,14 @@ class App(SimpleHTTPRequestHandler):
             atualizar_catalogo_nicho(l.get('nicho'))
             atualizar_catalogo_localidade(l.get('concelho') or l.get('cidade'))
             c.commit(); c.close(); return self._json(200, {'ok': True})
+        if self.path.split('?')[0] == '/api/sites/pedido':
+            corpo = self._corpo()
+            c = conexao()
+            resultado = criar_pedido_site(c, corpo.get('lead_id'), corpo.get('site_origin'))
+            c.close()
+            # Sempre HTTP 200 — bloqueio/erro vai no corpo (ok:false), nunca no código
+            # de estado (mesma convenção de portao_producao.py).
+            return self._json(200, resultado)
         return self._json(404, {'erro': 'rota'})
     def do_PUT(self):
         if self.path.split('?')[0] == '/api/config':
@@ -464,6 +623,24 @@ class App(SimpleHTTPRequestHandler):
                 c = conexao()
                 c.execute('UPDATE leads SET %s, atualizado=datetime("now","localtime") WHERE slug=?' %
                           ','.join('%s=?' % k for k in sets), [ch[k] for k in sets] + [slug])
+                c.commit(); c.close()
+            return self._json(200, {'ok': True})
+        if len(partes) == 4 and partes[1] == 'api' and partes[2] == 'sites':
+            try: site_id = int(partes[3])
+            except ValueError: return self._json(404, {'erro': 'rota'})
+            ch = self._corpo()
+            nota_historico = ch.pop('historico_nota', None)  # nunca é uma coluna — só a nota da transição
+            sets = [k for k in ch if k in SITES_CAMPOS]
+            if sets:
+                c = conexao()
+                estado_anterior = None
+                if 'status' in sets:
+                    linha = c.execute('SELECT status FROM sites WHERE site_id=?', (site_id,)).fetchone()
+                    estado_anterior = linha[0] if linha else None
+                c.execute('UPDATE sites SET %s, updated_at=datetime("now","localtime") WHERE site_id=?' %
+                          ','.join('%s=?' % k for k in sets), [ch[k] for k in sets] + [site_id])
+                if 'status' in sets and ch['status'] != estado_anterior:
+                    registar_historico_site(c, site_id, estado_anterior, ch['status'], nota_historico)
                 c.commit(); c.close()
             return self._json(200, {'ok': True})
         return self._json(404, {'erro': 'rota'})

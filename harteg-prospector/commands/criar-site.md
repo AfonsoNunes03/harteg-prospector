@@ -63,5 +63,12 @@ apenas o facto de não existir "antes" — é a primeira versão, não uma recri
 
 Lista de placeholders pendentes (se houver) — bloqueantes para publicação — e os
 ficheiros gerados. Atualiza `prospector.db`: `status`, `crm_enabled`, `chatbot_mode`,
-`form_enabled`, `analytics_enabled`, `utm_enabled`, `production_level`. Sugere `/auditar-site
-[cliente]` antes de `/publicar`.
+`form_enabled`, `analytics_enabled`, `utm_enabled`, `production_level`.
+
+**Regista a conclusão na tabela `sites` (Fase 2)**, no mesmo espírito do upsert acima
+(`python3 - <<EOF ... sqlite3 ... EOF`):
+1. Procura `SELECT site_id FROM sites WHERE lead_id=? AND site_origin IN ('NEW_SITE','CONCEPT') AND status='PENDING_GERACAO'`.
+2. Se encontrares → `UPDATE sites SET status='GERADO', current_site_path=?, editor_path=?, updated_at=datetime('now','localtime') WHERE site_id=?` e insere uma linha em `sites_historico_estado` (`estado_anterior='PENDING_GERACAO'`, `estado_novo='GERADO'`, `nota='gerado via /criar-site'`).
+3. Se não encontrares (uso direto do comando sem ter passado pelo botão "Gerar site" do dashboard) → `INSERT INTO sites(lead_id, client_name, niche, city, municipality, district, site_origin, status, current_site_path, editor_path, request_command) VALUES (?,?,?,?,?,?,'NEW_SITE','GERADO',?,?,?)` com os dados do lead, e insere uma linha de histórico com `estado_anterior=NULL`, `estado_novo='GERADO'`, `nota='gerado via /criar-site (sem pedido prévio no dashboard)'`.
+
+Sugere `/auditar-site [cliente]` antes de `/publicar`.

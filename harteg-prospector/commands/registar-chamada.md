@@ -26,7 +26,14 @@ Regista o resultado de uma chamada seguindo a skill `cold-call`.
    informa explicitamente que isto já satisfaz uma condição do portão de produção (skill
    `portao-producao`) e sugere o passo seguinte: `/criar-conceito [cliente]` ou aguardar
    aprovação humana da demo.
-5. Se forem 3+ tentativas sem resposta (`NAO_ATENDEU` acumulado), sugere `HUMAN_REVIEW` ou descarte manual — nunca continues a insistir sozinho sem o utilizador decidir.
+5. **Fase 2** — se o `call_status` registado for `CLIENTE_AUTORIZOU_SITE`, grava também
+   `production_approved=1, approval_source='CALL', approval_date` (hoje),
+   `approval_notes` (notas da chamada), `approved_by='HUMAN'` na mesma atualização (ver
+   skill `cold-call`, secção "Autorização de produção via chamada"). Informa explicitamente
+   que a produção está agora autorizada e sugere `/criar-site [cliente]` (se `SEM_SITE`) ou
+   `/redesenhar [cliente]` (se `SITE_FRACO`) — ou, mais simples, abrir o dashboard e usar o
+   botão "Gerar site"/"Redesenhar site" que já aparece desbloqueado no Kanban.
+6. Se forem 3+ tentativas sem resposta (`NAO_ATENDEU` acumulado), sugere `HUMAN_REVIEW` ou descarte manual — nunca continues a insistir sozinho sem o utilizador decidir.
 
 ## Saída
 

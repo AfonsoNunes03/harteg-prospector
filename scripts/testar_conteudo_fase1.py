@@ -78,7 +78,9 @@ contem_todos('dashboard-server.py: novas colunas de localidade/dedup presentes',
               'telefone_normalizado', 'whatsapp_normalizado', 'email_normalizado'])
 contem_todos('dashboard-server.py: tabelas novas presentes', server_py, ['sites', 'leads_revisao_duplicados'])
 contem_todos('dashboard-server.py: endpoints novos presentes', server_py, ['/api/nichos', '/api/localidades'])
-verifica('dashboard-server.py: SCHEMA_VERSAO foi incrementado para 3', 'SCHEMA_VERSAO = 3' in (server_py or ''))
+verifica('dashboard-server.py: SCHEMA_VERSAO foi incrementado para (pelo menos) 3 pela Fase 1 '
+         '(fases seguintes podem bumpar mais — o valor exato de cada fase é verificado no teste de conteúdo dessa fase)',
+         server_py and re.search(r'SCHEMA_VERSAO\s*=\s*(\d+)', server_py) and int(re.search(r'SCHEMA_VERSAO\s*=\s*(\d+)', server_py).group(1)) >= 3)
 verifica('dashboard-server.py: site_origin aceita NEW_SITE/REDESIGN/CONCEPT (comentário no schema)',
          server_py and all(v in server_py for v in ('NEW_SITE', 'REDESIGN', 'CONCEPT')))
 verifica('dashboard-server.py: índice único de google_place_id existe',
@@ -101,8 +103,18 @@ contem_todos('dashboard-template.html: funções de filtro dinâmico presentes',
               'function carregarCatalogos'])
 verifica('dashboard-template.html: vPipeline() usa aplicaFiltrosNichoLocalidade',
          template and 'aplicaFiltrosNichoLocalidade(aplicaPipeFiltro(fil()))' in template)
-verifica('dashboard-template.html: vSites() usa aplicaFiltrosNichoLocalidade',
-         template and "aplicaFiltrosNichoLocalidade(fil().filter" in template)
+# Isola o corpo de vSites() (até à próxima "function " ao nível de topo) para confirmar
+# que a chamada está DENTRO da função, não só algures no ficheiro. Desde a Fase 2,
+# vSites() filtra a fusão sites+legado, não mais fil().filter(...) diretamente — ver
+# testar_conteudo_fase2.py para a forma exata atual.
+if template:
+    vsites_idx = template.find('function vSites(')
+    vsites_fim = template.find('\nfunction ', vsites_idx + 1) if vsites_idx >= 0 else -1
+    corpo_vsites = template[vsites_idx:vsites_fim] if vsites_idx >= 0 else ''
+    verifica('dashboard-template.html: vSites() usa aplicaFiltrosNichoLocalidade',
+             'aplicaFiltrosNichoLocalidade' in corpo_vsites, corpo_vsites[:80])
+else:
+    verifica('dashboard-template.html: vSites() usa aplicaFiltrosNichoLocalidade', False, 'ficheiro não encontrado')
 verifica('dashboard-template.html: modal de edição tem campo Concelho', template and 'm-concelho' in template)
 verifica('dashboard-template.html: modal de edição tem campo Distrito', template and 'm-distrito' in template)
 # Baseline pré-Fase 1: 1 chamada real a alert() (printDoc) + 1 chamada real a

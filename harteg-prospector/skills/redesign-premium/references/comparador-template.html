@@ -27,6 +27,10 @@
   .empty{height:72vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--muted);text-align:center;padding:20px}
   .empty strong{color:var(--old);font-size:17px}
   .hint{color:var(--muted);font-size:12px;margin-top:14px}
+  .pw-tabs{display:flex;gap:4px;padding:8px 14px 0}
+  .pw-tabs button{background:var(--bg);border:1px solid var(--line);color:var(--muted);padding:4px 10px;border-radius:7px;font-size:11px;font-weight:700;cursor:pointer}
+  .pw-tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+  .pw-frame{margin:0 auto;max-width:100%;transition:max-width .15s ease}
 </style>
 </head>
 <body>
@@ -36,11 +40,13 @@
 <div class="cols">
   <div class="col">
     <div class="chead"><span class="lb"><span class="dot o"></span>SITE ATUAL</span><a id="oldlink" href="#" target="_blank" rel="noopener">abrir em nova aba ↗</a></div>
-    <div id="oldwrap"></div>
+    <div class="pw-tabs" id="pw-tabs-old"></div>
+    <div class="pw-frame" id="oldwrap"></div>
   </div>
   <div class="col">
     <div class="chead"><span class="lb"><span class="dot n"></span>NOVA VERSÃO</span><a id="newlink" href="#" target="_blank" rel="noopener">abrir em nova aba ↗</a></div>
-    <div id="newwrap"></div>
+    <div class="pw-tabs" id="pw-tabs-new"></div>
+    <div class="pw-frame" id="newwrap"></div>
   </div>
 </div>
 <p class="hint">Dica: para editar uma página, abre o ficheiro <b>[cliente]-editor.html</b> na pasta sites/[cliente]/.</p>
@@ -52,12 +58,32 @@ CLIENTES.forEach(function(c,i){
   b.onclick=function(){document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('on')});b.classList.add('on');mostra(c)};
   tabs.appendChild(b);
 });
+// Controlo de largura desktop/tablet/mobile (Fase 2) — só altera a largura de
+// pré-visualização, nunca o conteúdo. Fica fora de mostra() porque não depende do
+// cliente selecionado, só é preciso construir uma vez.
+function pwTabsHTML(alvo){
+  return '<button class="on" onclick="setPw(\''+alvo+'\',this,\'\')">Desktop</button>'
+   +'<button onclick="setPw(\''+alvo+'\',this,\'768px\')">Tablet</button>'
+   +'<button onclick="setPw(\''+alvo+'\',this,\'390px\')">Mobile</button>';
+}
+function setPw(id,btn,w){
+  var el=document.getElementById(id);if(el)el.style.maxWidth=w||'100%';
+  Array.prototype.forEach.call(btn.parentNode.querySelectorAll('button'),function(b){b.classList.remove('on')});
+  btn.classList.add('on');
+}
+document.getElementById('pw-tabs-old').innerHTML=pwTabsHTML('oldwrap');
+document.getElementById('pw-tabs-new').innerHTML=pwTabsHTML('newwrap');
 function mostra(c){
   var ow=document.getElementById('oldwrap'),nw=document.getElementById('newwrap');
   var ol=document.getElementById('oldlink'),nl=document.getElementById('newlink');
   var novo='sites/'+c.slug+'/'+c.slug+'.html';
   nw.innerHTML='<iframe src="'+novo+'"></iframe>';nl.href=novo;
-  if(c.old){ow.innerHTML='<iframe src="'+c.old+'"></iframe>';ol.href=c.old;ol.style.display='inline'}
+  // snapshot (ficheiro local persistido em sites/[slug]/original-snapshot.html) é
+  // preferido ao link ao vivo para a pré-visualização — mais estável se o site
+  // antigo sair do ar ou bloquear iframes — mas "abrir em nova aba" continua a
+  // preferir o link ao vivo (c.old) quando existir, mesmo com snapshot disponível.
+  var oldSrc=c.snapshot||c.old;
+  if(oldSrc){ow.innerHTML='<iframe src="'+oldSrc+'"></iframe>';ol.href=c.old||c.snapshot;ol.style.display='inline'}
   else{ow.innerHTML='<div class="empty"><strong>Sem site para comparar</strong><span>'+(c.motivo||'')+'</span></div>';ol.style.display='none'}
 }
 if(CLIENTES.length)mostra(CLIENTES[0]);
@@ -68,7 +94,13 @@ if(CLIENTES.length)mostra(CLIENTES[0]);
 FORMATO DO ARRAY __CLIENTES__ (JSON):
 [
   {"nome":"Nome do Cliente","slug":"slug-do-cliente","old":"https://siteantigo.pt/"},
-  {"nome":"Cliente Sem Site","slug":"outro-slug","old":null,"motivo":"Site fora do ar"}
+  {"nome":"Cliente Sem Site","slug":"outro-slug","old":null,"motivo":"Site fora do ar"},
+  {"nome":"Cliente Com Snapshot","slug":"terceiro-slug","old":"https://siteantigo.pt/","snapshot":"sites/terceiro-slug/original-snapshot.html"}
 ]
 Regras: novos clientes ENTRAM no array existente (ler o comparar.html atual e juntar, nunca sobrescrever perdendo clientes antigos). O slug deve corresponder à pasta sites/[slug]/[slug].html.
+"snapshot" (Fase 2, opcional): caminho relativo de uma cópia estática do site antigo,
+guardada em sites/[slug]/original-snapshot.html no momento do /redesenhar. Quando
+presente, é preferido a "old" na pré-visualização (mais estável — não depende do site
+antigo continuar no ar nem de permitir incorporação em iframe), mas "old" continua a
+ser o destino do link "abrir em nova aba" sempre que existir.
 -->
