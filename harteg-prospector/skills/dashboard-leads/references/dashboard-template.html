@@ -145,6 +145,8 @@ select.mini{border:1px solid var(--line);border-radius:8px;padding:5px 8px;font-
 .cmp-tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .mais-menu{position:absolute;top:100%;left:0;margin-top:6px;background:var(--white);border:1px solid var(--line);border-radius:10px;padding:6px;display:flex;flex-direction:column;gap:4px;box-shadow:0 6px 18px #00000018;z-index:20;min-width:180px}
 .mais-menu button{text-align:left;white-space:nowrap}
+.mais-menu.scroll{max-height:320px;overflow-y:auto;min-width:230px}
+.mais-menu.scroll input.busca{width:100%;margin:0 0 6px;position:sticky;top:0}
 #painel-bg{position:fixed;inset:0;background:#00000030;display:none;z-index:45;justify-content:flex-end}
 #painel-bg.aberto{display:flex}
 #painel-lat{width:360px;max-width:92vw;height:100%;background:var(--white);box-shadow:-6px 0 24px #00000018;padding:22px;overflow-y:auto}
@@ -199,6 +201,7 @@ select.mini{border:1px solid var(--line);border-radius:8px;padding:5px 8px;font-
 <div class="mrow"><div><label>E-mail</label><input id="m-email"></div><div><label>Telefone</label><input id="m-telefone"></div></div>
 <div class="mrow"><div><label>WhatsApp (351número)</label><input id="m-whatsapp"></div><div><label>Cidade</label><input id="m-cidade"></div></div>
 <div class="mrow"><div><label>Nicho</label><input id="m-nicho"></div><div><label>Estado</label><select id="m-status"></select></div></div>
+<div class="mrow"><div><label>Concelho</label><input id="m-concelho"></div><div><label>Distrito</label><input id="m-distrito"></div></div>
 <div class="mrow"><div><label>Valor (€)</label><input id="m-valor" type="number" step="50"></div><div><label>Data da proposta</label><input id="m-dataProposta" type="date"></div></div>
 <div class="mrow"><div><label>Manutenção mensal (€)</label><input id="m-manutencao" type="number" step="10"></div><div><label>Pagamento recebido?</label><select id="m-pago"><option value="0">Não</option><option value="1">Sim</option></select></div></div>
 <div class="mrow"><div><label>Contrato</label><select id="m-contratoStatus"><option value="pendente">Pendente</option><option value="enviado">Enviado</option><option value="assinado">Assinado</option></select></div><div><label>Data do contrato</label><input id="m-contratoEm" type="date"></div></div>
@@ -237,6 +240,13 @@ function aplicaOv(arr){return arr.filter(function(l){return !(OV[l.slug]&&OV[l.s
 var leads=aplicaOv(D.leads||[]);
 if(Object.keys(OV).length)document.getElementById('limpar-ov')&&(document.getElementById('limpar-ov').style.display='inline-block');
 fetch('/api/leads',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){MODE='db';leads=j;fetch('/api/config',{cache:'no-store'}).then(function(r){return r.json()}).then(function(c){CFG=(c&&c.contratante!==undefined)?c.contratante:c;HG=(c&&c.hostinger)||{};if(view==='config')render()});var m=document.getElementById('modo');m.textContent='base de dados ligada';m.className='modo db';m.title='Alterações guardadas no prospector.db';var lb=document.getElementById('limpar-ov');if(lb)lb.style.display='none';render()}).catch(function(){});
+function carregarCatalogos(){
+ // Em modo ficheiro (sem servidor) estes fetch falham silenciosamente e os
+ // dropdowns degradam-se para só "Todos" — mesmo padrão do resto do painel.
+ fetch('/api/nichos',{cache:'no-store'}).then(function(r){return r.ok?r.json():[]}).then(function(j){nichos=j||[];if(view==='pipeline'||view==='sites')render()}).catch(function(){});
+ fetch('/api/localidades',{cache:'no-store'}).then(function(r){return r.ok?r.json():{localidades:[],distritos:[]}}).then(function(j){localidades=(j&&j.localidades)||[];distritos=(j&&j.distritos)||[];if(view==='pipeline'||view==='sites')render()}).catch(function(){});
+}
+carregarCatalogos();
 var CORES={novo:'var(--novo)',contacto:'var(--contacto)',interessado:'var(--interessado)',conceito:'var(--conceito)',redesenhado:'var(--rede)',auditoria:'var(--audit)',publicado:'var(--pub)',proposta:'var(--prop)',respondeu:'var(--resp)',fechado:'var(--fech)',descartado:'var(--cinza)'};
 var NOMES={novo:'Novo',contacto:'Contacto',interessado:'Interessado',conceito:'Conceito',redesenhado:'Em produção',auditoria:'Auditoria',publicado:'Demo/Publicado',proposta:'Proposta',respondeu:'Negociação',fechado:'Fechado',descartado:'Descartado'};
 var ORDEM=['novo','contacto','interessado','conceito','redesenhado','auditoria','publicado','proposta','respondeu','fechado'];
@@ -286,6 +296,10 @@ function proximaAcao(l){
  return null;
 }
 var view='geral',busca='',sortCol='nome',sortAsc=true,pag=1,porPag='auto',pipeMaisAberto=false;
+// Fase 1 — filtros dinâmicos de nicho/localidade/distrito (secções 5, 6 e 7 do briefing).
+var nichos=[],localidades=[],distritos=[];
+var filtroNicho='todos',filtroLocalidade='todos',filtroDistrito='todos';
+var nichoDropdownAberto=false,localidadeDropdownAberto=false;
 function pagSize(){if(porPag!=='auto')return porPag;var v=document.getElementById('view');var h=v?v.clientHeight:600;return Math.max(4,Math.floor((h-165)/59))}
 document.getElementById('upd').textContent='atualizado em '+(D.atualizado||'—');
 function dias(iso){if(!iso)return 0;return Math.floor((Date.now()-new Date(iso+'T12:00:00'))/864e5)}
@@ -332,13 +346,13 @@ var editSlug=null;
 function abrirEdit(slug){editSlug=slug;var l=leads.filter(function(x){return x.slug===slug})[0]||{};
  document.getElementById('m-titulo').textContent='Editar — '+(l.nome||slug);
  document.getElementById('m-status').innerHTML=Object.keys(NOMES).map(function(st){return '<option value="'+st+'"'+(l.status===st?' selected':'')+'>'+NOMES[st]+'</option>'}).join('');
- ['nome','email','telefone','whatsapp','cidade','nicho','valor','dataProposta','urlNova','obs','manutencao','contratoEm','docCliente','endCliente','decision_maker','next_contact_at','call_notes'].forEach(function(k){document.getElementById('m-'+k).value=l[k]==null?'':l[k]});
+ ['nome','email','telefone','whatsapp','cidade','nicho','concelho','distrito','valor','dataProposta','urlNova','obs','manutencao','contratoEm','docCliente','endCliente','decision_maker','next_contact_at','call_notes'].forEach(function(k){document.getElementById('m-'+k).value=l[k]==null?'':l[k]});
  document.getElementById('m-pago').value=l.pago?1:0;document.getElementById('m-contratoStatus').value=l.contratoStatus||'pendente';
  document.getElementById('m-concept_approved').value=l.concept_approved?1:0;document.getElementById('m-demo_approved').value=l.demo_approved?1:0;
  document.getElementById('modal-bg').classList.add('aberto')}
 function fecharEdit(){document.getElementById('modal-bg').classList.remove('aberto');editSlug=null}
 function salvarEdit(){if(!editSlug)return;var ch={};
- ['nome','email','telefone','whatsapp','cidade','nicho','urlNova','obs','dataProposta','docCliente','endCliente','decision_maker','next_contact_at','call_notes'].forEach(function(k){ch[k]=document.getElementById('m-'+k).value||null});
+ ['nome','email','telefone','whatsapp','cidade','nicho','concelho','distrito','urlNova','obs','dataProposta','docCliente','endCliente','decision_maker','next_contact_at','call_notes'].forEach(function(k){ch[k]=document.getElementById('m-'+k).value||null});
  ch.status=document.getElementById('m-status').value;
  ch.concept_approved=parseInt(document.getElementById('m-concept_approved').value);ch.demo_approved=parseInt(document.getElementById('m-demo_approved').value);
  var v=document.getElementById('m-valor').value;ch.valor=v===''?null:parseFloat(v);
@@ -425,6 +439,66 @@ function vGeral(){
  html+='<div class="painel"><h2>Bloqueios de produção (revisão humana pendente)</h2>'+(bloqueios.length?bloqueios.map(function(l){return '<div class="fup-item"><b>'+l.nome+'</b><span style="color:var(--muted);font-size:12px">'+(l.qualification_reason||l.discard_reason||'sem motivo registado')+'</span></div>'}).join(''):'<div class="vazio">Sem bloqueios pendentes.</div>')+'</div>';
  html+='<div class="painel"><h2>Follow-ups pendentes (4+ dias sem resposta)</h2>'+(fu.length?fu.map(function(l){return '<div class="fup-item"><b>'+l.nome+'</b><span class="dias">'+dias(l.dataProposta)+' dias</span><span style="color:var(--muted);font-size:12px">proposta em '+l.dataProposta+'</span>'+(l.whatsapp?'<a style="margin-left:auto;font-size:12px;font-weight:700;color:var(--accent-2)" href="https://wa.me/'+l.whatsapp+'" target="_blank">chamar no WhatsApp →</a>':'')+'</div>'}).join(''):'<div class="vazio">Nenhum follow-up pendente. 👌</div>')+'</div>';
  return html}
+// --- Filtros dinâmicos de nicho / localidade / distrito (Fase 1) ---
+// Partilhados entre vPipeline() e vSites() via aplicaFiltrosNichoLocalidade().
+// Combinam por E lógico com os filtros já existentes (PIPE_FILTROS_*/SITES_FILTROS).
+function toggleNichoDropdown(){nichoDropdownAberto=!nichoDropdownAberto;localidadeDropdownAberto=false;render()}
+function toggleLocalidadeDropdown(){localidadeDropdownAberto=!localidadeDropdownAberto;nichoDropdownAberto=false;render()}
+function setFiltroNicho(v){filtroNicho=v;nichoDropdownAberto=false;render()}
+function setFiltroLocalidade(v){filtroLocalidade=v;localidadeDropdownAberto=false;render()}
+function setFiltroDistrito(v){filtroDistrito=v;render()}
+// Filtra os itens de um popover sem passar por render() — preserva o foco do
+// campo de pesquisa (um render() completo recriava o <input> e perdia o foco
+// a cada tecla premida).
+function filtrarMenu(input,tipo){
+ var q=(input.value||'').toLowerCase();
+ var cont=document.getElementById(tipo+'-menu-itens');
+ if(!cont)return;
+ Array.prototype.forEach.call(cont.querySelectorAll('button'),function(b){
+  b.style.display=(!q||(b.getAttribute('data-txt')||'').indexOf(q)>=0)?'':'none';
+ });
+}
+function nichoDropdownHTML(){
+ var label='Todos os nichos';
+ if(filtroNicho.indexOf('grupo:')===0)label='Grupo: '+filtroNicho.slice(6);
+ else if(filtroNicho.indexOf('nicho:')===0){var nm=filtroNicho.slice(6);var it=nichos.filter(function(n){return n.nome===nm})[0];label=it?(it.nome+' ('+(it.contagem||0)+')'):nm}
+ var porGrupo={};nichos.forEach(function(n){var g=n.grupo||'Outros';(porGrupo[g]=porGrupo[g]||[]).push(n)});
+ var itens='<button class="opt" data-txt="todos os nichos" onclick="setFiltroNicho(\'todos\')" style="'+(filtroNicho==='todos'?'color:var(--accent-2);font-weight:800':'')+'">Todos os nichos</button>';
+ Object.keys(porGrupo).sort().forEach(function(g){
+  var ns=porGrupo[g].slice().sort(function(a,b){return a.nome.localeCompare(b.nome)});
+  itens+='<button class="opt" data-txt="'+g.toLowerCase()+'" onclick="setFiltroNicho(\'grupo:'+g.replace(/'/g,"\\'")+'\')" style="font-weight:800;'+(filtroNicho==='grupo:'+g?'color:var(--accent-2)':'')+'">'+g+'</button>'
+   +ns.map(function(n){return '<button class="opt" data-txt="'+(n.nome+' '+g).toLowerCase()+'" onclick="setFiltroNicho(\'nicho:'+n.nome.replace(/'/g,"\\'")+'\')" style="padding-left:18px;'+(filtroNicho==='nicho:'+n.nome?'color:var(--accent-2);font-weight:800':'')+'">'+n.nome+' ('+(n.contagem||0)+')</button>'}).join('');
+ });
+ return '<div style="position:relative"><button class="'+(filtroNicho!=='todos'?'on':'')+'" onclick="event.stopPropagation();toggleNichoDropdown()">'+label+' '+(nichoDropdownAberto?'▴':'▾')+'</button>'
+  +(nichoDropdownAberto?'<div class="mais-menu scroll" onclick="event.stopPropagation()"><input class="busca" placeholder="Procurar nicho..." oninput="filtrarMenu(this,\'nicho\')"><div id="nicho-menu-itens">'+itens+'</div></div>':'')+'</div>';
+}
+function localidadeDropdownHTML(){
+ var label='Todas as localidades';
+ if(filtroLocalidade!=='todos'){var it=localidades.filter(function(l){return l.nome===filtroLocalidade})[0];label=it?(it.nome+' ('+(it.contagem||0)+')'):filtroLocalidade}
+ var itens='<button class="opt" data-txt="todas as localidades" onclick="setFiltroLocalidade(\'todos\')" style="'+(filtroLocalidade==='todos'?'color:var(--accent-2);font-weight:800':'')+'">Todas as localidades</button>'
+  +localidades.map(function(l){return '<button class="opt" data-txt="'+l.nome.toLowerCase()+'" onclick="setFiltroLocalidade(\''+l.nome.replace(/'/g,"\\'")+'\')" style="'+(filtroLocalidade===l.nome?'color:var(--accent-2);font-weight:800':'')+'">'+l.nome+' ('+(l.contagem||0)+')</button>'}).join('');
+ return '<div style="position:relative"><button class="'+(filtroLocalidade!=='todos'?'on':'')+'" onclick="event.stopPropagation();toggleLocalidadeDropdown()">'+label+' '+(localidadeDropdownAberto?'▴':'▾')+'</button>'
+  +(localidadeDropdownAberto?'<div class="mais-menu scroll" onclick="event.stopPropagation()"><input class="busca" placeholder="Procurar localidade..." oninput="filtrarMenu(this,\'localidade\')"><div id="localidade-menu-itens">'+itens+'</div></div>':'')+'</div>';
+}
+function aplicaFiltrosNichoLocalidade(arr){
+ if(filtroNicho.indexOf('grupo:')===0){
+  var g=filtroNicho.slice(6),nomesGrupo={};
+  nichos.forEach(function(n){if((n.grupo||'')===g)nomesGrupo[n.nome.toLowerCase()]=true});
+  arr=arr.filter(function(l){return l.nicho&&nomesGrupo[l.nicho.toLowerCase()]});
+ }else if(filtroNicho.indexOf('nicho:')===0){
+  var nm=filtroNicho.slice(6).toLowerCase();
+  arr=arr.filter(function(l){return(l.nicho||'').toLowerCase()===nm});
+ }
+ if(filtroLocalidade!=='todos'){
+  var loc=filtroLocalidade.toLowerCase();
+  arr=arr.filter(function(l){return(l.concelho||l.cidade||'').toLowerCase()===loc});
+ }
+ if(filtroDistrito!=='todos')arr=arr.filter(function(l){return(l.distrito||'')===filtroDistrito});
+ return arr}
+function filtrosAtivos(){return pipeFiltro!=='todos'||sitesFiltro!=='todos'||filtroNicho!=='todos'||filtroLocalidade!=='todos'||filtroDistrito!=='todos'}
+function botaoLimparFiltros(){return filtrosAtivos()?'<button onclick="limparFiltros()" style="border:1px solid var(--line);background:var(--white);color:var(--muted);font-size:12.5px;font-weight:700;padding:8px 16px;border-radius:20px;cursor:pointer;font-family:var(--sans)">Limpar filtros ✕</button>':''}
+function limparFiltros(){pipeFiltro='todos';sitesFiltro='todos';filtroNicho='todos';filtroLocalidade='todos';filtroDistrito='todos';pipeMaisAberto=false;nichoDropdownAberto=false;localidadeDropdownAberto=false;render()}
+
 var pipeFiltro='todos';
 var PIPE_FILTROS_VIS=[['todos','Todos'],['SEM_SITE','Sem site'],['SITE_FRACO','Site fraco'],['CALL_FIRST','Cold call'],['CONCEITO_FIRST','Conceito'],['DEMO_FIRST','Demo'],['follow_up','Follow-up']];
 var PIPE_FILTROS_MAIS=[['score_alto','Score alto (88+)'],['crm','CRM planeado'],['chatbot','Chatbot planeado']];
@@ -441,11 +515,13 @@ function aplicaPipeFiltro(arr){
  return arr}
 function setPipeFiltro(v){pipeFiltro=v;render()}
 var VAZIO_GRUPO={novo:'Sem leads novos.',contacto:'Nada em contacto no momento.',interessado:'Sem leads interessados ainda.',producao:'Nada em produção.',negociacao:'Sem negociações em curso.',concluido:'Ainda sem negócios concluídos.'};
-function vPipeline(){var base=aplicaPipeFiltro(fil());var por={};base.forEach(function(l){var g=estadoDetalhado(l).grupo;(por[g]=por[g]||[]).push(l)});
- var mais=PIPE_FILTROS_MAIS.some(function(f){return f[0]===pipeFiltro});
+function vPipeline(){var base=aplicaFiltrosNichoLocalidade(aplicaPipeFiltro(fil()));var por={};base.forEach(function(l){var g=estadoDetalhado(l).grupo;(por[g]=por[g]||[]).push(l)});
+ var mais=PIPE_FILTROS_MAIS.some(function(f){return f[0]===pipeFiltro})||filtroDistrito!=='todos';
  var barra='<div class="cmp-tabs">'+PIPE_FILTROS_VIS.map(function(f){return '<button class="'+(pipeFiltro===f[0]?'on':'')+'" onclick="setPipeFiltro(\''+f[0]+'\')">'+f[1]+'</button>'}).join('')
   +'<div style="position:relative"><button class="'+(mais?'on':'')+'" onclick="event.stopPropagation();togglePipeMais()">Mais filtros '+(pipeMaisAberto?'▴':'▾')+'</button>'
-  +(pipeMaisAberto?'<div class="mais-menu">'+PIPE_FILTROS_MAIS.map(function(f){return '<button class="'+(pipeFiltro===f[0]?'on':'')+'" onclick="setPipeFiltro(\''+f[0]+'\');pipeMaisAberto=false">'+f[1]+'</button>'}).join('')+'</div>':'')+'</div></div>';
+  +(pipeMaisAberto?'<div class="mais-menu" onclick="event.stopPropagation()">'+PIPE_FILTROS_MAIS.map(function(f){return '<button class="'+(pipeFiltro===f[0]?'on':'')+'" onclick="setPipeFiltro(\''+f[0]+'\');pipeMaisAberto=false">'+f[1]+'</button>'}).join('')
+   +'<div style="border-top:1px solid var(--line);margin:4px 0 0;padding-top:6px"><label style="display:block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:4px">Distrito</label><select onchange="setFiltroDistrito(this.value)" style="width:100%;border:1px solid var(--line);border-radius:7px;padding:5px 6px;font-family:var(--sans);color:var(--ink)"><option value="todos">Todos os distritos</option>'+distritos.map(function(d){return '<option value="'+d+'"'+(filtroDistrito===d?' selected':'')+'>'+d+'</option>'}).join('')+'</select></div></div>':'')+'</div>'
+  +nichoDropdownHTML()+localidadeDropdownHTML()+botaoLimparFiltros()+'</div>';
  return barra+'<p class="dica-drag">Arrasta um cartão para mudar de fase — o estado detalhado mantém-se registado no lead. Clica num cartão para ver todos os detalhes.</p><div class="board">'+GRUPOS_ORDEM.map(function(g){var arr=por[g]||[];return '<div class="col" data-grupo="'+g+'" style="border-top:3px solid '+GRUPOS_COR[g]+'" ondragover="dragSobre(event)" ondragleave="dragSai(event)" ondrop="solta(event,\''+g+'\')"><h3>'+GRUPOS_NOMES[g]+'<span>'+arr.length+'</span></h3><div class="cards">'+(arr.length?arr.map(card).join(''):'<div class="vazio">'+VAZIO_GRUPO[g]+'</div>')+'</div></div>'}).join('')+'</div>'}
 function vClientes(){var ls=fil().slice().sort(function(a,b){var x=a[sortCol]||'',y=b[sortCol]||'';return(x<y?-1:x>y?1:0)*(sortAsc?1:-1)});
  var pp=pagSize();var total=ls.length,paginas=Math.max(1,Math.ceil(total/pp));if(pag>paginas)pag=paginas;
@@ -471,9 +547,10 @@ function aplicaSitesFiltro(arr){
  if(sitesFiltro==='geo_baixo')return arr.filter(function(l){return l.geo_score!=null&&l.geo_score<60});
  return arr}
 function setSitesFiltro(v){sitesFiltro=v;render()}
-function vSites(){var base=fil().filter(function(l){return['conceito','redesenhado','auditoria','publicado','proposta','respondeu','fechado'].indexOf(l.status)>=0});
+function vSites(){var base=aplicaFiltrosNichoLocalidade(fil().filter(function(l){return['conceito','redesenhado','auditoria','publicado','proposta','respondeu','fechado'].indexOf(l.status)>=0}));
  var ls=aplicaSitesFiltro(base);
- var barra='<div class="cmp-tabs">'+SITES_FILTROS.map(function(f){return '<button class="'+(sitesFiltro===f[0]?'on':'')+'" onclick="setSitesFiltro(\''+f[0]+'\')">'+f[1]+'</button>'}).join('')+'</div>';
+ var barra='<div class="cmp-tabs">'+SITES_FILTROS.map(function(f){return '<button class="'+(sitesFiltro===f[0]?'on':'')+'" onclick="setSitesFiltro(\''+f[0]+'\')">'+f[1]+'</button>'}).join('')
+  +nichoDropdownHTML()+localidadeDropdownHTML()+botaoLimparFiltros()+'</div>';
  if(!ls.length)return barra+'<div class="painel vazio">Nenhum site neste filtro — corre /criar-conceito, /criar-site ou /redesenhar.</div>';
  return barra+'<div class="sites-grid">'+ls.map(function(l){
   var pg=l.status==='conceito'?(l.concept_path||('conceitos/'+l.slug+'/mockup.html')):'sites/'+l.slug+'/'+l.slug+'.html';

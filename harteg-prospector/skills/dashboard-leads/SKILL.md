@@ -55,6 +55,37 @@ A tabela `schema_info(versao)` guarda a versão aplicada. **Rollback**: repor o 
 gerado automaticamente antes da migração restaura o schema anterior sem perdas. O `opportunity_score`
 e a `outreach_strategy` **nunca autorizam produção sozinhos** — ver a skill `portao-producao`.
 
+### Schema v3 — Fase 1 Fundação (multinicho + multilocalidade Tomar-Coimbra)
+
+`COLUNAS_FASE1` acrescenta (mesmo mecanismo idempotente, mesmo backup automático):
+`concelho`, `distrito` (nullable — leads antigos ficam `NULL`, o resto do sistema usa
+sempre `COALESCE(concelho, cidade)`), `morada`, `google_place_id` (único a nível de BD,
+`idx_leads_place_id`), campos normalizados para deduplicação (`dominio_normalizado`,
+`telefone_normalizado`, `whatsapp_normalizado`, `email_normalizado`, `nome_normalizado`),
+`last_seen_at`, `fontes_deteccao` (JSON), e o resultado da deduplicação
+(`dedup_status`, `dedup_match_slug`, `dedup_match_motivo`, `dedup_reviewed`).
+
+Duas tabelas novas: **`sites`** (site_id, lead_id, client_name, niche, city, municipality,
+district, site_origin `NEW_SITE|REDESIGN|CONCEPT`, caminhos original/atual/preview/editor/
+comparação, status, auditoria SEO/AEO/GEO/factualidade — ainda sem UI própria na Fase 1,
+mas já pronta para a Fase 2 ligar "Gerar site"/"Redesenhar site" do Kanban; um índice único
+parcial em `(lead_id, site_origin) WHERE status='PENDING_GERACAO'` impede pedidos duplicados)
+e **`leads_revisao_duplicados`** (fila de duplicados prováveis/a rever, sem UI ainda).
+
+**Catálogos de nicho/localidade** (`references/nichos-catalogo.json`,
+`references/localidades-catalogo.json` — versionados e curados; os `.local.json`
+homónimos são gitignored e só recebem descobertas automáticas do scraping, nunca
+escritas manuais). Servidos via `GET /api/nichos` e `GET /api/localidades` (catálogo +
+contagem real de leads, já ordenados). Novo nicho/localidade num lead gravado por
+`POST /api/leads` é acrescentado automaticamente ao `.local.json` — nunca é preciso
+editar o catálogo à mão nem mudar código.
+
+**Deduplicação**: `POST /api/leads` corre a skill `deduplicacao-leads` como rede de
+segurança antes de inserir um slug novo (a verificação principal é feita pelo LLM em
+`/prospectar`, ver skill `prospeccao-maps`) — `DUPLICADO_EXATO` funde no lead existente
+em vez de criar um novo; `DUPLICADO_PROVAVEL`/`NECESSITA_REVISAO` vão para
+`leads_revisao_duplicados` em vez de criar um lead.
+
 ## Como os comandos atualizam (SEMPRE os 2 passos)
 
 1. **Upsert na base de dados** via bash (exemplo):

@@ -16,6 +16,9 @@ SCRIPTS = [
     'testar_portao.py',
     'testar_migracao.py',
     'testar_conteudo_mvp1.py',
+    'testar_dedup.py',
+    'testar_catalogos.py',
+    'testar_conteudo_fase1.py',
 ]
 
 falharam = []
