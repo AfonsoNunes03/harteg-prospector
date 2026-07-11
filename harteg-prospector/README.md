@@ -22,6 +22,19 @@ O pacote inclui `manual.html` — o manual completo do utilizador, copiado para 
 
 O plugin mantém um painel de controlo na tua pasta: `prospector.db` (base de dados SQLite) + `dashboard.html`. Duplo clique em `iniciar-dashboard.bat` (requer Python) abre o painel completo em http://localhost:8765 — kanban com drag & drop, edição, eliminação, funil, comparador antes/depois integrado, follow-ups, controlo de contratos (pendente/enviado/assinado) e painel financeiro (recebido, a receber e MRR das manutenções), tudo guardado na base de dados.
 
+O Pipeline tem dropdowns pesquisáveis de nicho e de concelho/cidade (com o corredor Tomar–Coimbra em destaque) e deteta automaticamente leads/empresas duplicadas antes de os gravar.
+
+## Gerar e gerir sites a partir do Kanban
+
+Cada cartão `SEM_SITE`/`SITE_FRACO` no Kanban tem um botão **"Gerar site"** ou **"Redesenhar site"**, mas este botão nunca cria o site sozinho:
+
+1. Fica desativado até o cliente ter autorizado a produção (por chamada ou pelo modal "Autorizar produção").
+2. Ao clicar, cria só um **pedido** (`PENDING_GERACAO`) e mostra o comando exato a copiar (ex.: `/criar-site nome-do-cliente`).
+3. **Tu corres esse comando manualmente no Claude Code** — o dashboard nunca invoca o Claude Code sozinho.
+4. Depois de o comando terminar, o pedido passa a `GERADO` e o site fica disponível na página **Sites**.
+
+Na página Sites geres tudo: abrir o site, editar (com pré-visualização Desktop/Tablet/Mobile), comparar antes/depois (para redesigns), auditar (`/auditar-site`, também executado manualmente) e validar a responsividade. **"Preparar envio" só fica disponível depois de a responsividade passar** nos três formatos — e mesmo aí só prepara uma mensagem de e-mail/WhatsApp para copiares ou um rascunho, nunca envia nada automaticamente.
+
 ## Requisitos
 
 - Extensão Claude in Chrome ligada (prospeção no Maps e fallback de deploy)

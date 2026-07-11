@@ -4,7 +4,45 @@ Todas as alterações relevantes deste projeto são documentadas neste ficheiro.
 
 O formato segue, de forma livre, o espírito de [Keep a Changelog](https://keepachangelog.com/pt-PT/1.0.0/).
 
-## [Não lançado]
+## [1.1.0]
+
+### Pipeline multinicho, multilocalidade e geração de sites via Kanban
+
+Evolução do Pipeline e da página Sites para um sistema multinicho e multilocalidade, com
+prioridade inicial no corredor Tomar–Coimbra, deduplicação de leads, e um fluxo completo de
+geração/redesign de sites a partir do Kanban — sempre com aprovação humana e execução manual
+dos comandos no Claude Code (o dashboard nunca invoca o Claude Code diretamente).
+
+#### Adicionado
+- Pipeline multinicho: catálogo dinâmico de nichos (14 grupos, `nichos-catalogo.json`), com descoberta automática de novos nichos durante a prospeção.
+- Multilocalidade com prioridade Tomar–Coimbra: corredor prioritário (Tomar, Ferreira do Zêzere, Alvaiázere, Ansião, Pombal, Soure, Condeixa-a-Nova, Coimbra), zona alargada e distritos relevantes (`localidades-catalogo.json`).
+- Filtros dinâmicos por nicho, concelho/cidade e distrito no Pipeline e na página Sites, com contagem de leads por opção.
+- Skill `deduplicacao-leads`: deteção por Google Place ID, domínio, telefone, WhatsApp, e-mail, nome+morada (fusão automática) e nome+concelho/similaridade de nome (fila de revisão humana, `leads_revisao_duplicados`).
+- Autorização de produção após chamada: `production_approved`, `approval_source`, `approval_date`, `approval_notes`, `approved_by` — novo resultado de chamada `CLIENTE_AUTORIZOU_SITE` (skill `cold-call`) que desbloqueia diretamente a produção.
+- Botão "Gerar site" (leads `SEM_SITE`) e "Redesenhar site" (leads `SITE_FRACO`) no Kanban, com pedido persistente (`status = PENDING_GERACAO`, tabela `sites`) e o comando exato (`/criar-site`/`/redesenhar`) pronto a copiar.
+- Proteção contra pedidos duplicados: um único pedido pendente por lead+origem (índice único a nível de base de dados) e bloqueio de um novo pedido enquanto existir um site ativo para o mesmo par.
+- Ligação bidirecional entre leads e sites (`lead_id`/`site_id`), com histórico completo de transições de estado (`sites_historico_estado`).
+- Página Sites reescrita: gerada a partir da tabela `sites`, com badges CRIADO DE RAIZ/REDESIGN/CONCEITO, e compatível com leads antigos que ainda não têm linha `sites`.
+- Editor com pré-visualização Desktop/Tablet/Mobile — só altera a largura, nunca o conteúdo, e o ficheiro exportado nunca leva o controlo de largura.
+- Comparador com suporte a snapshot persistido do site antigo (`original-snapshot.html`) e o mesmo controlo de largura Desktop/Tablet/Mobile.
+- Persistência de auditoria (`seo_score`, `aeo_score`, `geo_score`, `factuality_score`, `accessibility_score`, `performance_score`, `audit_status`, `audit_date`) na tabela `sites` — os dois últimos eram calculados por `/auditar-site` mas nunca tinham onde ficar gravados antes desta versão.
+- Checklist de validação responsiva manual (`desktop_validated`/`tablet_validated`/`mobile_validated`, notas por dispositivo, `responsive_status`), nos breakpoints 1440/1280 (desktop), 1024/768 (tablet) e 430/390/360 (mobile) — ver `docs/teste-manual-fase2-responsivo.md`.
+- "Preparar envio": só liga quando a responsividade está `PASSED`; mostra link/estado de auditoria/responsividade, confirmação de noindex/nofollow, e mensagens de e-mail/WhatsApp sugeridas — nunca envia automaticamente.
+
+#### Segurança
+- A produção continua sujeita a aprovação humana explícita — `production_approved` é mais uma via de autorização do portão de produção (`portao_producao.py`), nunca o substitui.
+- A publicação continua sujeita a aprovação humana — nada nesta versão altera o portão de `/publicar`.
+- E-mails e mensagens de WhatsApp de "Preparar envio" nunca são enviados automaticamente — só abrem uma janela de composição (`mailto:`/`wa.me`).
+- O servidor Python do dashboard nunca invoca o Claude Code diretamente — `/criar-site`, `/redesenhar` e `/auditar-site` continuam a ser executados manualmente pelo utilizador.
+- O site antigo de um redesign nunca é editado — só o snapshot persistido e a nova versão.
+- `DEMO_PRONTA` e "Preparar envio" exigem `responsive_status = PASSED` antes de ficarem disponíveis.
+- Nenhum modal novo usa `alert()`/`confirm()`/`prompt()` nativos — todos seguem o padrão de modal customizado já existente no dashboard.
+
+#### Corrigido ou melhorado
+- Compatibilidade com leads e sites anteriores a estas versões: campos novos são sempre `NULL`/opcionais, sem quebrar dados existentes; a página Sites funde, só para exibição, leads antigos com estado de site mas sem linha `sites`.
+- Migrações da base de dados (schema v3 e v4) continuam a fazer um único backup automático (`.bak-AAAAMMDDHHMMSS`) mesmo com várias colunas/tabelas novas na mesma execução.
+- Scoring e estados do pipeline inalterados — as novas colunas de aprovação/responsividade/auditoria são aditivas.
+- Experiência do Kanban: `estadoDetalhado()` e os filtros existentes continuam a funcionar exatamente como antes, com os novos botões de geração adicionados sem substituir nada.
 
 ### MVP Comercial 1 — prospeção sem site, scoring, cold calls, rondas, conceito e portão de produção
 
