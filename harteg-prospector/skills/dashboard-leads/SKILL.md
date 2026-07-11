@@ -32,6 +32,29 @@ CREATE TABLE IF NOT EXISTS leads(
 
 Estados: `novo | redesenhado | publicado | proposta | respondeu | fechado | descartado`. `slug` é a chave.
 
+### Schema v2 — MVP Comercial 1 (prospeção/scoring/rondas/conceito/produção)
+
+A partir da v2, `conexao()` em `dashboard-server.py` acrescenta (via `ALTER TABLE ADD COLUMN`
+idempotente, com backup automático do `.db` antes da 1ª alteração) as colunas de
+`COLUNAS_MVP1`: classificação (`opportunity_type`, `has_website`, `current_website_url`,
+`public_sources`, `social_profiles`, `recent_activity`), scoring (`opportunity_score`,
+`score_breakdown`, `data_confidence`, `qualification_reason`, `discard_reason`, `verified_at`,
+`source_count`, `estimated_work_minutes`, `estimated_token_cost`), estratégia
+(`outreach_strategy`, `outreach_strategy_reason`, `production_level`), rondas (`batch_id`,
+`batch_priority`), chamadas (`decision_maker`, `call_status`, `call_attempts`, `last_call_at`,
+`last_contact_at`, `next_contact_at`, `interest_status`, `call_notes`,
+`preferred_contact_channel`), conceito/demo (`concept_status`, `concept_path`,
+`concept_approved`, `demo_requested`, `demo_approved`, `demo_reason`), features do site
+(`crm_enabled`, `chatbot_mode`, `form_enabled`, `analytics_enabled`, `utm_enabled`), auditoria
+(`seo_score`, `aeo_score`, `geo_score`, `audit_status`, `factual_review_status`), aprovação
+(`human_approved`, `human_override`, `publication_consent`), comercial (`product_plan`,
+`setup_value`, `monthly_value`, `technical_alerts`) e `created_at` (o `atualizado` já
+existente cumpre o papel de `updated_at`).
+
+A tabela `schema_info(versao)` guarda a versão aplicada. **Rollback**: repor o `.bak-AAAAMMDDHHMMSS`
+gerado automaticamente antes da migração restaura o schema anterior sem perdas. O `opportunity_score`
+e a `outreach_strategy` **nunca autorizam produção sozinhos** — ver a skill `portao-producao`.
+
 ## Como os comandos atualizam (SEMPRE os 2 passos)
 
 1. **Upsert na base de dados** via bash (exemplo):

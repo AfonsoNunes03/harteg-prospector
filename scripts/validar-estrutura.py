@@ -98,9 +98,16 @@ if marketplace and plugin:
 # 3. Comandos e skills esperados
 # ---------------------------------------------------------------------------
 COMANDOS_ESPERADOS = ['contrato', 'editor', 'followup', 'proposta', 'prospectar',
-                      'publicar', 'redesenhar', 'respostas', 'setup']
+                      'publicar', 'redesenhar', 'respostas', 'setup',
+                      # MVP Comercial 1
+                      'preparar-chamada', 'registar-chamada', 'selecionar-ronda',
+                      'relatorio-ronda', 'criar-conceito', 'aprovar-conceito',
+                      'aprovar-demo', 'criar-site', 'auditar-site']
 SKILLS_ESPERADAS = ['contrato-servico', 'dashboard-leads', 'deploy-hostinger',
-                    'proposta-email', 'prospeccao-maps', 'redesign-premium']
+                    'proposta-email', 'prospeccao-maps', 'redesign-premium',
+                    # MVP Comercial 1
+                    'scoring-oportunidade', 'portao-producao', 'cold-call',
+                    'rondas-comerciais', 'conceito-rapido', 'seo-aeo-geo']
 
 pasta_comandos = os.path.join(PLUGIN, 'commands')
 pasta_skills = os.path.join(PLUGIN, 'skills')

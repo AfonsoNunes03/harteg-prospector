@@ -3,7 +3,8 @@
 """Harteg Prospector — servidor local do dashboard (SQLite). Sem dependências: só Python padrão.
 Uso: python dashboard-server.py  (ou duplo clique em iniciar-dashboard.bat)
 Abre em http://localhost:8765 — edições, eliminações e drag&drop guardam no prospector.db"""
-import json, sqlite3, os, sys, webbrowser
+import json, sqlite3, os, sys, shutil, webbrowser
+from datetime import datetime
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 PASTA = os.path.dirname(os.path.abspath(__file__))
@@ -30,11 +31,57 @@ def obter_bloco_hostinger(cfg):
     return {}, False
 
 PORTA = 8765
+SCHEMA_VERSAO = 2  # v1 = schema original; v2 = MVP Comercial 1 (prospeção/scoring/rondas/conceito/produção)
+
+# Colunas do MVP Comercial 1 — "campos equivalentes a" da secção 17 do briefing.
+# 'atualizado' (já existente) cumpre o papel de updated_at; created_at é novo.
+COLUNAS_MVP1 = [
+    ('opportunity_type', 'TEXT'), ('has_website', 'INTEGER'), ('current_website_url', 'TEXT'),
+    ('public_sources', 'TEXT'), ('social_profiles', 'TEXT'), ('recent_activity', 'INTEGER'),
+    ('opportunity_score', 'INTEGER'), ('score_breakdown', 'TEXT'), ('data_confidence', 'TEXT'),
+    ('qualification_reason', 'TEXT'), ('discard_reason', 'TEXT'), ('verified_at', 'TEXT'),
+    ('human_review_required', 'INTEGER DEFAULT 0'),
+    ('source_count', 'INTEGER DEFAULT 0'), ('estimated_work_minutes', 'REAL'), ('estimated_token_cost', 'REAL'),
+    ('outreach_strategy', 'TEXT'), ('outreach_strategy_reason', 'TEXT'), ('production_level', "TEXT DEFAULT 'NENHUMA'"),
+    ('batch_id', 'TEXT'), ('batch_priority', 'INTEGER'),
+    ('decision_maker', 'TEXT'), ('call_status', "TEXT DEFAULT 'NAO_CONTACTADO'"), ('call_attempts', 'INTEGER DEFAULT 0'),
+    ('last_call_at', 'TEXT'), ('last_contact_at', 'TEXT'), ('next_contact_at', 'TEXT'),
+    ('interest_status', 'TEXT'), ('call_notes', 'TEXT'), ('preferred_contact_channel', 'TEXT'),
+    ('concept_status', "TEXT DEFAULT 'nao_iniciado'"), ('concept_path', 'TEXT'), ('concept_approved', 'INTEGER DEFAULT 0'),
+    ('demo_requested', 'INTEGER DEFAULT 0'), ('demo_approved', 'INTEGER DEFAULT 0'), ('demo_reason', 'TEXT'),
+    ('crm_enabled', 'INTEGER DEFAULT 0'), ('chatbot_mode', "TEXT DEFAULT 'desativado'"), ('form_enabled', 'INTEGER DEFAULT 0'),
+    ('analytics_enabled', 'INTEGER DEFAULT 0'), ('utm_enabled', 'INTEGER DEFAULT 0'),
+    ('seo_score', 'INTEGER'), ('aeo_score', 'INTEGER'), ('geo_score', 'INTEGER'),
+    ('audit_status', 'TEXT'), ('factual_review_status', 'TEXT'),
+    ('human_approved', 'INTEGER DEFAULT 0'), ('human_override', 'INTEGER DEFAULT 0'), ('publication_consent', 'INTEGER DEFAULT 0'),
+    ('product_plan', 'TEXT'), ('setup_value', 'REAL'), ('monthly_value', 'REAL'), ('technical_alerts', 'TEXT'),
+    # SQLite recusa DEFAULT não-constante (datetime('now')) em ADD COLUMN quando a
+    # tabela já tem linhas — por isso created_at entra sem default e é preenchido
+    # por UPDATE logo a seguir (backfill idempotente, só afeta linhas ainda NULL).
+    ('created_at', 'TEXT'),
+]
+
 CAMPOS = ['slug','nome','nicho','cidade','nota','avaliacoes','email','telefone','whatsapp',
           'siteAntigo','motivo','status','urlNova','dataProposta','valor','obs',
-          'contratoStatus','contratoEm','manutencao','pago','docCliente','endCliente']
+          'contratoStatus','contratoEm','manutencao','pago','docCliente','endCliente'
+          ] + [c for c, _ in COLUNAS_MVP1]
+
+
+def colunas_existentes(c):
+    return {linha[1] for linha in c.execute('PRAGMA table_info(leads)').fetchall()}
+
+
+def fazer_backup(caminho):
+    """Copia o .db antes de uma migração de schema. Devolve o caminho do backup, ou None se não havia ficheiro."""
+    if not os.path.exists(caminho):
+        return None
+    destino = caminho + '.bak-' + datetime.now().strftime('%Y%m%d%H%M%S')
+    shutil.copy2(caminho, destino)
+    return destino
+
 
 def conexao():
+    ja_existia = os.path.exists(DB)
     c = sqlite3.connect(DB)
     c.execute('''CREATE TABLE IF NOT EXISTS leads(
         slug TEXT PRIMARY KEY, nome TEXT, nicho TEXT, cidade TEXT, nota REAL, avaliacoes INTEGER,
@@ -42,9 +89,30 @@ def conexao():
         status TEXT DEFAULT 'novo', urlNova TEXT, dataProposta TEXT, valor REAL, obs TEXT,
         contratoStatus TEXT DEFAULT 'pendente', contratoEm TEXT, manutencao REAL, pago INTEGER DEFAULT 0,
         atualizado TEXT DEFAULT (datetime('now','localtime')))''')
-    for col, tipo in [('contratoStatus',"TEXT DEFAULT 'pendente'"),('contratoEm','TEXT'),('manutencao','REAL'),('pago','INTEGER DEFAULT 0'),('docCliente','TEXT'),('endCliente','TEXT')]:
+    c.execute('CREATE TABLE IF NOT EXISTS schema_info(versao INTEGER NOT NULL)')
+
+    existentes = colunas_existentes(c)
+    precisa_migrar_mvp1 = any(col not in existentes for col, _ in COLUNAS_MVP1)
+    if precisa_migrar_mvp1 and ja_existia:
+        # backup antes de qualquer ALTER TABLE — reversível: basta repor este ficheiro.
+        c.close()
+        fazer_backup(DB)
+        c = sqlite3.connect(DB)
+
+    for col, tipo in [('contratoStatus',"TEXT DEFAULT 'pendente'"),('contratoEm','TEXT'),('manutencao','REAL'),
+                      ('pago','INTEGER DEFAULT 0'),('docCliente','TEXT'),('endCliente','TEXT')] + COLUNAS_MVP1:
         try: c.execute('ALTER TABLE leads ADD COLUMN %s %s' % (col, tipo))
-        except sqlite3.OperationalError: pass
+        except sqlite3.OperationalError: pass  # coluna já existe — migração idempotente
+
+    # backfill idempotente (created_at não pode ter default de função — ver COLUNAS_MVP1)
+    c.execute("UPDATE leads SET created_at = COALESCE(created_at, atualizado, datetime('now','localtime')) WHERE created_at IS NULL")
+
+    versao_atual = c.execute('SELECT versao FROM schema_info').fetchone()
+    if versao_atual is None:
+        c.execute('INSERT INTO schema_info(versao) VALUES (?)', (SCHEMA_VERSAO,))
+    elif versao_atual[0] != SCHEMA_VERSAO:
+        c.execute('UPDATE schema_info SET versao=?', (SCHEMA_VERSAO,))
+    c.commit()
     return c
 
 def importar_snapshot():

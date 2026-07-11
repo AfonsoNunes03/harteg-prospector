@@ -5,11 +5,29 @@ argument-hint: "[URLs ou nomes dos leads] — opcional, usa os 5+ melhores de le
 
 Redesenha as páginas dos leads seguindo a skill `redesign-premium`. É obrigatória — lê a skill ANTES de escrever qualquer HTML.
 
+## Portão de produção (BLOQUEANTE — antes de qualquer seleção ou HTML)
+
+Para CADA cliente candidato ao lote, verifica primeiro o portão de produção:
+
+```bash
+python3 "[caminho da skill portao-producao]/references/portao_producao.py" --db prospector.db --slug [slug]
+```
+
+Se `autorizado: false`, **não redesenhes esse cliente** — mostra exatamente:
+
+```
+PRODUÇÃO BLOQUEADA — [nome do cliente]: [motivo devolvido pelo script]
+```
+
+e a recomendação devolvida (`/preparar-chamada` ou `/criar-conceito`). Remove-o do lote e
+continua com os restantes. Só avança para a extração/redesign os clientes com `autorizado: true`.
+
 ## Seleção dos clientes
 
-1. Lê `prospector-config.json` e `leads.md` na pasta ligada.
-2. Se `$ARGUMENTS` trouxer URLs ou nomes, usa-os. Senão, seleciona os leads com estado `novo` mais bem posicionados — **mínimo de 5 clientes por lote** (se houver menos de 5 leads novos, usa todos e avisa que correr `/prospectar` de novo aumenta o lote).
-3. Confirma a lista com o utilizador antes de começar.
+1. Lê `prospector-config.json` e `prospector.db`/`leads.md` na pasta ligada.
+2. Se `$ARGUMENTS` trouxer URLs ou nomes, usa-os. Senão, seleciona os leads com estado `novo` mais bem posicionados — **mínimo de 5 clientes por lote** (se houver menos de 5 leads novos autorizados pelo portão, usa os que houver e avisa que correr `/prospectar`/aprovar mais conceitos ou demos aumenta o lote).
+3. Aplica o portão de produção acima a todos os candidatos ANTES de confirmar a lista.
+4. Confirma a lista final (já filtrada pelo portão) com o utilizador antes de começar.
 
 ## Para cada cliente do lote
 

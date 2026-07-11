@@ -53,6 +53,13 @@ A página pronta deve parecer feita por um estúdio de design — teste honesto:
 - Toques premium: bordas 12-16px, sombras suaves, transições de 0.2s nos hovers. Sem carrosséis, sem animações pesadas, sem JS além do essencial.
 - Velocidade: a página deve abrir instantaneamente — sem bibliotecas, sem tipos de letra além de 2 famílias.
 
+## SEO, AEO e GEO (obrigatório)
+
+Toda página gerada por esta skill segue integralmente a skill `seo-aeo-geo`: title/meta
+description/Open Graph/Schema.org (SEO), FAQ legítima e respostas diretas (AEO), e a
+ficha de entidade GEO (`sites/[slug]/entidade.md`) preenchida só com dados confirmados.
+Ver `/auditar-site` para a verificação formal depois de gerada a página.
+
 ## Checklist final (obrigatório antes de entregar)
 
 - [ ] Zero texto placeholder / lorem ipsum
@@ -63,6 +70,7 @@ A página pronta deve parecer feita por um estúdio de design — teste honesto:
 - [ ] Comparação com o original: todo o conteúdo importante do site antigo está presente
 - [ ] Logótipo e fotos ORIGINAIS do cliente presentes na página nova
 - [ ] `[slug]-editor.html` gerado e `comparar.html` atualizado
+- [ ] Checklist SEO/AEO/GEO da skill `seo-aeo-geo` cumprida e `entidade.md` gerado
 
 ## Editor visual e comparador
 

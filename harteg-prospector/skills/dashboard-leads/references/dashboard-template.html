@@ -11,6 +11,7 @@
  --accent:#D97757;--accent-2:#C15F3C;--accent-soft:#F4E5DE;
  --ok:#6A9B72;--ok-soft:#E7EFE8;--warn:#C98A2D;--warn-soft:#F6ECD9;--cinza:#B7B2A7;
  --novo:#7A8CA8;--rede:#9C7BB8;--pub:#5E9DA8;--prop:#C98A2D;--resp:#6A9B72;--fech:#4E8757;
+ --contacto:#8B9E6E;--interessado:#D9A441;--conceito:#B87F4C;--audit:#6E8FA8;
  --serif:Georgia,'Times New Roman',serif;--sans:-apple-system,'Segoe UI',Roboto,Inter,sans-serif}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);min-height:100vh;display:flex;overflow-x:hidden}
@@ -171,6 +172,10 @@ select.mini{border:1px solid var(--line);border-radius:8px;padding:5px 8px;font-
 <div class="mrow"><div><label>Manutenção mensal (€)</label><input id="m-manutencao" type="number" step="10"></div><div><label>Pagamento recebido?</label><select id="m-pago"><option value="0">Não</option><option value="1">Sim</option></select></div></div>
 <div class="mrow"><div><label>Contrato</label><select id="m-contratoStatus"><option value="pendente">Pendente</option><option value="enviado">Enviado</option><option value="assinado">Assinado</option></select></div><div><label>Data do contrato</label><input id="m-contratoEm" type="date"></div></div>
 <div class="mrow"><div><label>NIF do cliente</label><input id="m-docCliente" placeholder="para o contrato"></div><div><label>Morada do cliente</label><input id="m-endCliente" placeholder="rua, nº — para o contrato"></div></div>
+<label style="margin-top:16px;border-top:1px solid var(--line);padding-top:12px;display:block">Comercial</label>
+<div class="mrow"><div><label>Decisor</label><input id="m-decision_maker"></div><div><label>Próximo contacto</label><input id="m-next_contact_at" type="date"></div></div>
+<label>Notas da chamada</label><textarea id="m-call_notes" rows="2"></textarea>
+<div class="mrow"><div><label>Conceito aprovado?</label><select id="m-concept_approved"><option value="0">Não</option><option value="1">Sim</option></select></div><div><label>Demo aprovada?</label><select id="m-demo_approved"><option value="0">Não</option><option value="1">Sim</option></select></div></div>
 <label>URL publicado</label><input id="m-urlNova">
 <label>Observações</label><textarea id="m-obs" rows="2"></textarea>
 <div class="mbot"><button class="cancelar" onclick="fecharEdit()">Cancelar</button><button class="salvar" onclick="salvarEdit()">Guardar</button></div>
@@ -184,9 +189,10 @@ function aplicaOv(arr){return arr.filter(function(l){return !(OV[l.slug]&&OV[l.s
 var leads=aplicaOv(D.leads||[]);
 if(Object.keys(OV).length)document.getElementById('limpar-ov')&&(document.getElementById('limpar-ov').style.display='inline-block');
 fetch('/api/leads',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){MODE='db';leads=j;fetch('/api/config',{cache:'no-store'}).then(function(r){return r.json()}).then(function(c){CFG=(c&&c.contratante!==undefined)?c.contratante:c;HG=(c&&c.hostinger)||{};if(view==='config')render()});var m=document.getElementById('modo');m.textContent='base de dados ligada';m.className='modo db';m.title='Alterações guardadas no prospector.db';var lb=document.getElementById('limpar-ov');if(lb)lb.style.display='none';render()}).catch(function(){});
-var CORES={novo:'var(--novo)',redesenhado:'var(--rede)',publicado:'var(--pub)',proposta:'var(--prop)',respondeu:'var(--resp)',fechado:'var(--fech)',descartado:'var(--cinza)'};
-var NOMES={novo:'Novo',redesenhado:'Redesenhado',publicado:'Publicado',proposta:'Proposta enviada',respondeu:'Respondeu',fechado:'Fechado',descartado:'Descartado'};
-var ORDEM=['novo','redesenhado','publicado','proposta','respondeu','fechado'];
+var CORES={novo:'var(--novo)',contacto:'var(--contacto)',interessado:'var(--interessado)',conceito:'var(--conceito)',redesenhado:'var(--rede)',auditoria:'var(--audit)',publicado:'var(--pub)',proposta:'var(--prop)',respondeu:'var(--resp)',fechado:'var(--fech)',descartado:'var(--cinza)'};
+var NOMES={novo:'Novo',contacto:'Contacto',interessado:'Interessado',conceito:'Conceito',redesenhado:'Em produção',auditoria:'Auditoria',publicado:'Demo/Publicado',proposta:'Proposta',respondeu:'Negociação',fechado:'Fechado',descartado:'Descartado'};
+var ORDEM=['novo','contacto','interessado','conceito','redesenhado','auditoria','publicado','proposta','respondeu','fechado'];
+var ESTRATEGIAS={CALL_FIRST:'Chamada primeiro',CONCEITO_FIRST:'Conceito primeiro',DEMO_FIRST:'Demo primeiro',HUMAN_REVIEW:'Revisão humana'};
 var view='geral',busca='',sortCol='nome',sortAsc=true,pag=1,porPag='auto';
 function pagSize(){if(porPag!=='auto')return porPag;var v=document.getElementById('view');var h=v?v.clientHeight:600;return Math.max(4,Math.floor((h-165)/59))}
 document.getElementById('upd').textContent='atualizado em '+(D.atualizado||'—');
@@ -205,13 +211,15 @@ var editSlug=null;
 function abrirEdit(slug){editSlug=slug;var l=leads.filter(function(x){return x.slug===slug})[0]||{};
  document.getElementById('m-titulo').textContent='Editar — '+(l.nome||slug);
  document.getElementById('m-status').innerHTML=Object.keys(NOMES).map(function(st){return '<option value="'+st+'"'+(l.status===st?' selected':'')+'>'+NOMES[st]+'</option>'}).join('');
- ['nome','email','telefone','whatsapp','cidade','nicho','valor','dataProposta','urlNova','obs','manutencao','contratoEm','docCliente','endCliente'].forEach(function(k){document.getElementById('m-'+k).value=l[k]==null?'':l[k]});
+ ['nome','email','telefone','whatsapp','cidade','nicho','valor','dataProposta','urlNova','obs','manutencao','contratoEm','docCliente','endCliente','decision_maker','next_contact_at','call_notes'].forEach(function(k){document.getElementById('m-'+k).value=l[k]==null?'':l[k]});
  document.getElementById('m-pago').value=l.pago?1:0;document.getElementById('m-contratoStatus').value=l.contratoStatus||'pendente';
+ document.getElementById('m-concept_approved').value=l.concept_approved?1:0;document.getElementById('m-demo_approved').value=l.demo_approved?1:0;
  document.getElementById('modal-bg').classList.add('aberto')}
 function fecharEdit(){document.getElementById('modal-bg').classList.remove('aberto');editSlug=null}
 function salvarEdit(){if(!editSlug)return;var ch={};
- ['nome','email','telefone','whatsapp','cidade','nicho','urlNova','obs','dataProposta','docCliente','endCliente'].forEach(function(k){ch[k]=document.getElementById('m-'+k).value||null});
+ ['nome','email','telefone','whatsapp','cidade','nicho','urlNova','obs','dataProposta','docCliente','endCliente','decision_maker','next_contact_at','call_notes'].forEach(function(k){ch[k]=document.getElementById('m-'+k).value||null});
  ch.status=document.getElementById('m-status').value;
+ ch.concept_approved=parseInt(document.getElementById('m-concept_approved').value);ch.demo_approved=parseInt(document.getElementById('m-demo_approved').value);
  var v=document.getElementById('m-valor').value;ch.valor=v===''?null:parseFloat(v);
  var mn=document.getElementById('m-manutencao').value;ch.manutencao=mn===''?null:parseFloat(mn);
  ch.pago=parseInt(document.getElementById('m-pago').value);ch.contratoStatus=document.getElementById('m-contratoStatus').value;
@@ -220,7 +228,8 @@ function setView(v){view=v;render()}
 function nav(){
  var fu=fil().filter(function(l){return l.status==='proposta'&&dias(l.dataProposta)>=4});
  var fechadosN=fil().filter(function(l){return l.status==='fechado'}).length;
- var itens=[['geral','Visão geral',null],['pipeline','Pipeline',ativos().length],['clientes','Clientes',fil().length],['sites','Sites',fil().filter(function(l){return['redesenhado','publicado','proposta','respondeu','fechado'].indexOf(l.status)>=0}).length],['comparador','Comparador',fil().filter(function(l){return l.slug&&['redesenhado','publicado','proposta','respondeu','fechado'].indexOf(l.status)>=0}).length],['followup','Follow-ups',fu.length],['contratos','Contratos',fechadosN],['financeiro','Financeiro',null],['config','Definições',null]];
+ var estSites=['conceito','redesenhado','auditoria','publicado','proposta','respondeu','fechado'];
+ var itens=[['geral','Visão geral',null],['pipeline','Pipeline',ativos().length],['clientes','Clientes',fil().length],['sites','Sites',fil().filter(function(l){return estSites.indexOf(l.status)>=0}).length],['comparador','Comparador',fil().filter(function(l){return l.slug&&['redesenhado','auditoria','publicado','proposta','respondeu','fechado'].indexOf(l.status)>=0}).length],['followup','Follow-ups',fu.length],['contratos','Contratos',fechadosN],['financeiro','Financeiro',null],['config','Definições',null]];
  document.getElementById('nav').innerHTML=itens.map(function(i){return '<button class="'+(view===i[0]?'on':'')+'" onclick="setView(\''+i[0]+'\')">'+i[1]+(i[2]!==null?'<span class="qt">'+i[2]+'</span>':'')+'</button>'}).join('');
  document.getElementById('titulo').textContent=itens.filter(function(i){return i[0]===view})[0][1];
 }
@@ -236,30 +245,88 @@ function acoes(l){var a=[];
  return '<div class="acoes">'+a.join('')+'</div>'}
 
 function card(l){var f=l.status==='proposta'&&dias(l.dataProposta)>=4?'<span class="tag fup">follow-up '+dias(l.dataProposta)+'d</span>':'';
- return '<div class="card" draggable="true" ondragstart="dragIni(event,\''+l.slug+'\')" ondragend="dragFim(event)" style="--cor:'+CORES[l.status]+'"><div class="nm">'+l.nome+f+'</div><div class="mt">'+(l.nota?'★ '+l.nota+' ('+l.avaliacoes+')':'')+(l.cidade?' · '+l.cidade:'')+'</div>'+(l.motivo?'<div class="motivo">'+l.motivo+'</div>':'')+(l.obs?'<div class="mt">'+l.obs+'</div>':'')+(l.valor?'<div class="valor">'+l.valor.toLocaleString('pt-PT')+' €'+(l.manutencao?' <span style="color:var(--muted);font-weight:600;font-size:11px">+ '+l.manutencao.toLocaleString('pt-PT')+' €/mês</span>':'')+'</div>':'')+acoes(l)+'</div>'}
+ var sinais=[];
+ if(l.opportunity_score!=null)sinais.push('<span class="tag" style="background:var(--ok-soft);color:var(--ok)">score '+l.opportunity_score+'</span>');
+ if(l.outreach_strategy)sinais.push('<span class="tag" style="background:var(--accent-soft);color:var(--accent-2)">'+(ESTRATEGIAS[l.outreach_strategy]||l.outreach_strategy)+'</span>');
+ if(l.human_review_required&&!l.human_approved)sinais.push('<span class="tag fup">revisão humana</span>');
+ if(l.crm_enabled)sinais.push('<span class="tag" style="background:var(--paper);color:var(--muted)">CRM</span>');
+ if(l.chatbot_mode&&l.chatbot_mode!=='desativado')sinais.push('<span class="tag" style="background:var(--paper);color:var(--muted)">chatbot '+l.chatbot_mode+'</span>');
+ var linhaSinais=sinais.length?'<div style="margin:5px 0">'+sinais.join(' ')+'</div>':'';
+ var detalhe=[l.data_confidence?'confiança '+l.data_confidence:null,l.call_attempts?l.call_attempts+' tentativa(s)':null,l.interest_status?l.interest_status:null].filter(Boolean).join(' · ');
+ return '<div class="card" draggable="true" ondragstart="dragIni(event,\''+l.slug+'\')" ondragend="dragFim(event)" style="--cor:'+CORES[l.status]+'"><div class="nm">'+l.nome+f+'</div><div class="mt">'+(l.nota?'★ '+l.nota+' ('+l.avaliacoes+')':'')+(l.cidade?' · '+l.cidade:'')+'</div>'+linhaSinais+(detalhe?'<div class="mt">'+detalhe+'</div>':'')+(l.motivo?'<div class="motivo">'+l.motivo+'</div>':'')+(l.obs?'<div class="mt">'+l.obs+'</div>':'')+(l.valor?'<div class="valor">'+l.valor.toLocaleString('pt-PT')+' €'+(l.manutencao?' <span style="color:var(--muted);font-weight:600;font-size:11px">+ '+l.manutencao.toLocaleString('pt-PT')+' €/mês</span>':'')+'</div>':'')+acoes(l)+'</div>'}
 function vGeral(){
  var ls=fil(),at=ativos();
  var props=ls.filter(function(l){return l.status==='proposta'});
  var fu=props.filter(function(l){return dias(l.dataProposta)>=4});
  var fech=ls.filter(function(l){return l.status==='fechado'});
  var receita=fech.reduce(function(a,l){return a+(l.valor||0)},0);
+ var mrr=fech.reduce(function(a,l){return a+(l.monthly_value||l.manutencao||0)},0);
  var pot=at.length*700;
- var html='<div class="stats">'+[['Leads ativos',at.length,''],['Propostas em curso',props.length,''],['Follow-ups pendentes',fu.length,'ambar'],['Fechados',fech.length,'verde'],['Receita fechada',receita.toLocaleString('pt-PT')+' €','verde'],['Potencial (€700/página)',pot.toLocaleString('pt-PT')+' €','laranja']].map(function(s){return '<div class="stat '+s[2]+'"><div class="n">'+s[1]+'</div><div class="l">'+s[0]+'</div></div>'}).join('')+'</div>';
+ var semSite=at.filter(function(l){return l.opportunity_type==='SEM_SITE'}).length;
+ var siteFraco=at.filter(function(l){return l.opportunity_type==='SITE_FRACO'}).length;
+ var porLigar=at.filter(function(l){return !l.call_status||l.call_status==='NAO_CONTACTADO'}).length;
+ var ligadas=at.filter(function(l){return l.call_status&&l.call_status!=='NAO_CONTACTADO'}).length;
+ var interessados=ls.filter(function(l){return l.status==='interessado'||(l.interest_status||'').indexOf('INTERESSADO')===0}).length;
+ var conceitosProntos=ls.filter(function(l){return l.concept_status==='criado'||l.concept_status==='aprovado'}).length;
+ var demosAprovadas=ls.filter(function(l){return l.demo_approved}).length;
+ var emProducao=ls.filter(function(l){return l.status==='redesenhado'||l.status==='auditoria'}).length;
+ var html='<div class="stats">'+[['Leads ativos',at.length,''],['Sem website',semSite,'laranja'],['Sites fracos',siteFraco,''],['Chamadas por fazer',porLigar,'ambar'],['Chamadas realizadas',ligadas,''],['Interessados',interessados,'verde'],['Conceitos prontos',conceitosProntos,''],['Demos aprovadas',demosAprovadas,'verde'],['Em produção',emProducao,''],['Propostas em curso',props.length,''],['Follow-ups pendentes',fu.length,'ambar'],['Fechados',fech.length,'verde'],['Receita fechada',receita.toLocaleString('pt-PT')+' €','verde'],['Potencial (€700/página)',pot.toLocaleString('pt-PT')+' €','laranja'],['MRR (manutenções)',mrr.toLocaleString('pt-PT')+' €/mês','laranja']].map(function(s){return '<div class="stat '+s[2]+'"><div class="n">'+s[1]+'</div><div class="l">'+s[0]+'</div></div>'}).join('')+'</div>';
  var max=Math.max.apply(null,ORDEM.map(function(s){return ls.filter(function(l){return l.status===s}).length}).concat([1]));
  html+='<div class="painel funil"><h2>Funil do pipeline</h2>'+ORDEM.map(function(s){var n=ls.filter(function(l){return l.status===s}).length;return '<div class="linha"><span>'+NOMES[s]+'</span><div class="barra"><div class="fill" style="width:'+(n/max*100)+'%;background:'+CORES[s]+'"></div></div><b>'+n+'</b></div>'}).join('')+'</div>';
+ var estr=Object.keys(ESTRATEGIAS);
+ var maxE=Math.max.apply(null,estr.map(function(e){return at.filter(function(l){return l.outreach_strategy===e}).length}).concat([1]));
+ html+='<div class="painel funil"><h2>Distribuição por estratégia</h2>'+estr.map(function(e){var n=at.filter(function(l){return l.outreach_strategy===e}).length;return '<div class="linha"><span>'+ESTRATEGIAS[e]+'</span><div class="barra"><div class="fill" style="width:'+(n/maxE*100)+'%;background:var(--accent)"></div></div><b>'+n+'</b></div>'}).join('')+'</div>';
+ var prioritarios=at.filter(function(l){return(!l.call_status||l.call_status==='NAO_CONTACTADO')&&l.opportunity_score!=null}).sort(function(a,b){return(b.opportunity_score||0)-(a.opportunity_score||0)}).slice(0,5);
+ html+='<div class="painel"><h2>Oportunidades prioritárias</h2>'+(prioritarios.length?prioritarios.map(function(l){return '<div class="fup-item"><b>'+l.nome+'</b><span class="dias" style="background:var(--ok-soft);color:var(--ok)">score '+l.opportunity_score+'</span><span style="color:var(--muted);font-size:12px">'+(ESTRATEGIAS[l.outreach_strategy]||'—')+'</span></div>'}).join(''):'<div class="vazio">Sem leads por contactar.</div>')+'</div>';
+ var bloqueios=ls.filter(function(l){return l.human_review_required&&!l.human_approved&&!l.demo_approved&&!l.concept_approved});
+ html+='<div class="painel"><h2>Bloqueios de produção (revisão humana pendente)</h2>'+(bloqueios.length?bloqueios.map(function(l){return '<div class="fup-item"><b>'+l.nome+'</b><span style="color:var(--muted);font-size:12px">'+(l.qualification_reason||l.discard_reason||'sem motivo registado')+'</span></div>'}).join(''):'<div class="vazio">Sem bloqueios pendentes.</div>')+'</div>';
  html+='<div class="painel"><h2>Follow-ups pendentes (4+ dias sem resposta)</h2>'+(fu.length?fu.map(function(l){return '<div class="fup-item"><b>'+l.nome+'</b><span class="dias">'+dias(l.dataProposta)+' dias</span><span style="color:var(--muted);font-size:12px">proposta em '+l.dataProposta+'</span>'+(l.whatsapp?'<a style="margin-left:auto;font-size:12px;font-weight:700;color:var(--accent-2)" href="https://wa.me/'+l.whatsapp+'" target="_blank">chamar no WhatsApp →</a>':'')+'</div>'}).join(''):'<div class="vazio">Nenhum follow-up pendente. 👌</div>')+'</div>';
  return html}
-function vPipeline(){var por={};fil().forEach(function(l){(por[l.status]=por[l.status]||[]).push(l)});
- return '<p class="dica-drag">Arrasta um cartão para mudar o estado — os automáticos (redesenhado, publicado, proposta) o plugin move sozinho; usa o arrasto principalmente para <b>Respondeu</b> e <b>Fechado</b>.</p><div class="board">'+ORDEM.concat(['descartado']).map(function(s){var arr=por[s]||[];return '<div class="col" data-st="'+s+'" ondragover="dragSobre(event)" ondragleave="dragSai(event)" ondrop="solta(event,\''+s+'\')"><h3>'+NOMES[s]+'<span>'+arr.length+'</span></h3><div class="cards">'+(arr.length?arr.map(card).join(''):'<div class="vazio">solta aqui</div>')+'</div></div>'}).join('')+'</div>'}
+var pipeFiltro='todos';
+var PIPE_FILTROS=[['todos','Todos'],['SEM_SITE','Sem site'],['SITE_FRACO','Site fraco'],['CALL_FIRST','Chamada primeiro'],['CONCEITO_FIRST','Conceito primeiro'],['DEMO_FIRST','Demo primeiro'],['score_alto','Score alto (88+)'],['follow_up','Follow-up'],['crm','CRM planeado'],['chatbot','Chatbot planeado']];
+function aplicaPipeFiltro(arr){
+ if(pipeFiltro==='todos')return arr;
+ if(pipeFiltro==='SEM_SITE'||pipeFiltro==='SITE_FRACO')return arr.filter(function(l){return l.opportunity_type===pipeFiltro});
+ if(['CALL_FIRST','CONCEITO_FIRST','DEMO_FIRST'].indexOf(pipeFiltro)>=0)return arr.filter(function(l){return l.outreach_strategy===pipeFiltro});
+ if(pipeFiltro==='score_alto')return arr.filter(function(l){return(l.opportunity_score||0)>=88});
+ if(pipeFiltro==='follow_up')return arr.filter(function(l){return(l.status==='proposta'&&dias(l.dataProposta)>=4)||(l.next_contact_at&&new Date(l.next_contact_at)<=new Date())});
+ if(pipeFiltro==='crm')return arr.filter(function(l){return l.crm_enabled});
+ if(pipeFiltro==='chatbot')return arr.filter(function(l){return l.chatbot_mode&&l.chatbot_mode!=='desativado'});
+ return arr}
+function setPipeFiltro(v){pipeFiltro=v;render()}
+function vPipeline(){var base=aplicaPipeFiltro(fil());var por={};base.forEach(function(l){(por[l.status]=por[l.status]||[]).push(l)});
+ var barra='<div class="cmp-tabs">'+PIPE_FILTROS.map(function(f){return '<button class="'+(pipeFiltro===f[0]?'on':'')+'" onclick="setPipeFiltro(\''+f[0]+'\')">'+f[1]+'</button>'}).join('')+'</div>';
+ return barra+'<p class="dica-drag">Arrasta um cartão para mudar o estado — os automáticos (contacto, interessado, conceito, redesenhado, auditoria, publicado, proposta) o plugin move sozinho; usa o arrasto principalmente para <b>Negociação</b> e <b>Fechado</b>.</p><div class="board">'+ORDEM.concat(['descartado']).map(function(s){var arr=por[s]||[];return '<div class="col" data-st="'+s+'" ondragover="dragSobre(event)" ondragleave="dragSai(event)" ondrop="solta(event,\''+s+'\')"><h3>'+NOMES[s]+'<span>'+arr.length+'</span></h3><div class="cards">'+(arr.length?arr.map(card).join(''):'<div class="vazio">solta aqui</div>')+'</div></div>'}).join('')+'</div>'}
 function vClientes(){var ls=fil().slice().sort(function(a,b){var x=a[sortCol]||'',y=b[sortCol]||'';return(x<y?-1:x>y?1:0)*(sortAsc?1:-1)});
  var pp=pagSize();var total=ls.length,paginas=Math.max(1,Math.ceil(total/pp));if(pag>paginas)pag=paginas;
  var ini=(pag-1)*pp,fim=Math.min(ini+pp,total);ls=ls.slice(ini,fim);
- return '<div class="painel tab"><div class="twrap"><table><thead><tr>'+[['nome','Cliente'],['nota','Nota'],['avaliacoes','Aval.'],['cidade','Cidade'],['status','Estado'],['valor','Valor'],['x','Contacto / páginas']].map(function(c){return '<th onclick="ordenar(\''+c[0]+'\')">'+c[1]+(sortCol===c[0]?(sortAsc?' ↑':' ↓'):'')+'</th>'}).join('')+'</tr></thead><tbody>'+ls.map(function(l){return '<tr><td><b>'+l.nome+'</b><div style="color:var(--muted);font-size:11.5px">'+(l.email||'sem e-mail')+'</div></td><td>'+(l.nota?'★ '+l.nota:'—')+'</td><td>'+(l.avaliacoes||'—')+'</td><td>'+(l.cidade||'—')+'</td><td>'+pillStatus(l.status)+'</td><td>'+(l.valor?l.valor.toLocaleString('pt-PT')+' €':'—')+'</td><td>'+acoes(l)+'</td></tr>'}).join('')+'</tbody></table></div><div class="pagin"><span class="info">A mostrar '+(total?ini+1:0)+'–'+fim+' de '+total+' clientes</span><select onchange="mudaPorPag(this.value)"><option value="auto"'+(porPag==='auto'?' selected':'')+'>Auto ('+pp+' / página)</option>'+[10,25,50].map(function(n){return '<option value="'+n+'"'+(porPag===n?' selected':'')+'>'+n+' / página</option>'}).join('')+'</select><button onclick="irPag('+(pag-1)+')"'+(pag<=1?' disabled':'')+'>‹</button>'+Array.apply(null,{length:paginas}).map(function(_,i){return '<button class="'+(pag===i+1?'on':'')+'" onclick="irPag('+(i+1)+')">'+(i+1)+'</button>'}).join('')+'<button onclick="irPag('+(pag+1)+')"'+(pag>=paginas?' disabled':'')+'>›</button></div></div>'}
+ return '<div class="painel tab"><div class="twrap"><table><thead><tr>'+[['nome','Cliente'],['opportunity_type','Oportunidade'],['outreach_strategy','Estratégia'],['nicho','Nicho'],['cidade','Cidade'],['nota','Nota'],['avaliacoes','Aval.'],['opportunity_score','Score'],['data_confidence','Confiança'],['status','Estado'],['decision_maker','Decisor'],['next_contact_at','Próx. contacto'],['valor','Valor'],['x','CRM/Chatbot'],['x','Contacto / páginas']].map(function(c){return '<th onclick="ordenar(\''+c[0]+'\')">'+c[1]+(sortCol===c[0]?(sortAsc?' ↑':' ↓'):'')+'</th>'}).join('')+'</tr></thead><tbody>'+ls.map(function(l){return '<tr><td><b>'+l.nome+'</b><div style="color:var(--muted);font-size:11.5px">'+(l.email||'sem e-mail')+'</div></td><td>'+(l.opportunity_type||'—')+'</td><td>'+(ESTRATEGIAS[l.outreach_strategy]||'—')+'</td><td>'+(l.nicho||'—')+'</td><td>'+(l.cidade||'—')+'</td><td>'+(l.nota?'★ '+l.nota:'—')+'</td><td>'+(l.avaliacoes||'—')+'</td><td>'+(l.opportunity_score!=null?l.opportunity_score:'—')+'</td><td>'+(l.data_confidence||'—')+'</td><td>'+pillStatus(l.status)+'</td><td>'+(l.decision_maker||'—')+'</td><td>'+(l.next_contact_at||'—')+'</td><td>'+(l.valor?l.valor.toLocaleString('pt-PT')+' €':'—')+'</td><td>'+((l.crm_enabled?'CRM':'')+((l.chatbot_mode&&l.chatbot_mode!=='desativado')?' · chat:'+l.chatbot_mode:'')||'—')+'</td><td>'+acoes(l)+'</td></tr>'}).join('')+'</tbody></table></div><div class="pagin"><span class="info">A mostrar '+(total?ini+1:0)+'–'+fim+' de '+total+' clientes</span><select onchange="mudaPorPag(this.value)"><option value="auto"'+(porPag==='auto'?' selected':'')+'>Auto ('+pp+' / página)</option>'+[10,25,50].map(function(n){return '<option value="'+n+'"'+(porPag===n?' selected':'')+'>'+n+' / página</option>'}).join('')+'</select><button onclick="irPag('+(pag-1)+')"'+(pag<=1?' disabled':'')+'>‹</button>'+Array.apply(null,{length:paginas}).map(function(_,i){return '<button class="'+(pag===i+1?'on':'')+'" onclick="irPag('+(i+1)+')">'+(i+1)+'</button>'}).join('')+'<button onclick="irPag('+(pag+1)+')"'+(pag>=paginas?' disabled':'')+'>›</button></div></div>'}
 function irPag(n){pag=n;render()}
 function mudaPorPag(v){porPag=v==='auto'?'auto':parseInt(v);pag=1;render()}
-function vSites(){var ls=fil().filter(function(l){return['redesenhado','publicado','proposta','respondeu','fechado'].indexOf(l.status)>=0});
- return ls.length?'<div class="sites-grid">'+ls.map(function(l){
-  var pg='sites/'+l.slug+'/'+l.slug+'.html';
+var sitesFiltro='todos';
+var SITES_FILTROS=[['todos','Todos'],['conceito','Conceito'],['criado_raiz','Criado de raiz'],['redesign','Redesign'],['em_producao','Em produção'],['auditoria','Auditoria'],['demo_pronta','Demo pronta'],['bloqueado','Bloqueado'],['crm','CRM planeado'],['chatbot','Chatbot planeado'],['seo_baixo','SEO baixo'],['aeo_baixo','AEO baixo'],['geo_baixo','GEO baixo']];
+function aplicaSitesFiltro(arr){
+ if(sitesFiltro==='todos')return arr;
+ if(sitesFiltro==='conceito')return arr.filter(function(l){return l.status==='conceito'});
+ if(sitesFiltro==='criado_raiz')return arr.filter(function(l){return l.opportunity_type==='SEM_SITE'});
+ if(sitesFiltro==='redesign')return arr.filter(function(l){return l.opportunity_type&&l.opportunity_type!=='SEM_SITE'});
+ if(sitesFiltro==='em_producao')return arr.filter(function(l){return l.status==='redesenhado'});
+ if(sitesFiltro==='auditoria')return arr.filter(function(l){return l.status==='auditoria'});
+ if(sitesFiltro==='demo_pronta')return arr.filter(function(l){return l.demo_approved});
+ if(sitesFiltro==='bloqueado')return arr.filter(function(l){return l.audit_status==='BLOQUEADO'});
+ if(sitesFiltro==='crm')return arr.filter(function(l){return l.crm_enabled});
+ if(sitesFiltro==='chatbot')return arr.filter(function(l){return l.chatbot_mode&&l.chatbot_mode!=='desativado'});
+ if(sitesFiltro==='seo_baixo')return arr.filter(function(l){return l.seo_score!=null&&l.seo_score<60});
+ if(sitesFiltro==='aeo_baixo')return arr.filter(function(l){return l.aeo_score!=null&&l.aeo_score<60});
+ if(sitesFiltro==='geo_baixo')return arr.filter(function(l){return l.geo_score!=null&&l.geo_score<60});
+ return arr}
+function setSitesFiltro(v){sitesFiltro=v;render()}
+function vSites(){var base=fil().filter(function(l){return['conceito','redesenhado','auditoria','publicado','proposta','respondeu','fechado'].indexOf(l.status)>=0});
+ var ls=aplicaSitesFiltro(base);
+ var barra='<div class="cmp-tabs">'+SITES_FILTROS.map(function(f){return '<button class="'+(sitesFiltro===f[0]?'on':'')+'" onclick="setSitesFiltro(\''+f[0]+'\')">'+f[1]+'</button>'}).join('')+'</div>';
+ if(!ls.length)return barra+'<div class="painel vazio">Nenhum site neste filtro — corre /criar-conceito, /criar-site ou /redesenhar.</div>';
+ return barra+'<div class="sites-grid">'+ls.map(function(l){
+  var pg=l.status==='conceito'?(l.concept_path||('conceitos/'+l.slug+'/mockup.html')):'sites/'+l.slug+'/'+l.slug+'.html';
   var prim=l.urlNova?'<a class="prim" href="'+l.urlNova+'" target="_blank">Ver no ar ↗</a>':'<a class="prim" href="'+pg+'" target="_blank">Ver página</a>';
   var ic=[];
   if(l.siteAntigo)ic.push('<a href="'+l.siteAntigo+'" target="_blank" title="site antigo do cliente">antigo</a>');
@@ -268,8 +335,10 @@ function vSites(){var ls=fil().filter(function(l){return['redesenhado','publicad
   if(l.email&&l.email.indexOf('@')>0)ic.push('<a href="mailto:'+l.email+'">e-mail</a>');
   ic.push('<a href="#" onclick="abrirEdit(\''+l.slug+'\');return false">✎ dados</a>');
   ic.push('<a href="#" class="del" onclick="deletar(\''+l.slug+'\');return false">✕</a>');
-  return '<div class="site-card"><div class="prev"><iframe src="'+pg+'" loading="lazy"></iframe></div><div class="info"><div class="s-head"><span class="s-nm">'+l.nome+'</span>'+pillStatus(l.status)+'</div><div class="s-sub">'+[l.nicho,l.cidade,(l.nota?'★ '+l.nota+' ('+l.avaliacoes+')':null)].filter(Boolean).join(' · ')+'</div><div class="s-main">'+prim+'<a class="sec" href="sites/'+l.slug+'/'+l.slug+'-editor.html" target="_blank">Editar site</a></div><div class="s-icons">'+ic.join('')+'</div></div></div>'
- }).join('')+'</div>':'<div class="painel vazio">Nenhum site redesenhado ainda — corre /redesenhar.</div>'}
+  var scores=[['SEO',l.seo_score],['AEO',l.aeo_score],['GEO',l.geo_score]].filter(function(s){return s[1]!=null}).map(function(s){return s[0]+' '+s[1]}).join(' · ');
+  var auditoria=l.audit_status?'<span class="pill ct-'+(l.audit_status==='BLOQUEADO'?'pendente':(l.audit_status==='AVISO'?'enviado':'assinado'))+'">'+l.audit_status+'</span>':'';
+  return '<div class="site-card"><div class="prev"><iframe src="'+pg+'" loading="lazy"></iframe></div><div class="info"><div class="s-head"><span class="s-nm">'+l.nome+'</span>'+pillStatus(l.status)+'</div><div class="s-sub">'+[l.nicho,l.cidade,(l.nota?'★ '+l.nota+' ('+l.avaliacoes+')':null)].filter(Boolean).join(' · ')+'</div>'+(scores||auditoria?'<div class="s-sub">'+scores+(scores&&auditoria?' · ':'')+auditoria+'</div>':'')+'<div class="s-main">'+prim+'<a class="sec" href="sites/'+l.slug+'/'+l.slug+'-editor.html" target="_blank">Editar site</a></div><div class="s-icons">'+ic.join('')+'</div></div></div>'
+ }).join('')+'</div>'}
 function vFollowup(){var fu=fil().filter(function(l){return l.status==='proposta'&&dias(l.dataProposta)>=4});
  return '<div class="painel"><h2>Propostas à espera de follow-up</h2>'+(fu.length?fu.map(card).join(''):'<div class="vazio">Nenhum follow-up pendente.</div>')+'</div>'}
 function abrirContrato(slug,nome){document.getElementById('doc-titulo').textContent='Contrato — '+nome;document.getElementById('doc-frame').src='sites/'+slug+'/contrato-'+slug+'.html';document.getElementById('doc-bg').classList.add('aberto')}

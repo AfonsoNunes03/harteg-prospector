@@ -6,6 +6,28 @@ O formato segue, de forma livre, o espírito de [Keep a Changelog](https://keepa
 
 ## [Não lançado]
 
+### MVP Comercial 1 — prospeção sem site, scoring, cold calls, rondas, conceito e portão de produção
+
+Evolução do plugin de "só sites com site fraco" para um ciclo comercial completo: encontrar
+negócios sem website (deixam de ser descartados automaticamente), classificar, pontuar
+com um score explicável e determinístico, qualificar por chamada antes de produzir
+qualquer site, e só criar/redesenhar depois de aprovação humana explícita.
+
+- **Adicionado**: classificação de leads (`SEM_SITE`, `SITE_FRACO`, `SITE_RAZOAVEL`, `SITE_BOM`, `INATIVO`, `DADOS_INSUFICIENTES`, `DIRETORIO_TERCEIROS`, `DUPLICADO`) na skill `prospeccao-maps`.
+- **Adicionado**: skill `scoring-oportunidade` com motor determinístico (`references/scoring.py`, sem dependências) — score 0-100, breakdown explicável, estratégia recomendada (`CALL_FIRST`/`CONCEITO_FIRST`/`DEMO_FIRST`/`HUMAN_REVIEW`).
+- **Adicionado**: skill `portao-producao` (`references/portao_producao.py`) — bloqueia `/criar-site` e `/redesenhar` sem aprovação humana explícita (demo/conceito aprovados, interesse confirmado, ou override humano). O score/estratégia **nunca** autorizam produção sozinhos.
+- **Adicionado**: comandos `/preparar-chamada`, `/registar-chamada` (skill `cold-call`), `/selecionar-ronda`, `/relatorio-ronda` (skill `rondas-comerciais`), `/criar-conceito` (skill `conceito-rapido`), `/aprovar-conceito`, `/aprovar-demo`, `/criar-site`, `/auditar-site`.
+- **Adicionado**: skill `seo-aeo-geo` (checklist SEO/AEO/GEO + ficha de entidade GEO), integrada em `redesign-premium`, `/criar-site` e `/auditar-site`.
+- **Adicionado**: `/prospectar` passa a aceitar `--todos` (padrão), `--sem-site`, `--site-fraco`.
+- **Alterado**: `/redesenhar` passa a verificar o portão de produção por cliente antes de gerar qualquer HTML.
+- **Alterado**: schema do `prospector.db` estendido (migração idempotente via `ALTER TABLE ADD COLUMN`, backup automático `.bak-AAAAMMDDHHMMSS` antes da 1ª alteração, `schema_info.versao`) com os campos de classificação, scoring, chamadas, rondas, conceito/demo, features (CRM/chatbot planeados) e auditoria. Ver `dashboard-leads/SKILL.md`.
+- **Alterado**: dashboard (Visão geral, Pipeline, Clientes, Sites) com novas métricas, filtros e colunas — sidebar/paleta/tipografia preservadas, sem redesign.
+- **Adicionado**: `docs/arquitetura-crm-chatbot-futura.md` (planeamento, não implementado) e `docs/privacidade-rgpd.md`.
+- **Adicionado**: testes (`scripts/testar_scoring.py`, `testar_portao.py`, `testar_migracao.py`, `testar_conteudo_mvp1.py`, `executar_testes.py`) e `validar-estrutura.py` atualizado com os novos comandos/skills.
+- **Não implementado nesta fase** (documentado como plano futuro, propositadamente): CRM de produção entregue ao cliente, chatbot de IA real, autenticação multi-tenant, faturação, deploy automático real, publicação/envio automáticos.
+
+### Correções de segurança e robustez
+
 Correções de segurança e robustez identificadas numa auditoria técnica interna, aplicadas localmente antes de qualquer publicação:
 
 ### Corrigido
