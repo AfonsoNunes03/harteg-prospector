@@ -51,7 +51,7 @@ main{margin-left:232px;flex:1;min-width:0;padding:22px 28px 0;height:100vh;displ
 .board::-webkit-scrollbar,.cards::-webkit-scrollbar{height:9px;width:9px}
 .board::-webkit-scrollbar-thumb,.cards::-webkit-scrollbar-thumb{background:var(--line);border-radius:8px}
 .board::-webkit-scrollbar-thumb:hover,.cards::-webkit-scrollbar-thumb:hover{background:var(--cinza)}
-.col{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 8px 8px 12px;flex:0 0 272px;width:272px;display:flex;flex-direction:column;min-height:0}
+.col{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 8px 8px 12px;flex:1 1 0;min-width:180px;display:flex;flex-direction:column;min-height:0}
 .cards{flex:1;overflow-y:auto;min-height:0;padding-right:6px}
 .col>h3{font-size:11.5px;text-transform:uppercase;letter-spacing:.7px;margin:2px 4px 12px;display:flex;justify-content:space-between;color:var(--muted);flex:0 0 auto}
 .card{background:var(--white);border:1px solid var(--line);border-top:3px solid var(--cor,var(--accent));border-radius:11px;padding:13px;margin-bottom:10px;box-shadow:0 1px 2px #0000000a}
@@ -143,6 +143,37 @@ select.mini{border:1px solid var(--line);border-radius:8px;padding:5px 8px;font-
 .cmp-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 .cmp-tabs button{border:1px solid var(--line);background:var(--white);padding:8px 16px;border-radius:20px;font-size:12.5px;font-weight:700;cursor:pointer;color:var(--muted);font-family:var(--sans)}
 .cmp-tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.mais-menu{position:absolute;top:100%;left:0;margin-top:6px;background:var(--white);border:1px solid var(--line);border-radius:10px;padding:6px;display:flex;flex-direction:column;gap:4px;box-shadow:0 6px 18px #00000018;z-index:20;min-width:180px}
+.mais-menu button{text-align:left;white-space:nowrap}
+#painel-bg{position:fixed;inset:0;background:#00000030;display:none;z-index:45;justify-content:flex-end}
+#painel-bg.aberto{display:flex}
+#painel-lat{width:360px;max-width:92vw;height:100%;background:var(--white);box-shadow:-6px 0 24px #00000018;padding:22px;overflow-y:auto}
+#painel-lat h2{font-family:var(--serif);font-size:18px;margin:0 0 8px}
+#painel-lat .campo{margin:12px 0;font-size:13px}
+#painel-lat .campo b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:2px;font-weight:700}
+#painel-lat .fech-painel{border:0;background:none;color:var(--muted);font-size:13px;cursor:pointer;float:right;font-family:var(--sans)}
+#concl-bg{position:fixed;inset:0;background:#00000055;display:none;align-items:center;justify-content:center;z-index:55}
+#concl-bg.aberto{display:flex}
+#concl{background:var(--white);border-radius:16px;padding:22px;width:340px;max-width:90vw}
+#concl h2{font-family:var(--serif);font-size:17px;margin:0 0 6px}
+.concl-opcoes{display:flex;flex-direction:column;gap:8px;margin:10px 0 4px}
+.concl-opcoes button{border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:10px 14px;font-size:13.5px;font-weight:700;text-align:left;cursor:pointer;font-family:var(--sans);color:var(--ink)}
+.concl-opcoes button:hover{border-color:var(--accent);color:var(--accent-2);background:var(--accent-soft)}
+#conf-bg{position:fixed;inset:0;background:#00000055;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;z-index:65;opacity:0;transition:opacity .16s ease}
+#conf-bg.aberto{display:flex;opacity:1}
+#conf{background:var(--white);border-radius:16px;padding:24px;width:380px;max-width:90vw;box-shadow:0 20px 50px #00000030;transform:scale(.94) translateY(6px);transition:transform .16s ease}
+#conf-bg.aberto #conf{transform:scale(1) translateY(0)}
+#conf h2{font-family:var(--serif);font-size:18px;margin:0 0 8px}
+#conf p{font-size:13.5px;color:var(--muted);margin:0;line-height:1.5}
+#conf .mbot{display:flex;gap:8px;justify-content:flex-end;margin-top:20px}
+#conf .mbot button{border:0;border-radius:9px;padding:9px 16px;font-size:13px;font-weight:700;cursor:pointer;font-family:var(--sans)}
+#conf .cancelar{background:var(--paper);color:var(--ink)}
+#conf .perigo{background:#B0483B;color:#fff}
+#conf .perigo:hover{background:#943B30}
+#conf .primario{background:var(--accent);color:#fff}
+#conf .primario:hover{background:var(--accent-2)}
+@media(max-width:480px){#conf{width:92vw;padding:20px}}
+@media(prefers-reduced-motion:reduce){#conf-bg,#conf{transition:none}}
 .cmp-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;flex:1 1 auto;min-height:0}
 .cmp-col{display:flex;flex-direction:column;background:var(--white);border:1px solid var(--line);border-radius:14px;overflow:hidden;min-height:0}
 .cmp-col .cab{padding:9px 14px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--line)}
@@ -158,7 +189,7 @@ select.mini{border:1px solid var(--line);border-radius:8px;padding:5px 8px;font-
   <div class="side-foot">Alimentado pelo plugin <b>harteg-prospector</b>. Cliente respondeu ou fechou negócio? Diz ao Claude que ele atualiza aqui.</div>
 </aside>
 <main>
-  <div class="topbar"><h1 id="titulo">Visão geral</h1><span class="upd" id="upd"></span><span class="modo file" id="modo" title="Abre pelo iniciar-dashboard.bat para guardar na base de dados">modo ficheiro</span><button id="limpar-ov" style="display:none;border:1px solid var(--line);background:var(--white);color:var(--muted);font-size:11px;font-weight:700;padding:4px 10px;border-radius:12px;cursor:pointer;font-family:var(--sans)" onclick="if(confirm('Descartar as edições feitas neste browser e voltar aos dados do plugin?')){localStorage.removeItem('prospector_ov');location.reload()}">limpar edições locais</button><input class="busca" id="busca" placeholder="Procurar cliente, nicho, cidade..."></div>
+  <div class="topbar"><h1 id="titulo">Visão geral</h1><span class="upd" id="upd"></span><span class="modo file" id="modo" title="Abre pelo iniciar-dashboard.bat para guardar na base de dados">modo ficheiro</span><button id="limpar-ov" style="display:none;border:1px solid var(--line);background:var(--white);color:var(--muted);font-size:11px;font-weight:700;padding:4px 10px;border-radius:12px;cursor:pointer;font-family:var(--sans)" onclick="limparEdicoesLocais()">limpar edições locais</button><input class="busca" id="busca" placeholder="Procurar cliente, nicho, cidade..."></div>
   <div id="view"></div>
 </main>
 <div id="doc-bg"><div class="doc-bar"><b id="doc-titulo">Contrato</b><span class="sp"></span><button class="imp" onclick="printDoc()">🖨 Imprimir / Guardar PDF</button><button class="fech" onclick="fecharDoc()">Fechar ✕</button></div><iframe id="doc-frame"></iframe></div>
@@ -180,6 +211,23 @@ select.mini{border:1px solid var(--line);border-radius:8px;padding:5px 8px;font-
 <label>Observações</label><textarea id="m-obs" rows="2"></textarea>
 <div class="mbot"><button class="cancelar" onclick="fecharEdit()">Cancelar</button><button class="salvar" onclick="salvarEdit()">Guardar</button></div>
 </div></div>
+<div id="painel-bg" onclick="if(event.target===this)fecharPainel()"><div id="painel-lat"><button class="fech-painel" onclick="fecharPainel()">Fechar ✕</button><div id="painel-conteudo"></div></div></div>
+<div id="concl-bg" onclick="if(event.target===this)fecharConcluido()"><div id="concl">
+<h2>Mover para Concluído</h2>
+<p style="font-size:12.5px;color:var(--muted);margin:0 0 4px">Escolhe o motivo — fica registado no lead.</p>
+<div class="concl-opcoes">
+<button onclick="escolherConcluido('fechado')">✓ Fechado</button>
+<button onclick="escolherConcluido('SEM_INTERESSE')">Sem interesse</button>
+<button onclick="escolherConcluido('JA_TEM_FORNECEDOR')">Já tem fornecedor</button>
+<button onclick="escolherConcluido('DESCARTADO')">Descartado</button>
+</div>
+<div class="mbot"><button class="cancelar" onclick="fecharConcluido()">Cancelar</button></div>
+</div></div>
+<div id="conf-bg" onclick="if(event.target===this)fecharConfirm(false)"><div id="conf" role="alertdialog" aria-modal="true" aria-labelledby="conf-titulo" aria-describedby="conf-desc">
+<h2 id="conf-titulo"></h2>
+<p id="conf-desc"></p>
+<div class="mbot"><button class="cancelar" id="conf-cancelar" onclick="fecharConfirm(false)">Cancelar</button><button id="conf-ok" onclick="fecharConfirm(true)">Confirmar</button></div>
+</div></div>
 <script id="dados" type="application/json">__DADOS__</script>
 <script>
 var D=JSON.parse(document.getElementById('dados').textContent);
@@ -193,7 +241,51 @@ var CORES={novo:'var(--novo)',contacto:'var(--contacto)',interessado:'var(--inte
 var NOMES={novo:'Novo',contacto:'Contacto',interessado:'Interessado',conceito:'Conceito',redesenhado:'Em produção',auditoria:'Auditoria',publicado:'Demo/Publicado',proposta:'Proposta',respondeu:'Negociação',fechado:'Fechado',descartado:'Descartado'};
 var ORDEM=['novo','contacto','interessado','conceito','redesenhado','auditoria','publicado','proposta','respondeu','fechado'];
 var ESTRATEGIAS={CALL_FIRST:'Chamada primeiro',CONCEITO_FIRST:'Conceito primeiro',DEMO_FIRST:'Demo primeiro',HUMAN_REVIEW:'Revisão humana'};
-var view='geral',busca='',sortCol='nome',sortAsc=true,pag=1,porPag='auto';
+/* Agrupamento visual do Kanban — camada só de leitura sobre `status` (+ call_status/concept_approved/demo_approved/discard_reason).
+   Nunca escreve estes campos; o drag-and-drop continua a gravar apenas `status` (ver solta()/GRUPO_STATUS_PADRAO). */
+var GRUPOS_ORDEM=['novo','contacto','interessado','producao','negociacao','concluido'];
+var GRUPOS_NOMES={novo:'Novo',contacto:'Contacto',interessado:'Interessado',producao:'Produção',negociacao:'Negociação',concluido:'Concluído'};
+var GRUPOS_COR={novo:'var(--novo)',contacto:'var(--contacto)',interessado:'var(--interessado)',producao:'var(--rede)',negociacao:'var(--prop)',concluido:'var(--fech)'};
+var GRUPO_STATUS_PADRAO={novo:'novo',contacto:'contacto',interessado:'interessado',producao:'conceito',negociacao:'proposta'};
+var DISCARD_NOMES={SEM_INTERESSE:'Sem interesse',JA_TEM_FORNECEDOR:'Já tem fornecedor',EXPIRADO:'Expirado',DESCARTADO:'Descartado'};
+function estadoDetalhado(l){
+ if(l.status==='fechado')return{grupo:'concluido',label:'Fechado'};
+ if(l.status==='descartado')return{grupo:'concluido',label:DISCARD_NOMES[l.discard_reason]||'Descartado'};
+ if(l.status==='respondeu')return{grupo:'negociacao',label:l.call_status==='INTERESSADO_EM_REUNIAO'?'Reunião':'Negociação'};
+ if(l.status==='proposta')return{grupo:'negociacao',label:l.dataProposta?'Proposta enviada':'Proposta preparada'};
+ if(l.status==='publicado')return l.demo_approved?{grupo:'interessado',label:'Demo aprovada'}:{grupo:'producao',label:'Demo pronta'};
+ if(l.status==='auditoria')return{grupo:'producao',label:'Auditoria'};
+ if(l.status==='redesenhado')return{grupo:'producao',label:'Redesign em curso'};
+ if(l.status==='conceito')return l.concept_approved?{grupo:'interessado',label:'Conceito aprovado'}:{grupo:'producao',label:l.concept_status==='criado'?'Conceito pronto':'Conceito em criação'};
+ if(l.status==='interessado'){
+  if(l.call_status==='INTERESSADO_EM_REUNIAO')return{grupo:'interessado',label:'Interessado em reunião'};
+  if(l.call_status==='INTERESSADO_EM_DEMO')return{grupo:'interessado',label:'Interessado em demo'};
+  return{grupo:'interessado',label:'Interessado em conceito'};
+ }
+ if(l.status==='contacto'){
+  var map={NAO_ATENDEU:'Não atendeu',LIGAR_MAIS_TARDE:'Ligar mais tarde',SEM_DECISOR:'Sem decisor',PEDIU_EMAIL:'Pediu e-mail',FOLLOWUP_AGENDADO:'Follow-up agendado'};
+  if(l.call_status&&map[l.call_status])return{grupo:'contacto',label:map[l.call_status]};
+  return{grupo:'contacto',label:'Contacto a preparar'};
+ }
+ if(l.human_review_required&&!l.human_approved)return{grupo:'novo',label:'Revisão humana'};
+ if(l.qualification_reason)return{grupo:'novo',label:'Qualificado'};
+ return{grupo:'novo',label:'Novo'};
+}
+function proximaAcao(l){
+ if(l.status==='descartado'||l.status==='fechado')return null;
+ if(l.next_contact_at)return 'Contactar a '+l.next_contact_at;
+ if(l.status==='novo')return 'Preparar primeira chamada';
+ if(l.status==='contacto')return 'Continuar tentativas de contacto';
+ if(l.status==='interessado')return 'Avançar para conceito/demo';
+ if(l.status==='conceito'&&!l.concept_approved)return 'Apresentar conceito ao cliente';
+ if(l.status==='redesenhado')return 'Concluir produção do site';
+ if(l.status==='auditoria')return 'Rever auditoria SEO/AEO/GEO';
+ if(l.status==='publicado'&&!l.demo_approved)return 'Apresentar demo ao cliente';
+ if(l.status==='proposta')return l.dataProposta&&dias(l.dataProposta)>=4?'Fazer follow-up (atrasado)':'Aguardar resposta à proposta';
+ if(l.status==='respondeu')return 'Negociar / marcar reunião';
+ return null;
+}
+var view='geral',busca='',sortCol='nome',sortAsc=true,pag=1,porPag='auto',pipeMaisAberto=false;
 function pagSize(){if(porPag!=='auto')return porPag;var v=document.getElementById('view');var h=v?v.clientHeight:600;return Math.max(4,Math.floor((h-165)/59))}
 document.getElementById('upd').textContent='atualizado em '+(D.atualizado||'—');
 function dias(iso){if(!iso)return 0;return Math.floor((Date.now()-new Date(iso+'T12:00:00'))/864e5)}
@@ -203,9 +295,38 @@ function recarrega(){return fetch('/api/leads',{cache:'no-store'}).then(function
 function salvarOv(slug,ch){
  if(MODE==='db'){fetch('/api/leads/'+encodeURIComponent(slug),{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(ch)}).then(recarrega);return}
  OV[slug]=Object.assign(OV[slug]||{},ch);localStorage.setItem('prospector_ov',JSON.stringify(OV));leads=aplicaOv(D.leads||[]);render()}
-function deletar(slug){if(!confirm('Eliminar este lead do painel?'))return;
+/* Modal de confirmação genérico — substitui confirm()/alert()/prompt() nativos.
+   Uso: confirmar({titulo,desc,textoOk,perigo}).then(function(ok){ if(!ok)return; ...ação... }) */
+var confResolve=null,confUltimoFoco=null;
+function confirmar(opts){
+ return new Promise(function(resolve){
+  confResolve=resolve;confUltimoFoco=document.activeElement;
+  document.getElementById('conf-titulo').textContent=opts.titulo;
+  document.getElementById('conf-desc').textContent=opts.desc;
+  var ok=document.getElementById('conf-ok');
+  ok.textContent=opts.textoOk||'Confirmar';
+  ok.className=opts.perigo===false?'primario':'perigo';
+  document.getElementById('conf-bg').classList.add('aberto');
+  (opts.perigo===false?ok:document.getElementById('conf-cancelar')).focus();
+ })}
+function fecharConfirm(res){
+ document.getElementById('conf-bg').classList.remove('aberto');
+ if(confUltimoFoco&&confUltimoFoco.focus)confUltimoFoco.focus();
+ confUltimoFoco=null;
+ if(confResolve){var r=confResolve;confResolve=null;r(!!res)}}
+document.addEventListener('keydown',function(e){
+ if(document.getElementById('conf-bg').classList.contains('aberto')){
+  if(e.key==='Escape')fecharConfirm(false);
+  else if(e.key==='Tab'){e.preventDefault();var a=document.getElementById('conf-cancelar'),b=document.getElementById('conf-ok');(document.activeElement===a?b:a).focus()}
+  return}
+ if(e.key!=='Escape')return;
+ if(document.getElementById('concl-bg').classList.contains('aberto'))fecharConcluido();
+ else if(document.getElementById('modal-bg').classList.contains('aberto'))fecharEdit();
+ else if(document.getElementById('painel-bg').classList.contains('aberto'))fecharPainel()});
+function limparEdicoesLocais(){confirmar({titulo:'Descartar edições locais?',desc:'Vais perder as edições feitas neste browser e voltar aos dados originais do plugin. Esta ação não pode ser desfeita.',textoOk:'Descartar'}).then(function(ok){if(ok){localStorage.removeItem('prospector_ov');location.reload()}})}
+function deletar(slug){confirmar({titulo:'Eliminar lead?',desc:'Tens a certeza que queres eliminar este lead do painel? Esta ação não pode ser desfeita.',textoOk:'Eliminar'}).then(function(ok){if(!ok)return;
  if(MODE==='db'){fetch('/api/leads/'+encodeURIComponent(slug),{method:'DELETE'}).then(recarrega);return}
- OV[slug]=Object.assign(OV[slug]||{},{_del:true});localStorage.setItem('prospector_ov',JSON.stringify(OV));leads=aplicaOv(D.leads||[]);render()}
+ OV[slug]=Object.assign(OV[slug]||{},{_del:true});localStorage.setItem('prospector_ov',JSON.stringify(OV));leads=aplicaOv(D.leads||[]);render()})}
 var CFG={};
 var editSlug=null;
 function abrirEdit(slug){editSlug=slug;var l=leads.filter(function(x){return x.slug===slug})[0]||{};
@@ -244,16 +365,38 @@ function acoes(l){var a=[];
  a.push('<a href="#" class="del" onclick="deletar(\''+l.slug+'\');return false">✕ eliminar</a>');
  return '<div class="acoes">'+a.join('')+'</div>'}
 
-function card(l){var f=l.status==='proposta'&&dias(l.dataProposta)>=4?'<span class="tag fup">follow-up '+dias(l.dataProposta)+'d</span>':'';
+function card(l){var ed=estadoDetalhado(l);
+ var f=l.status==='proposta'&&dias(l.dataProposta)>=4?'<span class="tag fup">follow-up '+dias(l.dataProposta)+'d</span>':'';
  var sinais=[];
+ if(l.opportunity_type==='SEM_SITE')sinais.push('<span class="tag" style="background:var(--accent-soft);color:var(--accent-2)">SEM SITE</span>');
+ else if(l.opportunity_type==='SITE_FRACO')sinais.push('<span class="tag" style="background:var(--warn-soft);color:var(--warn)">SITE FRACO</span>');
  if(l.opportunity_score!=null)sinais.push('<span class="tag" style="background:var(--ok-soft);color:var(--ok)">score '+l.opportunity_score+'</span>');
- if(l.outreach_strategy)sinais.push('<span class="tag" style="background:var(--accent-soft);color:var(--accent-2)">'+(ESTRATEGIAS[l.outreach_strategy]||l.outreach_strategy)+'</span>');
- if(l.human_review_required&&!l.human_approved)sinais.push('<span class="tag fup">revisão humana</span>');
- if(l.crm_enabled)sinais.push('<span class="tag" style="background:var(--paper);color:var(--muted)">CRM</span>');
- if(l.chatbot_mode&&l.chatbot_mode!=='desativado')sinais.push('<span class="tag" style="background:var(--paper);color:var(--muted)">chatbot '+l.chatbot_mode+'</span>');
+ if(l.outreach_strategy)sinais.push('<span class="tag" style="background:var(--paper);color:var(--muted)">'+(ESTRATEGIAS[l.outreach_strategy]||l.outreach_strategy)+'</span>');
  var linhaSinais=sinais.length?'<div style="margin:5px 0">'+sinais.join(' ')+'</div>':'';
- var detalhe=[l.data_confidence?'confiança '+l.data_confidence:null,l.call_attempts?l.call_attempts+' tentativa(s)':null,l.interest_status?l.interest_status:null].filter(Boolean).join(' · ');
- return '<div class="card" draggable="true" ondragstart="dragIni(event,\''+l.slug+'\')" ondragend="dragFim(event)" style="--cor:'+CORES[l.status]+'"><div class="nm">'+l.nome+f+'</div><div class="mt">'+(l.nota?'★ '+l.nota+' ('+l.avaliacoes+')':'')+(l.cidade?' · '+l.cidade:'')+'</div>'+linhaSinais+(detalhe?'<div class="mt">'+detalhe+'</div>':'')+(l.motivo?'<div class="motivo">'+l.motivo+'</div>':'')+(l.obs?'<div class="mt">'+l.obs+'</div>':'')+(l.valor?'<div class="valor">'+l.valor.toLocaleString('pt-PT')+' €'+(l.manutencao?' <span style="color:var(--muted);font-weight:600;font-size:11px">+ '+l.manutencao.toLocaleString('pt-PT')+' €/mês</span>':'')+'</div>':'')+acoes(l)+'</div>'}
+ var pa=proximaAcao(l);
+ var alerta=l.technical_alerts||(l.audit_status==='BLOQUEADO'?'Auditoria bloqueada':null);
+ return '<div class="card" draggable="true" ondragstart="dragIni(event,\''+l.slug+'\')" ondragend="dragFim(event)" onclick="abrirPainel(\''+l.slug+'\')" style="--cor:'+GRUPOS_COR[ed.grupo]+'"><div class="nm">'+l.nome+f+'</div><div class="mt">'+ed.label+'</div>'+linhaSinais+(pa?'<div class="mt">→ '+pa+'</div>':'')+(alerta?'<div class="tag fup" style="display:block;margin-top:6px;width:fit-content">⚠ '+alerta+'</div>':'')+'</div>'}
+function abrirPainel(slug){var l=leads.filter(function(x){return x.slug===slug})[0];if(!l)return;
+ var ed=estadoDetalhado(l);
+ var campos=[['Nicho / cidade',[l.nicho,l.cidade].filter(Boolean).join(' · ')||'—'],
+  ['Avaliações',l.nota?('★ '+l.nota+' ('+(l.avaliacoes||0)+')'):'—'],
+  ['Confiança dos dados',l.data_confidence||'—'],
+  ['Tentativas de chamada',l.call_attempts?l.call_attempts+' tentativa(s)':'—'],
+  ['Estado de interesse',l.interest_status||'—'],
+  ['CRM / chatbot',(l.crm_enabled?'CRM':'')+((l.chatbot_mode&&l.chatbot_mode!=='desativado')?' · chat:'+l.chatbot_mode:'')||'—'],
+  ['Motivo',l.motivo||'—'],
+  ['Observações',l.obs||'—'],
+  ['Valor',l.valor?l.valor.toLocaleString('pt-PT')+' €':'—'],
+  ['Manutenção mensal',l.manutencao?l.manutencao.toLocaleString('pt-PT')+' €/mês':'—']];
+ document.getElementById('painel-conteudo').innerHTML='<h2>'+l.nome+'</h2><span class="pill" style="background:color-mix(in srgb,'+GRUPOS_COR[ed.grupo]+' 18%,white);color:'+GRUPOS_COR[ed.grupo]+'">'+ed.label+'</span>'+campos.map(function(c){return '<div class="campo"><b>'+c[0]+'</b>'+c[1]+'</div>'}).join('')+acoes(l);
+ document.getElementById('painel-bg').classList.add('aberto')}
+function fecharPainel(){document.getElementById('painel-bg').classList.remove('aberto')}
+var conclSlug=null;
+function abrirConcluido(slug){conclSlug=slug;document.getElementById('concl-bg').classList.add('aberto')}
+function fecharConcluido(){document.getElementById('concl-bg').classList.remove('aberto');conclSlug=null}
+function escolherConcluido(motivo){if(!conclSlug)return;var slug=conclSlug;fecharConcluido();
+ if(motivo==='fechado'){var v=prompt('Fechaste negócio! Valor cobrado (€):','700');var ch={status:'fechado'};if(v!==null&&v!==''&&!isNaN(parseFloat(v)))ch.valor=parseFloat(v);salvarOv(slug,ch);return}
+ salvarOv(slug,{status:'descartado',discard_reason:motivo})}
 function vGeral(){
  var ls=fil(),at=ativos();
  var props=ls.filter(function(l){return l.status==='proposta'});
@@ -283,7 +426,10 @@ function vGeral(){
  html+='<div class="painel"><h2>Follow-ups pendentes (4+ dias sem resposta)</h2>'+(fu.length?fu.map(function(l){return '<div class="fup-item"><b>'+l.nome+'</b><span class="dias">'+dias(l.dataProposta)+' dias</span><span style="color:var(--muted);font-size:12px">proposta em '+l.dataProposta+'</span>'+(l.whatsapp?'<a style="margin-left:auto;font-size:12px;font-weight:700;color:var(--accent-2)" href="https://wa.me/'+l.whatsapp+'" target="_blank">chamar no WhatsApp →</a>':'')+'</div>'}).join(''):'<div class="vazio">Nenhum follow-up pendente. 👌</div>')+'</div>';
  return html}
 var pipeFiltro='todos';
-var PIPE_FILTROS=[['todos','Todos'],['SEM_SITE','Sem site'],['SITE_FRACO','Site fraco'],['CALL_FIRST','Chamada primeiro'],['CONCEITO_FIRST','Conceito primeiro'],['DEMO_FIRST','Demo primeiro'],['score_alto','Score alto (88+)'],['follow_up','Follow-up'],['crm','CRM planeado'],['chatbot','Chatbot planeado']];
+var PIPE_FILTROS_VIS=[['todos','Todos'],['SEM_SITE','Sem site'],['SITE_FRACO','Site fraco'],['CALL_FIRST','Cold call'],['CONCEITO_FIRST','Conceito'],['DEMO_FIRST','Demo'],['follow_up','Follow-up']];
+var PIPE_FILTROS_MAIS=[['score_alto','Score alto (88+)'],['crm','CRM planeado'],['chatbot','Chatbot planeado']];
+var PIPE_FILTROS=PIPE_FILTROS_VIS.concat(PIPE_FILTROS_MAIS);
+function togglePipeMais(){pipeMaisAberto=!pipeMaisAberto;render()}
 function aplicaPipeFiltro(arr){
  if(pipeFiltro==='todos')return arr;
  if(pipeFiltro==='SEM_SITE'||pipeFiltro==='SITE_FRACO')return arr.filter(function(l){return l.opportunity_type===pipeFiltro});
@@ -294,9 +440,13 @@ function aplicaPipeFiltro(arr){
  if(pipeFiltro==='chatbot')return arr.filter(function(l){return l.chatbot_mode&&l.chatbot_mode!=='desativado'});
  return arr}
 function setPipeFiltro(v){pipeFiltro=v;render()}
-function vPipeline(){var base=aplicaPipeFiltro(fil());var por={};base.forEach(function(l){(por[l.status]=por[l.status]||[]).push(l)});
- var barra='<div class="cmp-tabs">'+PIPE_FILTROS.map(function(f){return '<button class="'+(pipeFiltro===f[0]?'on':'')+'" onclick="setPipeFiltro(\''+f[0]+'\')">'+f[1]+'</button>'}).join('')+'</div>';
- return barra+'<p class="dica-drag">Arrasta um cartão para mudar o estado — os automáticos (contacto, interessado, conceito, redesenhado, auditoria, publicado, proposta) o plugin move sozinho; usa o arrasto principalmente para <b>Negociação</b> e <b>Fechado</b>.</p><div class="board">'+ORDEM.concat(['descartado']).map(function(s){var arr=por[s]||[];return '<div class="col" data-st="'+s+'" ondragover="dragSobre(event)" ondragleave="dragSai(event)" ondrop="solta(event,\''+s+'\')"><h3>'+NOMES[s]+'<span>'+arr.length+'</span></h3><div class="cards">'+(arr.length?arr.map(card).join(''):'<div class="vazio">solta aqui</div>')+'</div></div>'}).join('')+'</div>'}
+var VAZIO_GRUPO={novo:'Sem leads novos.',contacto:'Nada em contacto no momento.',interessado:'Sem leads interessados ainda.',producao:'Nada em produção.',negociacao:'Sem negociações em curso.',concluido:'Ainda sem negócios concluídos.'};
+function vPipeline(){var base=aplicaPipeFiltro(fil());var por={};base.forEach(function(l){var g=estadoDetalhado(l).grupo;(por[g]=por[g]||[]).push(l)});
+ var mais=PIPE_FILTROS_MAIS.some(function(f){return f[0]===pipeFiltro});
+ var barra='<div class="cmp-tabs">'+PIPE_FILTROS_VIS.map(function(f){return '<button class="'+(pipeFiltro===f[0]?'on':'')+'" onclick="setPipeFiltro(\''+f[0]+'\')">'+f[1]+'</button>'}).join('')
+  +'<div style="position:relative"><button class="'+(mais?'on':'')+'" onclick="event.stopPropagation();togglePipeMais()">Mais filtros '+(pipeMaisAberto?'▴':'▾')+'</button>'
+  +(pipeMaisAberto?'<div class="mais-menu">'+PIPE_FILTROS_MAIS.map(function(f){return '<button class="'+(pipeFiltro===f[0]?'on':'')+'" onclick="setPipeFiltro(\''+f[0]+'\');pipeMaisAberto=false">'+f[1]+'</button>'}).join('')+'</div>':'')+'</div></div>';
+ return barra+'<p class="dica-drag">Arrasta um cartão para mudar de fase — o estado detalhado mantém-se registado no lead. Clica num cartão para ver todos os detalhes.</p><div class="board">'+GRUPOS_ORDEM.map(function(g){var arr=por[g]||[];return '<div class="col" data-grupo="'+g+'" style="border-top:3px solid '+GRUPOS_COR[g]+'" ondragover="dragSobre(event)" ondragleave="dragSai(event)" ondrop="solta(event,\''+g+'\')"><h3>'+GRUPOS_NOMES[g]+'<span>'+arr.length+'</span></h3><div class="cards">'+(arr.length?arr.map(card).join(''):'<div class="vazio">'+VAZIO_GRUPO[g]+'</div>')+'</div></div>'}).join('')+'</div>'}
 function vClientes(){var ls=fil().slice().sort(function(a,b){var x=a[sortCol]||'',y=b[sortCol]||'';return(x<y?-1:x>y?1:0)*(sortAsc?1:-1)});
  var pp=pagSize();var total=ls.length,paginas=Math.max(1,Math.ceil(total/pp));if(pag>paginas)pag=paginas;
  var ini=(pag-1)*pp,fim=Math.min(ini+pp,total);ls=ls.slice(ini,fim);
@@ -390,9 +540,10 @@ function dragIni(e,slug){dragSlug=slug;e.target.classList.add('arrastando');e.da
 function dragFim(e){e.target.classList.remove('arrastando')}
 function dragSobre(e){e.preventDefault();e.dataTransfer.dropEffect='move';e.currentTarget.classList.add('alvo')}
 function dragSai(e){e.currentTarget.classList.remove('alvo')}
-function solta(e,st){e.preventDefault();e.currentTarget.classList.remove('alvo');if(!dragSlug)return;
+function solta(e,grupo){e.preventDefault();e.currentTarget.classList.remove('alvo');if(!dragSlug)return;
+ if(grupo==='concluido'){abrirConcluido(dragSlug);dragSlug=null;return}
+ var st=GRUPO_STATUS_PADRAO[grupo];if(!st){dragSlug=null;return}
  var ch={status:st};
- if(st==='fechado'){var v=prompt('Fechaste negócio! Valor cobrado (€):','700');if(v!==null&&v!==''&&!isNaN(parseFloat(v)))ch.valor=parseFloat(v)}
  if(st==='proposta'&&!leads.filter(function(l){return l.slug===dragSlug})[0].dataProposta)ch.dataProposta=new Date().toISOString().slice(0,10);
  salvarOv(dragSlug,ch);dragSlug=null}
 document.getElementById('busca').addEventListener('input',function(){busca=this.value;pag=1;render()});
