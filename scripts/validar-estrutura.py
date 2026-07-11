@@ -107,7 +107,9 @@ SKILLS_ESPERADAS = ['contrato-servico', 'dashboard-leads', 'deploy-hostinger',
                     'proposta-email', 'prospeccao-maps', 'redesign-premium',
                     # MVP Comercial 1
                     'scoring-oportunidade', 'portao-producao', 'cold-call',
-                    'rondas-comerciais', 'conceito-rapido', 'seo-aeo-geo']
+                    'rondas-comerciais', 'conceito-rapido', 'seo-aeo-geo',
+                    # Fase 1 — Fundação multinicho + multilocalidade (Tomar-Coimbra)
+                    'deduplicacao-leads']
 
 pasta_comandos = os.path.join(PLUGIN, 'commands')
 pasta_skills = os.path.join(PLUGIN, 'skills')

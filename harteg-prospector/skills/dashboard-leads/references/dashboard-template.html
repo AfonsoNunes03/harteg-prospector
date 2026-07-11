@@ -128,23 +128,36 @@ select.mini{border:1px solid var(--line);border-radius:8px;padding:5px 8px;font-
 .modo{font-size:11px;font-weight:700;padding:4px 10px;border-radius:12px}
 .modo.db{background:var(--ok-soft);color:var(--ok)}
 .modo.file{background:var(--warn-soft);color:var(--warn)}
-#modal-bg{position:fixed;inset:0;background:#00000055;display:none;align-items:center;justify-content:center;z-index:50}
-#modal-bg.aberto{display:flex}
-#modal{background:var(--white);border-radius:16px;padding:22px;width:460px;max-width:92vw;max-height:88vh;overflow-y:auto}
-#modal h2{font-family:var(--serif);font-size:18px;margin:0 0 14px}
-#modal label{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin:10px 0 4px}
-#modal input,#modal select,#modal textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:13px;font-family:var(--sans);color:var(--ink);background:var(--surface)}
-#modal .mrow{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
-#modal .mbot{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
-#modal .mbot button{border:0;border-radius:9px;padding:9px 16px;font-size:13px;font-weight:700;cursor:pointer;font-family:var(--sans)}
-#modal .salvar{background:var(--accent);color:#fff}
-#modal .cancelar{background:var(--paper);color:var(--ink)}
+#modal-bg,#pedido-bg,#bloqueado-bg,#autoriza-bg,#envio-bg{position:fixed;inset:0;background:#00000055;display:none;align-items:center;justify-content:center;z-index:50}
+#modal-bg.aberto,#pedido-bg.aberto,#bloqueado-bg.aberto,#autoriza-bg.aberto,#envio-bg.aberto{display:flex}
+#modal,#pedido,#bloqueado,#autoriza,#envio{background:var(--white);border-radius:16px;padding:22px;width:460px;max-width:92vw;max-height:88vh;overflow-y:auto}
+#modal h2,#pedido h2,#bloqueado h2,#autoriza h2,#envio h2{font-family:var(--serif);font-size:18px;margin:0 0 14px}
+#modal label,#pedido label,#bloqueado label,#autoriza label,#envio label{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin:10px 0 4px}
+#modal input,#modal select,#modal textarea,#pedido input,#pedido select,#pedido textarea,#bloqueado input,#autoriza input,#autoriza textarea,#envio input,#envio textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:13px;font-family:var(--sans);color:var(--ink);background:var(--surface)}
+#modal .mrow,#pedido .mrow,#envio .mrow{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+#modal .mbot,#pedido .mbot,#bloqueado .mbot,#autoriza .mbot,#envio .mbot{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+#modal .mbot button,#pedido .mbot button,#bloqueado .mbot button,#autoriza .mbot button,#envio .mbot button{border:0;border-radius:9px;padding:9px 16px;font-size:13px;font-weight:700;cursor:pointer;font-family:var(--sans)}
+#modal .salvar,#pedido .salvar,#autoriza .salvar,#envio .salvar{background:var(--accent);color:#fff}
+#modal .cancelar,#pedido .cancelar,#bloqueado .cancelar,#autoriza .cancelar,#envio .cancelar{background:var(--paper);color:var(--ink)}
+.campo-falta{background:var(--warn-soft);color:var(--warn);border-radius:9px;padding:9px 12px;font-size:12.5px;margin:10px 0}
+.comando-box{background:var(--ink);color:#EDEAE3;border-radius:9px;padding:10px 12px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;margin:8px 0;word-break:break-all}
+.badge-origem{display:inline-block;font-size:10px;font-weight:800;padding:2px 8px;border-radius:6px;vertical-align:1px;margin-left:6px}
+.badge-NEW_SITE{background:color-mix(in srgb,var(--novo) 18%,white);color:var(--novo)}
+.badge-REDESIGN{background:color-mix(in srgb,var(--rede) 18%,white);color:var(--rede)}
+.badge-CONCEPT{background:color-mix(in srgb,var(--conceito) 18%,white);color:var(--conceito)}
+.btn-desativado{opacity:.5;cursor:not-allowed!important}
+.pw-tabs{display:flex;gap:4px;margin-bottom:6px}
+.pw-tabs button{border:1px solid var(--line);background:var(--white);padding:4px 10px;border-radius:7px;font-size:11px;font-weight:700;cursor:pointer;color:var(--muted);font-family:var(--sans)}
+.pw-tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pw-frame{margin:0 auto;transition:max-width .15s ease;max-width:100%;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;width:100%}
 @media(max-width:860px){aside{display:none}main{margin-left:0}}
 .cmp-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 .cmp-tabs button{border:1px solid var(--line);background:var(--white);padding:8px 16px;border-radius:20px;font-size:12.5px;font-weight:700;cursor:pointer;color:var(--muted);font-family:var(--sans)}
 .cmp-tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .mais-menu{position:absolute;top:100%;left:0;margin-top:6px;background:var(--white);border:1px solid var(--line);border-radius:10px;padding:6px;display:flex;flex-direction:column;gap:4px;box-shadow:0 6px 18px #00000018;z-index:20;min-width:180px}
 .mais-menu button{text-align:left;white-space:nowrap}
+.mais-menu.scroll{max-height:320px;overflow-y:auto;min-width:230px}
+.mais-menu.scroll input.busca{width:100%;margin:0 0 6px;position:sticky;top:0}
 #painel-bg{position:fixed;inset:0;background:#00000030;display:none;z-index:45;justify-content:flex-end}
 #painel-bg.aberto{display:flex}
 #painel-lat{width:360px;max-width:92vw;height:100%;background:var(--white);box-shadow:-6px 0 24px #00000018;padding:22px;overflow-y:auto}
@@ -199,6 +212,7 @@ select.mini{border:1px solid var(--line);border-radius:8px;padding:5px 8px;font-
 <div class="mrow"><div><label>E-mail</label><input id="m-email"></div><div><label>Telefone</label><input id="m-telefone"></div></div>
 <div class="mrow"><div><label>WhatsApp (351número)</label><input id="m-whatsapp"></div><div><label>Cidade</label><input id="m-cidade"></div></div>
 <div class="mrow"><div><label>Nicho</label><input id="m-nicho"></div><div><label>Estado</label><select id="m-status"></select></div></div>
+<div class="mrow"><div><label>Concelho</label><input id="m-concelho"></div><div><label>Distrito</label><input id="m-distrito"></div></div>
 <div class="mrow"><div><label>Valor (€)</label><input id="m-valor" type="number" step="50"></div><div><label>Data da proposta</label><input id="m-dataProposta" type="date"></div></div>
 <div class="mrow"><div><label>Manutenção mensal (€)</label><input id="m-manutencao" type="number" step="10"></div><div><label>Pagamento recebido?</label><select id="m-pago"><option value="0">Não</option><option value="1">Sim</option></select></div></div>
 <div class="mrow"><div><label>Contrato</label><select id="m-contratoStatus"><option value="pendente">Pendente</option><option value="enviado">Enviado</option><option value="assinado">Assinado</option></select></div><div><label>Data do contrato</label><input id="m-contratoEm" type="date"></div></div>
@@ -228,6 +242,11 @@ select.mini{border:1px solid var(--line);border-radius:8px;padding:5px 8px;font-
 <p id="conf-desc"></p>
 <div class="mbot"><button class="cancelar" id="conf-cancelar" onclick="fecharConfirm(false)">Cancelar</button><button id="conf-ok" onclick="fecharConfirm(true)">Confirmar</button></div>
 </div></div>
+<!-- Fase 2 — geração de sites via Kanban (secções 5-6, 12, 13 do pedido) -->
+<div id="pedido-bg" onclick="if(event.target===this)fecharPedido()"><div id="pedido"><div id="pedido-conteudo"></div></div></div>
+<div id="bloqueado-bg" onclick="if(event.target===this)fecharBloqueado()"><div id="bloqueado"><div id="bloqueado-conteudo"></div></div></div>
+<div id="autoriza-bg" onclick="if(event.target===this)fecharAutoriza()"><div id="autoriza"><div id="autoriza-conteudo"></div></div></div>
+<div id="envio-bg" onclick="if(event.target===this)fecharEnvio()"><div id="envio"><div id="envio-conteudo"></div></div></div>
 <script id="dados" type="application/json">__DADOS__</script>
 <script>
 var D=JSON.parse(document.getElementById('dados').textContent);
@@ -237,6 +256,22 @@ function aplicaOv(arr){return arr.filter(function(l){return !(OV[l.slug]&&OV[l.s
 var leads=aplicaOv(D.leads||[]);
 if(Object.keys(OV).length)document.getElementById('limpar-ov')&&(document.getElementById('limpar-ov').style.display='inline-block');
 fetch('/api/leads',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){MODE='db';leads=j;fetch('/api/config',{cache:'no-store'}).then(function(r){return r.json()}).then(function(c){CFG=(c&&c.contratante!==undefined)?c.contratante:c;HG=(c&&c.hostinger)||{};if(view==='config')render()});var m=document.getElementById('modo');m.textContent='base de dados ligada';m.className='modo db';m.title='Alterações guardadas no prospector.db';var lb=document.getElementById('limpar-ov');if(lb)lb.style.display='none';render()}).catch(function(){});
+function carregarCatalogos(){
+ // Em modo ficheiro (sem servidor) estes fetch falham silenciosamente e os
+ // dropdowns degradam-se para só "Todos" — mesmo padrão do resto do painel.
+ fetch('/api/nichos',{cache:'no-store'}).then(function(r){return r.ok?r.json():[]}).then(function(j){nichos=j||[];if(view==='pipeline'||view==='sites')render()}).catch(function(){});
+ fetch('/api/localidades',{cache:'no-store'}).then(function(r){return r.ok?r.json():{localidades:[],distritos:[]}}).then(function(j){localidades=(j&&j.localidades)||[];distritos=(j&&j.distritos)||[];if(view==='pipeline'||view==='sites')render()}).catch(function(){});
+}
+carregarCatalogos();
+var sites=[];
+function carregarSites(){
+ // Tabela `sites` (Fase 2) — pedidos de geração/redesign e o seu estado. Em modo
+ // ficheiro fica vazio (mesma degradação dos catálogos acima): os botões de
+ // geração ficam desativados por falta de dados, nunca escondidos por erro.
+ fetch('/api/sites',{cache:'no-store'}).then(function(r){return r.ok?r.json():[]}).then(function(j){sites=j||[];if(view==='pipeline'||view==='sites')render()}).catch(function(){});
+}
+carregarSites();
+function recarregaSites(){return fetch('/api/sites',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){sites=j;render()})}
 var CORES={novo:'var(--novo)',contacto:'var(--contacto)',interessado:'var(--interessado)',conceito:'var(--conceito)',redesenhado:'var(--rede)',auditoria:'var(--audit)',publicado:'var(--pub)',proposta:'var(--prop)',respondeu:'var(--resp)',fechado:'var(--fech)',descartado:'var(--cinza)'};
 var NOMES={novo:'Novo',contacto:'Contacto',interessado:'Interessado',conceito:'Conceito',redesenhado:'Em produção',auditoria:'Auditoria',publicado:'Demo/Publicado',proposta:'Proposta',respondeu:'Negociação',fechado:'Fechado',descartado:'Descartado'};
 var ORDEM=['novo','contacto','interessado','conceito','redesenhado','auditoria','publicado','proposta','respondeu','fechado'];
@@ -286,6 +321,10 @@ function proximaAcao(l){
  return null;
 }
 var view='geral',busca='',sortCol='nome',sortAsc=true,pag=1,porPag='auto',pipeMaisAberto=false;
+// Fase 1 — filtros dinâmicos de nicho/localidade/distrito (secções 5, 6 e 7 do briefing).
+var nichos=[],localidades=[],distritos=[];
+var filtroNicho='todos',filtroLocalidade='todos',filtroDistrito='todos';
+var nichoDropdownAberto=false,localidadeDropdownAberto=false;
 function pagSize(){if(porPag!=='auto')return porPag;var v=document.getElementById('view');var h=v?v.clientHeight:600;return Math.max(4,Math.floor((h-165)/59))}
 document.getElementById('upd').textContent='atualizado em '+(D.atualizado||'—');
 function dias(iso){if(!iso)return 0;return Math.floor((Date.now()-new Date(iso+'T12:00:00'))/864e5)}
@@ -322,6 +361,10 @@ document.addEventListener('keydown',function(e){
  if(e.key!=='Escape')return;
  if(document.getElementById('concl-bg').classList.contains('aberto'))fecharConcluido();
  else if(document.getElementById('modal-bg').classList.contains('aberto'))fecharEdit();
+ else if(document.getElementById('pedido-bg').classList.contains('aberto'))fecharPedido();
+ else if(document.getElementById('bloqueado-bg').classList.contains('aberto'))fecharBloqueado();
+ else if(document.getElementById('autoriza-bg').classList.contains('aberto'))fecharAutoriza();
+ else if(document.getElementById('envio-bg').classList.contains('aberto'))fecharEnvio();
  else if(document.getElementById('painel-bg').classList.contains('aberto'))fecharPainel()});
 function limparEdicoesLocais(){confirmar({titulo:'Descartar edições locais?',desc:'Vais perder as edições feitas neste browser e voltar aos dados originais do plugin. Esta ação não pode ser desfeita.',textoOk:'Descartar'}).then(function(ok){if(ok){localStorage.removeItem('prospector_ov');location.reload()}})}
 function deletar(slug){confirmar({titulo:'Eliminar lead?',desc:'Tens a certeza que queres eliminar este lead do painel? Esta ação não pode ser desfeita.',textoOk:'Eliminar'}).then(function(ok){if(!ok)return;
@@ -332,13 +375,13 @@ var editSlug=null;
 function abrirEdit(slug){editSlug=slug;var l=leads.filter(function(x){return x.slug===slug})[0]||{};
  document.getElementById('m-titulo').textContent='Editar — '+(l.nome||slug);
  document.getElementById('m-status').innerHTML=Object.keys(NOMES).map(function(st){return '<option value="'+st+'"'+(l.status===st?' selected':'')+'>'+NOMES[st]+'</option>'}).join('');
- ['nome','email','telefone','whatsapp','cidade','nicho','valor','dataProposta','urlNova','obs','manutencao','contratoEm','docCliente','endCliente','decision_maker','next_contact_at','call_notes'].forEach(function(k){document.getElementById('m-'+k).value=l[k]==null?'':l[k]});
+ ['nome','email','telefone','whatsapp','cidade','nicho','concelho','distrito','valor','dataProposta','urlNova','obs','manutencao','contratoEm','docCliente','endCliente','decision_maker','next_contact_at','call_notes'].forEach(function(k){document.getElementById('m-'+k).value=l[k]==null?'':l[k]});
  document.getElementById('m-pago').value=l.pago?1:0;document.getElementById('m-contratoStatus').value=l.contratoStatus||'pendente';
  document.getElementById('m-concept_approved').value=l.concept_approved?1:0;document.getElementById('m-demo_approved').value=l.demo_approved?1:0;
  document.getElementById('modal-bg').classList.add('aberto')}
 function fecharEdit(){document.getElementById('modal-bg').classList.remove('aberto');editSlug=null}
 function salvarEdit(){if(!editSlug)return;var ch={};
- ['nome','email','telefone','whatsapp','cidade','nicho','urlNova','obs','dataProposta','docCliente','endCliente','decision_maker','next_contact_at','call_notes'].forEach(function(k){ch[k]=document.getElementById('m-'+k).value||null});
+ ['nome','email','telefone','whatsapp','cidade','nicho','concelho','distrito','urlNova','obs','dataProposta','docCliente','endCliente','decision_maker','next_contact_at','call_notes'].forEach(function(k){ch[k]=document.getElementById('m-'+k).value||null});
  ch.status=document.getElementById('m-status').value;
  ch.concept_approved=parseInt(document.getElementById('m-concept_approved').value);ch.demo_approved=parseInt(document.getElementById('m-demo_approved').value);
  var v=document.getElementById('m-valor').value;ch.valor=v===''?null:parseFloat(v);
@@ -349,16 +392,40 @@ function setView(v){view=v;render()}
 function nav(){
  var fu=fil().filter(function(l){return l.status==='proposta'&&dias(l.dataProposta)>=4});
  var fechadosN=fil().filter(function(l){return l.status==='fechado'}).length;
- var estSites=['conceito','redesenhado','auditoria','publicado','proposta','respondeu','fechado'];
- var itens=[['geral','Visão geral',null],['pipeline','Pipeline',ativos().length],['clientes','Clientes',fil().length],['sites','Sites',fil().filter(function(l){return estSites.indexOf(l.status)>=0}).length],['comparador','Comparador',fil().filter(function(l){return l.slug&&['redesenhado','auditoria','publicado','proposta','respondeu','fechado'].indexOf(l.status)>=0}).length],['followup','Follow-ups',fu.length],['contratos','Contratos',fechadosN],['financeiro','Financeiro',null],['config','Definições',null]];
+ var itens=[['geral','Visão geral',null],['pipeline','Pipeline',ativos().length],['clientes','Clientes',fil().length],['sites','Sites',sitesUnificados().length],['comparador','Comparador',fil().filter(function(l){return l.slug&&['redesenhado','auditoria','publicado','proposta','respondeu','fechado'].indexOf(l.status)>=0}).length],['followup','Follow-ups',fu.length],['contratos','Contratos',fechadosN],['financeiro','Financeiro',null],['config','Definições',null]];
  document.getElementById('nav').innerHTML=itens.map(function(i){return '<button class="'+(view===i[0]?'on':'')+'" onclick="setView(\''+i[0]+'\')">'+i[1]+(i[2]!==null?'<span class="qt">'+i[2]+'</span>':'')+'</button>'}).join('');
  document.getElementById('titulo').textContent=itens.filter(function(i){return i[0]===view})[0][1];
 }
 function pillStatus(s){return '<span class="pill" style="background:color-mix(in srgb,'+CORES[s]+' 18%,white);color:'+CORES[s]+'">'+NOMES[s]+'</span>'}
+// --- Fase 2: geração de sites via Kanban (botão que decide entre Gerar/Redesenhar/
+// Abrir pedido/Abrir site) — nunca decide autorização sozinho, só lê o campo
+// producao_autorizada calculado pelo servidor (ver GET /api/leads) e o que já existe
+// na tabela `sites` para este lead+origem. ---
+function origemParaLead(l){return l.opportunity_type==='SEM_SITE'?'NEW_SITE':(l.opportunity_type==='SITE_FRACO'?'REDESIGN':null)}
+function siteAtivoPara(slug,origem){
+ var candidatos=sites.filter(function(s){return s.lead_id===slug&&s.site_origin===origem&&['CANCELADO','FALHOU'].indexOf(s.status)<0});
+ if(!candidatos.length)return null;
+ return candidatos.reduce(function(a,b){return a.site_id>b.site_id?a:b});
+}
+function botoesProducao(l){
+ var origem=origemParaLead(l);
+ if(!origem)return '';
+ var ativo=siteAtivoPara(l.slug,origem);
+ var rotulo=origem==='NEW_SITE'?'Gerar site':'Redesenhar site';
+ if(ativo){
+  var texto=ativo.status==='PENDING_GERACAO'||ativo.status==='EM_GERACAO'?'Abrir pedido':'Abrir site';
+  return '<a href="#" onclick="abrirPainelSite('+ativo.site_id+');return false">'+texto+'</a>';
+ }
+ if(!l.producao_autorizada){
+  return '<a href="#" class="btn-desativado" title="Produção ainda não autorizada — clica para veres porquê" onclick="abrirBloqueado(\''+l.slug+'\',\''+origem+'\');return false">'+rotulo+'</a>';
+ }
+ return '<a href="#" onclick="abrirPedidoGeracao(\''+l.slug+'\',\''+origem+'\');return false">'+rotulo+'</a>';
+}
 function acoes(l){var a=[];
  if(l.siteAntigo)a.push('<a href="'+l.siteAntigo+'" target="_blank">antigo</a>');
  if(l.slug&&['redesenhado','publicado','proposta','respondeu','fechado'].indexOf(l.status)>=0){a.push('<a href="sites/'+l.slug+'/'+l.slug+'.html" target="_blank">página</a>');a.push('<a href="sites/'+l.slug+'/'+l.slug+'-editor.html" target="_blank">editar site</a>')}
  if(l.urlNova)a.push('<a href="'+l.urlNova+'" target="_blank">no ar ↗</a>');
+ a.push(botoesProducao(l));
  if(l.whatsapp)a.push('<a href="https://wa.me/'+l.whatsapp+'" target="_blank">whatsapp</a>');
  if(l.email&&l.email.indexOf('@')>0)a.push('<a href="mailto:'+l.email+'">e-mail</a>');
  a.push('<a href="#" onclick="abrirEdit(\''+l.slug+'\');return false">✎ dados</a>');
@@ -375,14 +442,17 @@ function card(l){var ed=estadoDetalhado(l);
  var linhaSinais=sinais.length?'<div style="margin:5px 0">'+sinais.join(' ')+'</div>':'';
  var pa=proximaAcao(l);
  var alerta=l.technical_alerts||(l.audit_status==='BLOQUEADO'?'Auditoria bloqueada':null);
- return '<div class="card" draggable="true" ondragstart="dragIni(event,\''+l.slug+'\')" ondragend="dragFim(event)" onclick="abrirPainel(\''+l.slug+'\')" style="--cor:'+GRUPOS_COR[ed.grupo]+'"><div class="nm">'+l.nome+f+'</div><div class="mt">'+ed.label+'</div>'+linhaSinais+(pa?'<div class="mt">→ '+pa+'</div>':'')+(alerta?'<div class="tag fup" style="display:block;margin-top:6px;width:fit-content">⚠ '+alerta+'</div>':'')+'</div>'}
+ var botaoProd=botoesProducao(l);
+ return '<div class="card" draggable="true" ondragstart="dragIni(event,\''+l.slug+'\')" ondragend="dragFim(event)" onclick="abrirPainel(\''+l.slug+'\')" style="--cor:'+GRUPOS_COR[ed.grupo]+'"><div class="nm">'+l.nome+f+'</div><div class="mt">'+ed.label+'</div>'+linhaSinais+(pa?'<div class="mt">→ '+pa+'</div>':'')+(alerta?'<div class="tag fup" style="display:block;margin-top:6px;width:fit-content">⚠ '+alerta+'</div>':'')+(botaoProd?'<div class="acoes" onclick="event.stopPropagation()">'+botaoProd+'</div>':'')+'</div>'}
 function abrirPainel(slug){var l=leads.filter(function(x){return x.slug===slug})[0];if(!l)return;
+ painelModo='lead';painelSiteId=null;painelSiteSub=null;
  var ed=estadoDetalhado(l);
  var campos=[['Nicho / cidade',[l.nicho,l.cidade].filter(Boolean).join(' · ')||'—'],
   ['Avaliações',l.nota?('★ '+l.nota+' ('+(l.avaliacoes||0)+')'):'—'],
   ['Confiança dos dados',l.data_confidence||'—'],
   ['Tentativas de chamada',l.call_attempts?l.call_attempts+' tentativa(s)':'—'],
   ['Estado de interesse',l.interest_status||'—'],
+  ['Produção autorizada',l.production_approved?('Sim — '+(l.approval_date||'')+(l.approval_source?' ('+l.approval_source+')':'')):'Não'],
   ['CRM / chatbot',(l.crm_enabled?'CRM':'')+((l.chatbot_mode&&l.chatbot_mode!=='desativado')?' · chat:'+l.chatbot_mode:'')||'—'],
   ['Motivo',l.motivo||'—'],
   ['Observações',l.obs||'—'],
@@ -390,7 +460,287 @@ function abrirPainel(slug){var l=leads.filter(function(x){return x.slug===slug})
   ['Manutenção mensal',l.manutencao?l.manutencao.toLocaleString('pt-PT')+' €/mês':'—']];
  document.getElementById('painel-conteudo').innerHTML='<h2>'+l.nome+'</h2><span class="pill" style="background:color-mix(in srgb,'+GRUPOS_COR[ed.grupo]+' 18%,white);color:'+GRUPOS_COR[ed.grupo]+'">'+ed.label+'</span>'+campos.map(function(c){return '<div class="campo"><b>'+c[0]+'</b>'+c[1]+'</div>'}).join('')+acoes(l);
  document.getElementById('painel-bg').classList.add('aberto')}
-function fecharPainel(){document.getElementById('painel-bg').classList.remove('aberto')}
+function fecharPainel(){document.getElementById('painel-bg').classList.remove('aberto');painelModo='lead';painelSiteId=null;painelSiteSub=null}
+function abrirCliente(slug){view='pipeline';render();abrirPainel(slug)}
+
+// --- Fase 2: drawer de site/pedido — reaproveita #painel-bg/#painel-lat (o mesmo
+// drawer de detalhe do lead) em vez de criar um par de IDs novo, através de
+// painelModo. Só um drawer está aberto de cada vez. ---
+var painelModo='lead',painelSiteId=null,painelSiteSub=null;
+var SITES_NOMES={PENDING_GERACAO:'Pedido pendente',EM_GERACAO:'Em geração',GERADO:'Gerado',FALHOU:'Falhou',CANCELADO:'Cancelado',
+ EM_EDICAO:'Em edição',EM_AUDITORIA:'Em auditoria',RESPONSIVIDADE_PENDENTE:'Responsividade pendente',RESPONSIVIDADE_FALHOU:'Responsividade falhou',
+ DEMO_PRONTA:'Demo pronta',ENVIADO_AO_CLIENTE:'Enviado ao cliente',APROVADO_PELO_CLIENTE:'Aprovado pelo cliente',PUBLICADO:'Publicado'};
+var SITES_CORES={PENDING_GERACAO:'var(--warn)',EM_GERACAO:'var(--warn)',GERADO:'var(--rede)',FALHOU:'#B0483B',CANCELADO:'var(--cinza)',
+ EM_EDICAO:'var(--rede)',EM_AUDITORIA:'var(--audit)',RESPONSIVIDADE_PENDENTE:'var(--warn)',RESPONSIVIDADE_FALHOU:'#B0483B',
+ DEMO_PRONTA:'var(--pub)',ENVIADO_AO_CLIENTE:'var(--prop)',APROVADO_PELO_CLIENTE:'var(--resp)',PUBLICADO:'var(--fech)'};
+var ESTADOS_SITE=['PENDING_GERACAO','EM_GERACAO','GERADO','FALHOU','CANCELADO','EM_EDICAO','EM_AUDITORIA','RESPONSIVIDADE_PENDENTE','RESPONSIVIDADE_FALHOU','DEMO_PRONTA','ENVIADO_AO_CLIENTE','APROVADO_PELO_CLIENTE','PUBLICADO'];
+function pillSiteStatus(s){var cor=SITES_CORES[s]||'var(--muted)';return '<span class="pill" style="background:color-mix(in srgb,'+cor+' 18%,white);color:'+cor+'">'+(SITES_NOMES[s]||s)+'</span>'}
+function copiarTexto(id,btn){
+ var el=document.getElementById(id);if(!el)return;
+ var texto=el.value!=null?el.value:(el.textContent||'');
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(texto);
+ if(btn){var orig=btn.textContent;btn.textContent='Copiado ✓';setTimeout(function(){btn.textContent=orig},1500)}
+}
+function abrirPainelSite(siteId){painelModo='site';painelSiteId=siteId;painelSiteSub=null;renderPainelSite();document.getElementById('painel-bg').classList.add('aberto')}
+function renderPainelSite(){
+ var s=sites.filter(function(x){return x.site_id===painelSiteId})[0];
+ if(!s){document.getElementById('painel-conteudo').innerHTML='<div class="vazio">Pedido não encontrado — pode ter sido atualizado. <a href="#" onclick="recarregaSites();return false">Recarregar</a></div>';return}
+ if(painelSiteSub==='concluir')return renderPainelSiteConcluir(s);
+ if(painelSiteSub==='responsivo')return renderPainelSiteResponsivo(s);
+ if(painelSiteSub==='auditoria')return renderPainelSiteAuditoria(s);
+ var badgeTxt=s.site_origin==='NEW_SITE'?'CRIADO DE RAIZ':(s.site_origin==='REDESIGN'?'REDESIGN':'CONCEITO');
+ var badge='<span class="badge-origem badge-'+s.site_origin+'">'+badgeTxt+'</span>';
+ var campos=[['Nicho / localidade',[s.niche,s.municipality||s.city].filter(Boolean).join(' · ')||'—'],
+  ['Comando',s.request_command||'—'],
+  ['Site atual',s.current_site_path?('<a href="'+s.current_site_path+'" target="_blank">'+s.current_site_path+'</a>'):'—'],
+  ['Editor',s.editor_path?('<a href="'+s.editor_path+'" target="_blank">'+s.editor_path+'</a>'):'—'],
+  ['SEO / AEO / GEO',[s.seo_score,s.aeo_score,s.geo_score].map(function(v){return v==null?'—':v}).join(' / ')],
+  ['Acessibilidade / Performance',[s.accessibility_score,s.performance_score].map(function(v){return v==null?'—':v}).join(' / ')],
+  ['Responsividade',(s.responsive_status||'—')+' (desktop '+(s.desktop_validated?'✓':'—')+' · tablet '+(s.tablet_validated?'✓':'—')+' · mobile '+(s.mobile_validated?'✓':'—')+')']];
+ var botoes=[];
+ if(s.status==='PENDING_GERACAO'||s.status==='EM_GERACAO'){
+  botoes.push('<a href="#" onclick="copiarTexto(\'painel-site-comando\',this);return false">Copiar comando</a>');
+  botoes.push('<a href="#" onclick="painelSiteSub=\'concluir\';renderPainelSite();return false">Marcar como concluído</a>');
+ }else{
+  if(s.current_site_path)botoes.push('<a href="'+s.current_site_path+'" target="_blank">Abrir site</a>');
+  if(s.editor_path)botoes.push('<a href="'+s.editor_path+'" target="_blank">Editar</a>');
+  botoes.push('<a href="#" onclick="painelSiteSub=\'responsivo\';renderPainelSite();return false">Validar responsividade</a>');
+  botoes.push(s.audit_status?'<a href="#" onclick="painelSiteSub=\'auditoria\';renderPainelSite();return false">Auditar (corrigir)</a>':'<a href="#" onclick="abrirPedidoAuditoria('+s.site_id+');return false">Auditar</a>');
+  var podeEnviar=(s.responsive_status||'')==='PASSED';
+  botoes.push(podeEnviar?('<a href="#" onclick="abrirEnvio('+s.site_id+');return false">Preparar envio</a>'):'<a href="#" class="btn-desativado" title="Só depois da responsividade ficar PASSED">Preparar envio</a>');
+ }
+ botoes.push('<a href="#" onclick="abrirCliente(\''+s.lead_id+'\');return false">Abrir cliente</a>');
+ if(s.status!=='CANCELADO')botoes.push('<a href="#" class="del" onclick="cancelarPedido('+s.site_id+');return false">✕ Cancelar pedido</a>');
+ document.getElementById('painel-conteudo').innerHTML='<h2>'+(s.client_name||s.lead_id)+badge+'</h2>'
+  +pillSiteStatus(s.status)
+  +'<label style="margin-top:12px">Estado (avançado)</label><select onchange="mudarEstadoSite('+s.site_id+',this.value)">'+ESTADOS_SITE.map(function(e){return '<option value="'+e+'"'+(s.status===e?' selected':'')+'>'+(SITES_NOMES[e]||e)+'</option>'}).join('')+'</select>'
+  +campos.map(function(c){return '<div class="campo"><b>'+c[0]+'</b>'+c[1]+'</div>'}).join('')
+  +'<input type="hidden" id="painel-site-comando" value="'+(s.request_command||'').replace(/"/g,'&quot;')+'">'
+  +'<div class="acoes" style="margin-top:10px">'+botoes.join('')+'</div>';
+}
+function mudarEstadoSite(siteId,novoEstado){
+ fetch('/api/sites/'+siteId,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({status:novoEstado})})
+  .then(function(){return recarregaSites()}).then(function(){renderPainelSite()});
+}
+function cancelarPedido(siteId){
+ confirmar({titulo:'Cancelar pedido?',desc:'O pedido/site fica marcado como cancelado, mas o histórico é preservado — podes criar um novo pedido depois.',textoOk:'Cancelar pedido'}).then(function(ok){
+  if(!ok)return;
+  fetch('/api/sites/'+siteId,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({status:'CANCELADO',historico_nota:'cancelado pelo utilizador'})})
+   .then(function(){return recarregaSites()}).then(function(){renderPainelSite()});
+ });
+}
+function renderPainelSiteConcluir(s){
+ document.getElementById('painel-conteudo').innerHTML=
+  '<h2>Marcar como concluído</h2>'
+  +'<label>Caminho do site atual</label><input id="pc-current" value="'+(s.current_site_path||'sites/'+s.lead_id+'/'+s.lead_id+'.html').replace(/"/g,'&quot;')+'">'
+  +'<label>Caminho do preview</label><input id="pc-preview" value="'+(s.preview_path||'').replace(/"/g,'&quot;')+'">'
+  +'<label>Caminho do editor</label><input id="pc-editor" value="'+(s.editor_path||'sites/'+s.lead_id+'/'+s.lead_id+'-editor.html').replace(/"/g,'&quot;')+'">'
+  +(s.site_origin==='REDESIGN'?'<label>Snapshot do site antigo (opcional)</label><input id="pc-snapshot" value="'+(s.original_snapshot_path||'').replace(/"/g,'&quot;')+'">':'')
+  +'<div class="mbot"><button class="cancelar" onclick="painelSiteSub=null;renderPainelSite()">Voltar</button><button class="salvar" onclick="guardarConclusao('+s.site_id+')">Guardar</button></div>';
+}
+function guardarConclusao(siteId){
+ var ch={status:'GERADO',current_site_path:document.getElementById('pc-current').value||null,
+  preview_path:document.getElementById('pc-preview').value||null,editor_path:document.getElementById('pc-editor').value||null,
+  historico_nota:'marcado como concluído manualmente no dashboard'};
+ var snap=document.getElementById('pc-snapshot');if(snap)ch.original_snapshot_path=snap.value||null;
+ fetch('/api/sites/'+siteId,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(ch)})
+  .then(function(){return recarregaSites()}).then(function(){painelSiteSub=null;renderPainelSite()});
+}
+function renderPainelSiteResponsivo(s){
+ var link=s.current_site_path||('sites/'+s.lead_id+'/'+s.lead_id+'.html');
+ document.getElementById('painel-conteudo').innerHTML=
+  '<h2>Validar responsividade</h2>'
+  +previewWidthHTML('pw-drawer-preview')
+  +'<div class="pw-frame" id="pw-drawer-preview" style="height:280px;border:1px solid var(--line);border-radius:9px;overflow:hidden"><iframe src="'+link+'" style="width:100%;height:100%;border:0" loading="lazy"></iframe></div>'
+  +'<label style="margin-top:10px"><input type="checkbox" id="rv-desktop" '+(s.desktop_validated?'checked':'')+' style="width:auto;display:inline-block;margin-right:6px;vertical-align:middle"> Desktop validado (1440/1280px)</label>'
+  +'<textarea id="rv-desktop-notas" rows="2" placeholder="notas desktop">'+(s.desktop_notes||'')+'</textarea>'
+  +'<label><input type="checkbox" id="rv-tablet" '+(s.tablet_validated?'checked':'')+' style="width:auto;display:inline-block;margin-right:6px;vertical-align:middle"> Tablet validado (1024/768px)</label>'
+  +'<textarea id="rv-tablet-notas" rows="2" placeholder="notas tablet">'+(s.tablet_notes||'')+'</textarea>'
+  +'<label><input type="checkbox" id="rv-mobile" '+(s.mobile_validated?'checked':'')+' style="width:auto;display:inline-block;margin-right:6px;vertical-align:middle"> Mobile validado (430/390/360px)</label>'
+  +'<textarea id="rv-mobile-notas" rows="2" placeholder="notas mobile">'+(s.mobile_notes||'')+'</textarea>'
+  +'<label>Estado final</label><select id="rv-status">'+['PENDING','FAILED','NEEDS_FIX','PASSED'].map(function(v){return '<option value="'+v+'"'+((s.responsive_status||'PENDING')===v?' selected':'')+'>'+v+'</option>'}).join('')+'</select>'
+  +'<label>Notas gerais</label><textarea id="rv-notas" rows="2">'+(s.responsive_notes||'')+'</textarea>'
+  +'<div class="mbot"><button class="cancelar" onclick="painelSiteSub=null;renderPainelSite()">Voltar</button><button class="salvar" onclick="guardarResponsividade('+s.site_id+')">Guardar</button></div>';
+}
+function guardarResponsividade(siteId){
+ var ch={
+  desktop_validated:document.getElementById('rv-desktop').checked?1:0,
+  tablet_validated:document.getElementById('rv-tablet').checked?1:0,
+  mobile_validated:document.getElementById('rv-mobile').checked?1:0,
+  desktop_notes:document.getElementById('rv-desktop-notas').value||null,
+  tablet_notes:document.getElementById('rv-tablet-notas').value||null,
+  mobile_notes:document.getElementById('rv-mobile-notas').value||null,
+  responsive_status:document.getElementById('rv-status').value,
+  responsive_notes:document.getElementById('rv-notas').value||null,
+  responsive_validated_at:new Date().toISOString().slice(0,19).replace('T',' ')
+ };
+ fetch('/api/sites/'+siteId,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(ch)})
+  .then(function(){return recarregaSites()}).then(function(){painelSiteSub=null;renderPainelSite()});
+}
+function renderPainelSiteAuditoria(s){
+ document.getElementById('painel-conteudo').innerHTML=
+  '<h2>Registar auditoria</h2>'
+  +'<p style="font-size:12.5px;color:var(--muted);margin:0 0 8px">Preenche os valores que o /auditar-site devolveu no Claude Code.</p>'
+  +[['seo_score','SEO'],['aeo_score','AEO'],['geo_score','GEO'],['factuality_score','Factualidade'],['accessibility_score','Acessibilidade'],['performance_score','Performance']].map(function(c){
+   return '<label>'+c[1]+' (0-100)</label><input id="aud-'+c[0]+'" type="number" min="0" max="100" value="'+(s[c[0]]!=null?s[c[0]]:'')+'">';
+  }).join('')
+  +'<label>Estado da auditoria</label><select id="aud-status">'+['','BLOQUEADO','AVISO','PASSOU'].map(function(v){return '<option value="'+v+'"'+((s.audit_status||'')===v?' selected':'')+'>'+(v||'—')+'</option>'}).join('')+'</select>'
+  +'<div class="mbot"><button class="cancelar" onclick="painelSiteSub=null;renderPainelSite()">Voltar</button><button class="salvar" onclick="guardarAuditoria('+s.site_id+')">Guardar</button></div>';
+}
+function guardarAuditoria(siteId){
+ var ch={audit_date:new Date().toISOString().slice(0,10),audit_status:document.getElementById('aud-status').value||null,historico_nota:'auditoria registada manualmente no dashboard'};
+ ['seo_score','aeo_score','geo_score','factuality_score','accessibility_score','performance_score'].forEach(function(k){
+  var v=document.getElementById('aud-'+k).value;ch[k]=v===''?null:parseInt(v,10);
+ });
+ fetch('/api/sites/'+siteId,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(ch)})
+  .then(function(){return recarregaSites()}).then(function(){painelSiteSub=null;renderPainelSite()});
+}
+
+// --- Fase 2: modal "Gerar site"/"Redesenhar site" e "Auditar" (pedido pendente +
+// comando a copiar — o dashboard NUNCA corre o comando sozinho). ---
+var pedidoModo=null,pedidoLeadSlug=null,pedidoOrigem=null,pedidoNovoId=null,pedidoSiteId=null;
+function abrirPedidoGeracao(slug,origem){
+ var l=leads.filter(function(x){return x.slug===slug})[0];if(!l)return;
+ pedidoModo='GERACAO';pedidoLeadSlug=slug;pedidoOrigem=origem;pedidoNovoId=null;
+ var comando=(origem==='NEW_SITE'?'/criar-site ':'/redesenhar ')+slug;
+ var faltam=[];
+ if(!l.nicho)faltam.push('nicho');
+ if(!(l.email||l.telefone||l.whatsapp))faltam.push('contacto (email/telefone/whatsapp)');
+ if(!(l.concelho||l.cidade))faltam.push('concelho/cidade');
+ var campos=[['Tipo',l.opportunity_type||'—'],['Nicho',l.nicho||'—'],['Cidade/concelho',[l.concelho,l.cidade].filter(Boolean).join(' · ')||'—'],
+  ['Telefone',l.telefone||'—'],['E-mail',l.email||'—'],['Website atual',l.siteAntigo||l.current_website_url||'—'],
+  ['Estado da aprovação',l.production_approved?('Autorizada em '+(l.approval_date||'—')+(l.approval_notes?' — '+l.approval_notes:'')):'Não autorizada']];
+ document.getElementById('pedido-conteudo').innerHTML=
+  '<h2>'+(origem==='NEW_SITE'?'Gerar site':'Redesenhar site')+' para '+l.nome+'?</h2>'
+  +campos.map(function(c){return '<div class="campo"><b>'+c[0]+'</b>'+c[1]+'</div>'}).join('')
+  +(faltam.length?'<div class="campo-falta">Dados em falta: '+faltam.join(', ')+'.</div>':'')
+  +'<label style="margin-top:14px">Comando a correr no Claude Code depois de criares o pedido</label><div class="comando-box">'+comando+'</div>'
+  +'<div class="mbot"><button class="cancelar" onclick="fecharPedido()">Cancelar</button><button class="salvar" onclick="criarPedidoGeracao()">Criar pedido de geração</button></div>';
+ document.getElementById('pedido-bg').classList.add('aberto');
+}
+function criarPedidoGeracao(){
+ fetch('/api/sites/pedido',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lead_id:pedidoLeadSlug,site_origin:pedidoOrigem})})
+  .then(function(r){return r.json()}).then(function(r){
+   if(!r.ok){
+    document.getElementById('pedido-conteudo').insertAdjacentHTML('beforeend','<div class="campo-falta">'+(r.motivo||'Não foi possível criar o pedido.')+(r.recomendacao?' — '+r.recomendacao:'')+'</div>');
+    return;
+   }
+   pedidoNovoId=r.site.site_id;
+   document.getElementById('pedido-conteudo').innerHTML=
+    '<h2>Pedido criado</h2><span class="pill" style="background:var(--ok-soft);color:var(--ok)">PENDING_GERACAO</span>'
+    +'<p style="font-size:13px;color:var(--muted);margin:10px 0">Copia o comando abaixo e corre-o no Claude Code. O Prospector nunca corre isto sozinho.</p>'
+    +'<div class="comando-box" id="pedido-comando-novo">'+r.site.request_command+'</div>'
+    +'<div class="mbot"><button class="cancelar" onclick="copiarTexto(\'pedido-comando-novo\',this)">Copiar comando</button><button class="salvar" onclick="fecharPedido();abrirPainelSite('+pedidoNovoId+')">Abrir pedido</button></div>';
+   recarregaSites();
+  });
+}
+function abrirPedidoAuditoria(siteId){
+ var s=sites.filter(function(x){return x.site_id===siteId})[0];if(!s)return;
+ pedidoModo='AUDITORIA';pedidoSiteId=siteId;
+ var comando='/auditar-site '+s.lead_id;
+ document.getElementById('pedido-conteudo').innerHTML=
+  '<h2>Auditar '+(s.client_name||s.lead_id)+'</h2>'
+  +'<p style="font-size:13px;color:var(--muted);margin:10px 0">Corre o comando abaixo no Claude Code. Quando tiveres os resultados, volta a abrir o pedido e usa "Auditar" para os registares.</p>'
+  +'<div class="comando-box" id="pedido-comando-audit">'+comando+'</div>'
+  +'<div class="mbot"><button class="cancelar" onclick="copiarTexto(\'pedido-comando-audit\',this)">Copiar comando</button><button class="salvar" onclick="marcarEmAuditoria('+siteId+')">Já corri o comando</button></div>';
+ document.getElementById('pedido-bg').classList.add('aberto');
+}
+function marcarEmAuditoria(siteId){
+ fetch('/api/sites/'+siteId,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({status:'EM_AUDITORIA',historico_nota:'comando de auditoria executado'})})
+  .then(function(){document.getElementById('pedido-bg').classList.remove('aberto');return recarregaSites()})
+  .then(function(){abrirPainelSite(siteId)});
+}
+function fecharPedido(){document.getElementById('pedido-bg').classList.remove('aberto');pedidoModo=null;pedidoLeadSlug=null;pedidoOrigem=null;pedidoNovoId=null;pedidoSiteId=null}
+
+// --- Fase 2: modal "Produção bloqueada" (botão desativado + modal, para toque e
+// acessibilidade — nunca um diálogo nativo) e "Autorizar produção". ---
+function abrirBloqueado(slug,origem){
+ var l=leads.filter(function(x){return x.slug===slug})[0];if(!l)return;
+ document.getElementById('bloqueado-conteudo').innerHTML=
+  '<h2>Produção bloqueada</h2>'
+  +'<p style="font-size:13.5px;color:var(--muted);line-height:1.5">'+l.nome+' ainda não tem aprovação suficiente para avançar. É preciso um conceito aprovado, uma demo aprovada, um interesse confirmado por chamada, ou uma autorização explícita de produção.</p>'
+  +'<div class="mbot"><button class="cancelar" onclick="fecharBloqueado()">Fechar</button><button class="salvar" onclick="fecharBloqueado();abrirAutoriza(\''+slug+'\')">Registar autorização agora</button></div>';
+ document.getElementById('bloqueado-bg').classList.add('aberto');
+}
+function fecharBloqueado(){document.getElementById('bloqueado-bg').classList.remove('aberto')}
+var autorizaSlug=null;
+function abrirAutoriza(slug){
+ var l=leads.filter(function(x){return x.slug===slug})[0];if(!l)return;
+ autorizaSlug=slug;
+ document.getElementById('autoriza-conteudo').innerHTML=
+  '<h2>Autorizar produção para '+l.nome+'?</h2>'
+  +'<p style="font-size:13px;color:var(--muted);margin:0 0 10px">Confirma que o cliente autorizou avançar para a produção do site (chamada, e-mail ou outro canal). Fica registado no lead.</p>'
+  +'<label>Notas</label><textarea id="autoriza-notas" rows="3" placeholder="ex.: cliente confirmou por telefone"></textarea>'
+  +'<div class="mbot"><button class="cancelar" onclick="fecharAutoriza()">Cancelar</button><button class="salvar" onclick="confirmarAutorizacao()">Confirmar autorização</button></div>';
+ document.getElementById('autoriza-bg').classList.add('aberto');
+}
+function confirmarAutorizacao(){
+ if(!autorizaSlug)return;
+ var notas=document.getElementById('autoriza-notas').value||null;
+ var hoje=new Date().toISOString().slice(0,10);
+ fetch('/api/leads/'+encodeURIComponent(autorizaSlug),{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({
+  interest_status:'CLIENTE_AUTORIZOU_SITE',call_status:'CLIENTE_AUTORIZOU_SITE',production_approved:1,
+  approval_source:'MANUAL',approval_date:hoje,approval_notes:notas,approved_by:'HUMAN'
+ })}).then(function(){fecharAutoriza();return recarrega()});
+}
+function fecharAutoriza(){document.getElementById('autoriza-bg').classList.remove('aberto');autorizaSlug=null}
+
+// --- Fase 2: modal "Preparar envio" — nunca envia automaticamente (mailto:/wa.me
+// só abrem uma janela de composição). Só acessível com responsive_status PASSED. ---
+var envioSiteId=null,envioTab='email';
+function abrirEnvio(siteId){
+ var s=sites.filter(function(x){return x.site_id===siteId})[0];if(!s)return;
+ if((s.responsive_status||'')!=='PASSED')return;
+ envioSiteId=siteId;envioTab='email';
+ renderEnvio();
+ document.getElementById('envio-bg').classList.add('aberto');
+}
+function renderEnvio(){
+ var s=sites.filter(function(x){return x.site_id===envioSiteId})[0];if(!s)return;
+ var l=leads.filter(function(x){return x.slug===s.lead_id})[0]||{};
+ var link=s.current_site_path||('sites/'+s.lead_id+'/'+s.lead_id+'.html');
+ var msgEmail='Olá '+(l.nome||s.client_name||'')+',\n\nPreparámos uma demonstração do novo site. Este link é só uma demonstração, ainda não está publicado:\n'+link+'\n\nQualquer feedback, estamos à disposição.';
+ var msgWhats='Olá! Preparámos uma demonstração do novo site (ainda não publicado): '+link;
+ var noindex=!!s.noindex_confirmed;
+ document.getElementById('envio-conteudo').innerHTML=
+  '<h2>Preparar envio — '+(s.client_name||s.lead_id)+'</h2>'
+  +'<div class="campo"><b>Demo</b><a href="'+link+'" target="_blank">'+link+'</a></div>'
+  +'<div class="campo"><b>Auditoria</b>'+(s.audit_status||'—')+'</div>'
+  +'<div class="campo"><b>Responsividade</b>'+(s.responsive_status||'—')+' (desktop '+(s.desktop_validated?'✓':'—')+' · tablet '+(s.tablet_validated?'✓':'—')+' · mobile '+(s.mobile_validated?'✓':'—')+')</div>'
+  +'<label style="margin-top:12px"><input type="checkbox" id="envio-noindex" '+(noindex?'checked':'')+' onchange="alternarNoindexEnvio(this)" style="width:auto;display:inline-block;margin-right:6px;vertical-align:middle"> Confirmo que a demo tem noindex/nofollow ativos</label>'
+  +'<p class="campo-falta">Isto é uma demonstração — nunca apresentar como o site já publicado.</p>'
+  +'<div class="cmp-tabs" style="margin-top:12px"><button class="'+(envioTab==='email'?'on':'')+'" onclick="envioTab=\'email\';renderEnvio()">E-mail</button><button class="'+(envioTab==='whatsapp'?'on':'')+'" onclick="envioTab=\'whatsapp\';renderEnvio()">WhatsApp</button></div>'
+  +'<textarea id="envio-msg" rows="6">'+(envioTab==='email'?msgEmail:msgWhats)+'</textarea>'
+  +'<input type="hidden" id="envio-link-txt" value="'+link.replace(/"/g,'&quot;')+'">'
+  +'<div class="mbot">'
+  +'<button class="cancelar" onclick="copiarTexto(\'envio-link-txt\',this)">Copiar link</button>'
+  +'<button class="cancelar" onclick="copiarTexto(\'envio-msg\',this)">Copiar mensagem</button>'
+  +(envioTab==='email'?'<button class="salvar" onclick="criarRascunhoEmail()">Criar rascunho</button>':'<button class="salvar" onclick="abrirWhatsappEnvio()">Abrir WhatsApp</button>')
+  +'</div>'
+  +'<div class="mbot"><button id="envio-btn-enviado" onclick="marcarEnviado()" '+(noindex?'':'disabled')+' style="background:var(--ok-soft);color:var(--ok)">Marcar como enviado</button></div>';
+}
+function alternarNoindexEnvio(chk){document.getElementById('envio-btn-enviado').disabled=!chk.checked}
+function criarRascunhoEmail(){
+ var s=sites.filter(function(x){return x.site_id===envioSiteId})[0];if(!s)return;
+ var l=leads.filter(function(x){return x.slug===s.lead_id})[0]||{};
+ if(!l.email)return;
+ var msg=document.getElementById('envio-msg').value;
+ window.location.href='mailto:'+encodeURIComponent(l.email)+'?subject='+encodeURIComponent('Demonstração do novo site')+'&body='+encodeURIComponent(msg);
+}
+function abrirWhatsappEnvio(){
+ var s=sites.filter(function(x){return x.site_id===envioSiteId})[0];if(!s)return;
+ var l=leads.filter(function(x){return x.slug===s.lead_id})[0]||{};
+ if(!l.whatsapp)return;
+ var msg=document.getElementById('envio-msg').value;
+ window.open('https://wa.me/'+l.whatsapp+'?text='+encodeURIComponent(msg),'_blank');
+}
+function marcarEnviado(){
+ var noindex=document.getElementById('envio-noindex').checked;
+ fetch('/api/sites/'+envioSiteId,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({status:'ENVIADO_AO_CLIENTE',noindex_confirmed:noindex?1:0,historico_nota:'demo enviada ao cliente'})})
+  .then(function(){fecharEnvio();return recarregaSites()});
+}
+function fecharEnvio(){document.getElementById('envio-bg').classList.remove('aberto');envioSiteId=null}
+
 var conclSlug=null;
 function abrirConcluido(slug){conclSlug=slug;document.getElementById('concl-bg').classList.add('aberto')}
 function fecharConcluido(){document.getElementById('concl-bg').classList.remove('aberto');conclSlug=null}
@@ -425,6 +775,82 @@ function vGeral(){
  html+='<div class="painel"><h2>Bloqueios de produção (revisão humana pendente)</h2>'+(bloqueios.length?bloqueios.map(function(l){return '<div class="fup-item"><b>'+l.nome+'</b><span style="color:var(--muted);font-size:12px">'+(l.qualification_reason||l.discard_reason||'sem motivo registado')+'</span></div>'}).join(''):'<div class="vazio">Sem bloqueios pendentes.</div>')+'</div>';
  html+='<div class="painel"><h2>Follow-ups pendentes (4+ dias sem resposta)</h2>'+(fu.length?fu.map(function(l){return '<div class="fup-item"><b>'+l.nome+'</b><span class="dias">'+dias(l.dataProposta)+' dias</span><span style="color:var(--muted);font-size:12px">proposta em '+l.dataProposta+'</span>'+(l.whatsapp?'<a style="margin-left:auto;font-size:12px;font-weight:700;color:var(--accent-2)" href="https://wa.me/'+l.whatsapp+'" target="_blank">chamar no WhatsApp →</a>':'')+'</div>'}).join(''):'<div class="vazio">Nenhum follow-up pendente. 👌</div>')+'</div>';
  return html}
+// --- Filtros dinâmicos de nicho / localidade / distrito (Fase 1) ---
+// Partilhados entre vPipeline() e vSites() via aplicaFiltrosNichoLocalidade().
+// Combinam por E lógico com os filtros já existentes (PIPE_FILTROS_*/SITES_FILTROS).
+function toggleNichoDropdown(){nichoDropdownAberto=!nichoDropdownAberto;localidadeDropdownAberto=false;render()}
+function toggleLocalidadeDropdown(){localidadeDropdownAberto=!localidadeDropdownAberto;nichoDropdownAberto=false;render()}
+function setFiltroNicho(v){filtroNicho=v;nichoDropdownAberto=false;render()}
+function setFiltroLocalidade(v){filtroLocalidade=v;localidadeDropdownAberto=false;render()}
+function setFiltroDistrito(v){filtroDistrito=v;render()}
+// Filtra os itens de um popover sem passar por render() — preserva o foco do
+// campo de pesquisa (um render() completo recriava o <input> e perdia o foco
+// a cada tecla premida).
+function filtrarMenu(input,tipo){
+ var q=(input.value||'').toLowerCase();
+ var cont=document.getElementById(tipo+'-menu-itens');
+ if(!cont)return;
+ Array.prototype.forEach.call(cont.querySelectorAll('button'),function(b){
+  b.style.display=(!q||(b.getAttribute('data-txt')||'').indexOf(q)>=0)?'':'none';
+ });
+}
+// Controlo de largura desktop/tablet/mobile (Fase 2, secção 11) — usado pelo
+// comparador e pelo formulário "Validar responsividade" do drawer de sites. Só
+// altera a largura de pré-visualização, nunca o conteúdo (não existe ferramenta de
+// QA automatizada nesta fase — ver docs/teste-manual-fase2-responsivo.md).
+function previewWidthHTML(id){
+ return '<div class="pw-tabs">'
+  +'<button class="on" onclick="setPreviewWidth(\''+id+'\',this,\'\')">Desktop</button>'
+  +'<button onclick="setPreviewWidth(\''+id+'\',this,\'768px\')">Tablet</button>'
+  +'<button onclick="setPreviewWidth(\''+id+'\',this,\'390px\')">Mobile</button>'
+  +'</div>';
+}
+function setPreviewWidth(id,btn,w){
+ var el=document.getElementById(id);if(el)el.style.maxWidth=w||'100%';
+ Array.prototype.forEach.call(btn.parentNode.querySelectorAll('button'),function(b){b.classList.remove('on')});
+ btn.classList.add('on');
+}
+function nichoDropdownHTML(){
+ var label='Todos os nichos';
+ if(filtroNicho.indexOf('grupo:')===0)label='Grupo: '+filtroNicho.slice(6);
+ else if(filtroNicho.indexOf('nicho:')===0){var nm=filtroNicho.slice(6);var it=nichos.filter(function(n){return n.nome===nm})[0];label=it?(it.nome+' ('+(it.contagem||0)+')'):nm}
+ var porGrupo={};nichos.forEach(function(n){var g=n.grupo||'Outros';(porGrupo[g]=porGrupo[g]||[]).push(n)});
+ var itens='<button class="opt" data-txt="todos os nichos" onclick="setFiltroNicho(\'todos\')" style="'+(filtroNicho==='todos'?'color:var(--accent-2);font-weight:800':'')+'">Todos os nichos</button>';
+ Object.keys(porGrupo).sort().forEach(function(g){
+  var ns=porGrupo[g].slice().sort(function(a,b){return a.nome.localeCompare(b.nome)});
+  itens+='<button class="opt" data-txt="'+g.toLowerCase()+'" onclick="setFiltroNicho(\'grupo:'+g.replace(/'/g,"\\'")+'\')" style="font-weight:800;'+(filtroNicho==='grupo:'+g?'color:var(--accent-2)':'')+'">'+g+'</button>'
+   +ns.map(function(n){return '<button class="opt" data-txt="'+(n.nome+' '+g).toLowerCase()+'" onclick="setFiltroNicho(\'nicho:'+n.nome.replace(/'/g,"\\'")+'\')" style="padding-left:18px;'+(filtroNicho==='nicho:'+n.nome?'color:var(--accent-2);font-weight:800':'')+'">'+n.nome+' ('+(n.contagem||0)+')</button>'}).join('');
+ });
+ return '<div style="position:relative"><button class="'+(filtroNicho!=='todos'?'on':'')+'" onclick="event.stopPropagation();toggleNichoDropdown()">'+label+' '+(nichoDropdownAberto?'▴':'▾')+'</button>'
+  +(nichoDropdownAberto?'<div class="mais-menu scroll" onclick="event.stopPropagation()"><input class="busca" placeholder="Procurar nicho..." oninput="filtrarMenu(this,\'nicho\')"><div id="nicho-menu-itens">'+itens+'</div></div>':'')+'</div>';
+}
+function localidadeDropdownHTML(){
+ var label='Todas as localidades';
+ if(filtroLocalidade!=='todos'){var it=localidades.filter(function(l){return l.nome===filtroLocalidade})[0];label=it?(it.nome+' ('+(it.contagem||0)+')'):filtroLocalidade}
+ var itens='<button class="opt" data-txt="todas as localidades" onclick="setFiltroLocalidade(\'todos\')" style="'+(filtroLocalidade==='todos'?'color:var(--accent-2);font-weight:800':'')+'">Todas as localidades</button>'
+  +localidades.map(function(l){return '<button class="opt" data-txt="'+l.nome.toLowerCase()+'" onclick="setFiltroLocalidade(\''+l.nome.replace(/'/g,"\\'")+'\')" style="'+(filtroLocalidade===l.nome?'color:var(--accent-2);font-weight:800':'')+'">'+l.nome+' ('+(l.contagem||0)+')</button>'}).join('');
+ return '<div style="position:relative"><button class="'+(filtroLocalidade!=='todos'?'on':'')+'" onclick="event.stopPropagation();toggleLocalidadeDropdown()">'+label+' '+(localidadeDropdownAberto?'▴':'▾')+'</button>'
+  +(localidadeDropdownAberto?'<div class="mais-menu scroll" onclick="event.stopPropagation()"><input class="busca" placeholder="Procurar localidade..." oninput="filtrarMenu(this,\'localidade\')"><div id="localidade-menu-itens">'+itens+'</div></div>':'')+'</div>';
+}
+function aplicaFiltrosNichoLocalidade(arr){
+ if(filtroNicho.indexOf('grupo:')===0){
+  var g=filtroNicho.slice(6),nomesGrupo={};
+  nichos.forEach(function(n){if((n.grupo||'')===g)nomesGrupo[n.nome.toLowerCase()]=true});
+  arr=arr.filter(function(l){return l.nicho&&nomesGrupo[l.nicho.toLowerCase()]});
+ }else if(filtroNicho.indexOf('nicho:')===0){
+  var nm=filtroNicho.slice(6).toLowerCase();
+  arr=arr.filter(function(l){return(l.nicho||'').toLowerCase()===nm});
+ }
+ if(filtroLocalidade!=='todos'){
+  var loc=filtroLocalidade.toLowerCase();
+  arr=arr.filter(function(l){return(l.concelho||l.cidade||'').toLowerCase()===loc});
+ }
+ if(filtroDistrito!=='todos')arr=arr.filter(function(l){return(l.distrito||'')===filtroDistrito});
+ return arr}
+function filtrosAtivos(){return pipeFiltro!=='todos'||sitesFiltro!=='todos'||filtroNicho!=='todos'||filtroLocalidade!=='todos'||filtroDistrito!=='todos'}
+function botaoLimparFiltros(){return filtrosAtivos()?'<button onclick="limparFiltros()" style="border:1px solid var(--line);background:var(--white);color:var(--muted);font-size:12.5px;font-weight:700;padding:8px 16px;border-radius:20px;cursor:pointer;font-family:var(--sans)">Limpar filtros ✕</button>':''}
+function limparFiltros(){pipeFiltro='todos';sitesFiltro='todos';filtroNicho='todos';filtroLocalidade='todos';filtroDistrito='todos';pipeMaisAberto=false;nichoDropdownAberto=false;localidadeDropdownAberto=false;render()}
+
 var pipeFiltro='todos';
 var PIPE_FILTROS_VIS=[['todos','Todos'],['SEM_SITE','Sem site'],['SITE_FRACO','Site fraco'],['CALL_FIRST','Cold call'],['CONCEITO_FIRST','Conceito'],['DEMO_FIRST','Demo'],['follow_up','Follow-up']];
 var PIPE_FILTROS_MAIS=[['score_alto','Score alto (88+)'],['crm','CRM planeado'],['chatbot','Chatbot planeado']];
@@ -441,11 +867,13 @@ function aplicaPipeFiltro(arr){
  return arr}
 function setPipeFiltro(v){pipeFiltro=v;render()}
 var VAZIO_GRUPO={novo:'Sem leads novos.',contacto:'Nada em contacto no momento.',interessado:'Sem leads interessados ainda.',producao:'Nada em produção.',negociacao:'Sem negociações em curso.',concluido:'Ainda sem negócios concluídos.'};
-function vPipeline(){var base=aplicaPipeFiltro(fil());var por={};base.forEach(function(l){var g=estadoDetalhado(l).grupo;(por[g]=por[g]||[]).push(l)});
- var mais=PIPE_FILTROS_MAIS.some(function(f){return f[0]===pipeFiltro});
+function vPipeline(){var base=aplicaFiltrosNichoLocalidade(aplicaPipeFiltro(fil()));var por={};base.forEach(function(l){var g=estadoDetalhado(l).grupo;(por[g]=por[g]||[]).push(l)});
+ var mais=PIPE_FILTROS_MAIS.some(function(f){return f[0]===pipeFiltro})||filtroDistrito!=='todos';
  var barra='<div class="cmp-tabs">'+PIPE_FILTROS_VIS.map(function(f){return '<button class="'+(pipeFiltro===f[0]?'on':'')+'" onclick="setPipeFiltro(\''+f[0]+'\')">'+f[1]+'</button>'}).join('')
   +'<div style="position:relative"><button class="'+(mais?'on':'')+'" onclick="event.stopPropagation();togglePipeMais()">Mais filtros '+(pipeMaisAberto?'▴':'▾')+'</button>'
-  +(pipeMaisAberto?'<div class="mais-menu">'+PIPE_FILTROS_MAIS.map(function(f){return '<button class="'+(pipeFiltro===f[0]?'on':'')+'" onclick="setPipeFiltro(\''+f[0]+'\');pipeMaisAberto=false">'+f[1]+'</button>'}).join('')+'</div>':'')+'</div></div>';
+  +(pipeMaisAberto?'<div class="mais-menu" onclick="event.stopPropagation()">'+PIPE_FILTROS_MAIS.map(function(f){return '<button class="'+(pipeFiltro===f[0]?'on':'')+'" onclick="setPipeFiltro(\''+f[0]+'\');pipeMaisAberto=false">'+f[1]+'</button>'}).join('')
+   +'<div style="border-top:1px solid var(--line);margin:4px 0 0;padding-top:6px"><label style="display:block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:4px">Distrito</label><select onchange="setFiltroDistrito(this.value)" style="width:100%;border:1px solid var(--line);border-radius:7px;padding:5px 6px;font-family:var(--sans);color:var(--ink)"><option value="todos">Todos os distritos</option>'+distritos.map(function(d){return '<option value="'+d+'"'+(filtroDistrito===d?' selected':'')+'>'+d+'</option>'}).join('')+'</select></div></div>':'')+'</div>'
+  +nichoDropdownHTML()+localidadeDropdownHTML()+botaoLimparFiltros()+'</div>';
  return barra+'<p class="dica-drag">Arrasta um cartão para mudar de fase — o estado detalhado mantém-se registado no lead. Clica num cartão para ver todos os detalhes.</p><div class="board">'+GRUPOS_ORDEM.map(function(g){var arr=por[g]||[];return '<div class="col" data-grupo="'+g+'" style="border-top:3px solid '+GRUPOS_COR[g]+'" ondragover="dragSobre(event)" ondragleave="dragSai(event)" ondrop="solta(event,\''+g+'\')"><h3>'+GRUPOS_NOMES[g]+'<span>'+arr.length+'</span></h3><div class="cards">'+(arr.length?arr.map(card).join(''):'<div class="vazio">'+VAZIO_GRUPO[g]+'</div>')+'</div></div>'}).join('')+'</div>'}
 function vClientes(){var ls=fil().slice().sort(function(a,b){var x=a[sortCol]||'',y=b[sortCol]||'';return(x<y?-1:x>y?1:0)*(sortAsc?1:-1)});
  var pp=pagSize();var total=ls.length,paginas=Math.max(1,Math.ceil(total/pp));if(pag>paginas)pag=paginas;
@@ -454,41 +882,80 @@ function vClientes(){var ls=fil().slice().sort(function(a,b){var x=a[sortCol]||'
 function irPag(n){pag=n;render()}
 function mudaPorPag(v){porPag=v==='auto'?'auto':parseInt(v);pag=1;render()}
 var sitesFiltro='todos';
-var SITES_FILTROS=[['todos','Todos'],['conceito','Conceito'],['criado_raiz','Criado de raiz'],['redesign','Redesign'],['em_producao','Em produção'],['auditoria','Auditoria'],['demo_pronta','Demo pronta'],['bloqueado','Bloqueado'],['crm','CRM planeado'],['chatbot','Chatbot planeado'],['seo_baixo','SEO baixo'],['aeo_baixo','AEO baixo'],['geo_baixo','GEO baixo']];
+// Vocabulário da Fase 2 (tabela `sites`), não mais o `leads.status` antigo.
+var SITES_FILTROS=[['todos','Todos'],['criado_raiz','Criados de raiz'],['redesign','Redesigns'],['conceito','Conceitos'],
+ ['pendentes','Pendentes'],['gerados','Gerados'],['em_edicao','Em edição'],['em_auditoria','Em auditoria'],
+ ['resp_pendente','Responsividade pendente'],['demo_pronta','Demo pronta'],['enviados','Enviados'],['publicados','Publicados']];
 function aplicaSitesFiltro(arr){
  if(sitesFiltro==='todos')return arr;
- if(sitesFiltro==='conceito')return arr.filter(function(l){return l.status==='conceito'});
- if(sitesFiltro==='criado_raiz')return arr.filter(function(l){return l.opportunity_type==='SEM_SITE'});
- if(sitesFiltro==='redesign')return arr.filter(function(l){return l.opportunity_type&&l.opportunity_type!=='SEM_SITE'});
- if(sitesFiltro==='em_producao')return arr.filter(function(l){return l.status==='redesenhado'});
- if(sitesFiltro==='auditoria')return arr.filter(function(l){return l.status==='auditoria'});
- if(sitesFiltro==='demo_pronta')return arr.filter(function(l){return l.demo_approved});
- if(sitesFiltro==='bloqueado')return arr.filter(function(l){return l.audit_status==='BLOQUEADO'});
- if(sitesFiltro==='crm')return arr.filter(function(l){return l.crm_enabled});
- if(sitesFiltro==='chatbot')return arr.filter(function(l){return l.chatbot_mode&&l.chatbot_mode!=='desativado'});
- if(sitesFiltro==='seo_baixo')return arr.filter(function(l){return l.seo_score!=null&&l.seo_score<60});
- if(sitesFiltro==='aeo_baixo')return arr.filter(function(l){return l.aeo_score!=null&&l.aeo_score<60});
- if(sitesFiltro==='geo_baixo')return arr.filter(function(l){return l.geo_score!=null&&l.geo_score<60});
+ if(sitesFiltro==='criado_raiz')return arr.filter(function(s){return s.site_origin==='NEW_SITE'});
+ if(sitesFiltro==='redesign')return arr.filter(function(s){return s.site_origin==='REDESIGN'});
+ if(sitesFiltro==='conceito')return arr.filter(function(s){return s.site_origin==='CONCEPT'});
+ if(sitesFiltro==='pendentes')return arr.filter(function(s){return s.status==='PENDING_GERACAO'||s.status==='EM_GERACAO'});
+ if(sitesFiltro==='gerados')return arr.filter(function(s){return s.status==='GERADO'});
+ if(sitesFiltro==='em_edicao')return arr.filter(function(s){return s.status==='EM_EDICAO'});
+ if(sitesFiltro==='em_auditoria')return arr.filter(function(s){return s.status==='EM_AUDITORIA'});
+ if(sitesFiltro==='resp_pendente')return arr.filter(function(s){return['GERADO','EM_EDICAO','EM_AUDITORIA'].indexOf(s.status)>=0&&(s.responsive_status||'PENDING')!=='PASSED'});
+ if(sitesFiltro==='demo_pronta')return arr.filter(function(s){return s.status==='DEMO_PRONTA'});
+ if(sitesFiltro==='enviados')return arr.filter(function(s){return s.status==='ENVIADO_AO_CLIENTE'||s.status==='APROVADO_PELO_CLIENTE'});
+ if(sitesFiltro==='publicados')return arr.filter(function(s){return s.status==='PUBLICADO'});
  return arr}
 function setSitesFiltro(v){sitesFiltro=v;render()}
-function vSites(){var base=fil().filter(function(l){return['conceito','redesenhado','auditoria','publicado','proposta','respondeu','fechado'].indexOf(l.status)>=0});
- var ls=aplicaSitesFiltro(base);
- var barra='<div class="cmp-tabs">'+SITES_FILTROS.map(function(f){return '<button class="'+(sitesFiltro===f[0]?'on':'')+'" onclick="setSitesFiltro(\''+f[0]+'\')">'+f[1]+'</button>'}).join('')+'</div>';
- if(!ls.length)return barra+'<div class="painel vazio">Nenhum site neste filtro — corre /criar-conceito, /criar-site ou /redesenhar.</div>';
- return barra+'<div class="sites-grid">'+ls.map(function(l){
-  var pg=l.status==='conceito'?(l.concept_path||('conceitos/'+l.slug+'/mockup.html')):'sites/'+l.slug+'/'+l.slug+'.html';
-  var prim=l.urlNova?'<a class="prim" href="'+l.urlNova+'" target="_blank">Ver no ar ↗</a>':'<a class="prim" href="'+pg+'" target="_blank">Ver página</a>';
-  var ic=[];
-  if(l.siteAntigo)ic.push('<a href="'+l.siteAntigo+'" target="_blank" title="site antigo do cliente">antigo</a>');
-  if(l.urlNova)ic.push('<a href="'+pg+'" target="_blank" title="versão local">local</a>');
-  if(l.whatsapp)ic.push('<a href="https://wa.me/'+l.whatsapp+'" target="_blank">whatsapp</a>');
-  if(l.email&&l.email.indexOf('@')>0)ic.push('<a href="mailto:'+l.email+'">e-mail</a>');
-  ic.push('<a href="#" onclick="abrirEdit(\''+l.slug+'\');return false">✎ dados</a>');
-  ic.push('<a href="#" class="del" onclick="deletar(\''+l.slug+'\');return false">✕</a>');
-  var scores=[['SEO',l.seo_score],['AEO',l.aeo_score],['GEO',l.geo_score]].filter(function(s){return s[1]!=null}).map(function(s){return s[0]+' '+s[1]}).join(' · ');
-  var auditoria=l.audit_status?'<span class="pill ct-'+(l.audit_status==='BLOQUEADO'?'pendente':(l.audit_status==='AVISO'?'enviado':'assinado'))+'">'+l.audit_status+'</span>':'';
-  return '<div class="site-card"><div class="prev"><iframe src="'+pg+'" loading="lazy"></iframe></div><div class="info"><div class="s-head"><span class="s-nm">'+l.nome+'</span>'+pillStatus(l.status)+'</div><div class="s-sub">'+[l.nicho,l.cidade,(l.nota?'★ '+l.nota+' ('+l.avaliacoes+')':null)].filter(Boolean).join(' · ')+'</div>'+(scores||auditoria?'<div class="s-sub">'+scores+(scores&&auditoria?' · ':'')+auditoria+'</div>':'')+'<div class="s-main">'+prim+'<a class="sec" href="sites/'+l.slug+'/'+l.slug+'-editor.html" target="_blank">Editar site</a></div><div class="s-icons">'+ic.join('')+'</div></div></div>'
- }).join('')+'</div>'}
+// Compatibilidade com dados anteriores à Fase 2: projeta, só para exibição (nunca
+// escreve nada), um lead antigo com estado de site mas ainda sem linha na tabela
+// `sites` para o novo vocabulário — assim a página Sites mostra tudo junto sem
+// exigir migração manual de dados antigos.
+function mapearStatusLegado(l){
+ if(l.status==='conceito'){
+  return {site_id:null,lead_id:l.slug,client_name:l.nome,niche:l.nicho,city:l.cidade,municipality:l.concelho,district:l.distrito,
+   site_origin:'CONCEPT',status:l.concept_approved?'DEMO_PRONTA':'GERADO',
+   current_site_path:l.concept_path||('conceitos/'+l.slug+'/mockup.html'),editor_path:null,
+   seo_score:null,aeo_score:null,geo_score:null,audit_status:null,responsive_status:null,_legado:true,_lead:l};
+ }
+ var origem=l.opportunity_type==='SEM_SITE'?'NEW_SITE':'REDESIGN';
+ var status='GERADO';
+ if(l.status==='auditoria')status='EM_AUDITORIA';
+ else if(['publicado','proposta','respondeu','fechado'].indexOf(l.status)>=0)status='ENVIADO_AO_CLIENTE';
+ if(l.urlNova)status='PUBLICADO'; // único sinal fiável de "já está no ar" no modelo pré-Fase 2
+ return {site_id:null,lead_id:l.slug,client_name:l.nome,niche:l.nicho,city:l.cidade,municipality:l.concelho,district:l.distrito,
+  site_origin:origem,status:status,current_site_path:'sites/'+l.slug+'/'+l.slug+'.html',editor_path:'sites/'+l.slug+'/'+l.slug+'-editor.html',
+  seo_score:l.seo_score,aeo_score:l.aeo_score,geo_score:l.geo_score,audit_status:l.audit_status,
+  responsive_status:null,_legado:true,_lead:l};
+}
+function sitesUnificados(){
+ var chaves={};sites.forEach(function(s){chaves[s.lead_id+'|'+s.site_origin]=true});
+ var legado=fil().filter(function(l){return['conceito','redesenhado','auditoria','publicado','proposta','respondeu','fechado'].indexOf(l.status)>=0})
+  .map(mapearStatusLegado).filter(function(s){return!chaves[s.lead_id+'|'+s.site_origin]});
+ return sites.concat(legado);
+}
+function siteCard(s){
+ var pg=s.current_site_path||(s.site_origin==='CONCEPT'?('conceitos/'+s.lead_id+'/mockup.html'):('sites/'+s.lead_id+'/'+s.lead_id+'.html'));
+ var badgeTxt=s.site_origin==='NEW_SITE'?'CRIADO DE RAIZ':(s.site_origin==='REDESIGN'?'REDESIGN':'CONCEITO');
+ var l=s._lead||leads.filter(function(x){return x.slug===s.lead_id})[0];
+ var ic=[];
+ if(l&&l.siteAntigo)ic.push('<a href="'+l.siteAntigo+'" target="_blank" title="site antigo">antigo</a>');
+ if(l&&l.whatsapp)ic.push('<a href="https://wa.me/'+l.whatsapp+'" target="_blank">whatsapp</a>');
+ if(l&&l.email&&l.email.indexOf('@')>0)ic.push('<a href="mailto:'+l.email+'">e-mail</a>');
+ if(s.editor_path)ic.push('<a href="'+s.editor_path+'" target="_blank">editar</a>');
+ ic.push('<a href="#" onclick="abrirCliente(\''+s.lead_id+'\');return false">cliente</a>');
+ var scores=[['SEO',s.seo_score],['AEO',s.aeo_score],['GEO',s.geo_score]].filter(function(x){return x[1]!=null}).map(function(x){return x[0]+' '+x[1]}).join(' · ');
+ var respTxt=s.responsive_status?('Resp.: '+s.responsive_status):'';
+ var abrirFn=s._legado?('abrirCliente(\''+s.lead_id+'\')'):('abrirPainelSite('+s.site_id+')');
+ return '<div class="site-card"><div class="prev"><iframe src="'+pg+'" loading="lazy"></iframe></div><div class="info">'
+  +'<div class="s-head"><span class="s-nm">'+(s.client_name||s.lead_id)+'</span>'+pillSiteStatus(s.status)+'</div>'
+  +'<div class="s-sub">'+[s.niche,s.municipality||s.city].filter(Boolean).join(' · ')+' <span class="badge-origem badge-'+s.site_origin+'">'+badgeTxt+'</span></div>'
+  +(scores||respTxt?'<div class="s-sub">'+scores+(scores&&respTxt?' · ':'')+respTxt+'</div>':'')
+  +'<div class="s-main"><a class="prim" href="'+pg+'" target="_blank">Ver página</a><a class="sec" href="#" onclick="'+abrirFn+';return false">'+(s._legado?'Ver cliente':'Abrir pedido')+'</a></div>'
+  +'<div class="s-icons">'+ic.join('')+'</div></div></div>';
+}
+function vSites(){
+ var base=sitesUnificados().map(function(s){return Object.assign({},s,{nicho:s.niche,cidade:s.city,concelho:s.municipality,distrito:s.district})});
+ var ls=aplicaSitesFiltro(aplicaFiltrosNichoLocalidade(base));
+ var barra='<div class="cmp-tabs">'+SITES_FILTROS.map(function(f){return '<button class="'+(sitesFiltro===f[0]?'on':'')+'" onclick="setSitesFiltro(\''+f[0]+'\')">'+f[1]+'</button>'}).join('')
+  +nichoDropdownHTML()+localidadeDropdownHTML()+botaoLimparFiltros()+'</div>';
+ if(!ls.length)return barra+'<div class="painel vazio">Nenhum site neste filtro — usa "Gerar site"/"Redesenhar site" no Kanban, ou corre /criar-conceito, /criar-site ou /redesenhar.</div>';
+ return barra+'<div class="sites-grid">'+ls.map(siteCard).join('')+'</div>';
+}
 function vFollowup(){var fu=fil().filter(function(l){return l.status==='proposta'&&dias(l.dataProposta)>=4});
  return '<div class="painel"><h2>Propostas à espera de follow-up</h2>'+(fu.length?fu.map(card).join(''):'<div class="vazio">Nenhum follow-up pendente.</div>')+'</div>'}
 function abrirContrato(slug,nome){document.getElementById('doc-titulo').textContent='Contrato — '+nome;document.getElementById('doc-frame').src='sites/'+slug+'/contrato-'+slug+'.html';document.getElementById('doc-bg').classList.add('aberto')}
@@ -531,9 +998,9 @@ function vComparador(){var ls=fil().filter(function(l){return l.slug&&['redesenh
  var antiga=l.siteAntigo?((l.siteAntigo.indexOf('http')===0?l.siteAntigo:'https://'+l.siteAntigo)):null;
  var nova='sites/'+l.slug+'/'+l.slug+'.html';
  return '<div class="cmp-tabs">'+ls.map(function(x){return '<button class="'+(x.slug===cmpSel?'on':'')+'" onclick="cmpSel=\''+x.slug+'\';render()">'+x.nome+'</button>'}).join('')+'</div>'
- +'<div class="cmp-grid"><div class="cmp-col"><div class="cab antes">Antes — site atual'+(antiga?' · <a href="'+antiga+'" target="_blank" style="color:inherit">abrir ↗</a>':'')+'</div>'+(antiga?'<iframe src="'+antiga+'" loading="lazy"></iframe>':'<div class="vazio" style="padding:30px">Sem URL do site antigo registado.</div>')+'</div>'
- +'<div class="cmp-col"><div class="cab depois">Depois — nova versão · <a href="'+nova+'" target="_blank" style="color:inherit">abrir ↗</a></div><iframe src="'+nova+'"></iframe></div></div>'
- +'<div style="font-size:11.5px;color:var(--muted);margin-top:8px">Alguns sites antigos bloqueiam a visualização incorporada — se o lado "Antes" ficar em branco, usa o link "abrir ↗".</div>'}
+ +'<div class="cmp-grid"><div class="cmp-col"><div class="cab antes">Antes — site atual'+(antiga?' · <a href="'+antiga+'" target="_blank" style="color:inherit">abrir ↗</a>':'')+'</div>'+previewWidthHTML('pw-cmp-antes')+'<div class="pw-frame" id="pw-cmp-antes">'+(antiga?'<iframe src="'+antiga+'" loading="lazy"></iframe>':'<div class="vazio" style="padding:30px">Sem URL do site antigo registado.</div>')+'</div></div>'
+ +'<div class="cmp-col"><div class="cab depois">Depois — nova versão · <a href="'+nova+'" target="_blank" style="color:inherit">abrir ↗</a></div>'+previewWidthHTML('pw-cmp-novo')+'<div class="pw-frame" id="pw-cmp-novo"><iframe src="'+nova+'"></iframe></div></div></div>'
+ +'<div style="font-size:11.5px;color:var(--muted);margin-top:8px">Alguns sites antigos bloqueiam a visualização incorporada — se o lado "Antes" ficar em branco, usa o link "abrir ↗". Os botões Desktop/Tablet/Mobile só mudam a largura da pré-visualização.</div>'}
 function render(){nav();document.getElementById('view').innerHTML={geral:vGeral,pipeline:vPipeline,clientes:vClientes,sites:vSites,comparador:vComparador,followup:vFollowup,contratos:vContratos,financeiro:vFinanceiro,config:vConfig}[view]()}
 var dragSlug=null;
 function dragIni(e,slug){dragSlug=slug;e.target.classList.add('arrastando');e.dataTransfer.effectAllowed='move'}

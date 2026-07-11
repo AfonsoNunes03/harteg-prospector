@@ -47,14 +47,40 @@ Campos a recolher do utilizador (perguntar só o que for relevante ao resultado)
 
 `NAO_CONTACTADO` (padrão inicial) · `NAO_ATENDEU` · `LIGAR_MAIS_TARDE` · `SEM_DECISOR` ·
 `PEDIU_EMAIL` · `INTERESSADO_EM_CONCEITO` · `INTERESSADO_EM_DEMO` · `INTERESSADO_EM_REUNIAO` ·
-`FOLLOWUP_AGENDADO` · `SEM_INTERESSE` · `JA_TEM_FORNECEDOR`.
+`FOLLOWUP_AGENDADO` · `SEM_INTERESSE` · `JA_TEM_FORNECEDOR` ·
+`CLIENTE_INTERESSADO` · `CLIENTE_AUTORIZOU_CONCEITO` · `CLIENTE_AUTORIZOU_DEMO` ·
+`CLIENTE_AUTORIZOU_SITE` · `CLIENTE_PEDIU_ORCAMENTO` (Fase 2).
 
 `interest_status` usa os mesmos valores de interesse (`INTERESSADO_EM_CONCEITO`,
 `INTERESSADO_EM_DEMO`, `INTERESSADO_EM_REUNIAO`) — estes são os que autorizam o portão
 de produção (skill `portao-producao`) a avançar para `/criar-conceito` ou aprovação de demo.
 
+**Nota sobre nomes (Fase 2)**: dos 7 resultados de chamada pedidos no briefing da Fase 2,
+só 5 entram como valores novos — `CLIENTE_PEDIU_EMAIL` e `CLIENTE_PEDIU_REUNIAO` NÃO são
+adicionados porque já existe um resultado equivalente (`PEDIU_EMAIL` e
+`INTERESSADO_EM_REUNIAO`, respetivamente); usa sempre o valor já existente em vez de criar
+uma segunda grafia para o mesmo resultado real.
+
+### Autorização de produção via chamada (Fase 2)
+
+Quando o resultado da chamada for um destes, atualiza também `interest_status` (mesma
+lógica de sempre — nunca inferir, só registar o que o lead confirmou explicitamente):
+
+- `CLIENTE_AUTORIZOU_CONCEITO` → `interest_status='INTERESSADO_EM_CONCEITO'` (já autoriza o portão, sem alterações a `portao_producao.py`).
+- `CLIENTE_AUTORIZOU_DEMO` → `interest_status='INTERESSADO_EM_DEMO'` (idem).
+- `CLIENTE_AUTORIZOU_SITE` → é o ÚNICO resultado que também grava, na mesma atualização,
+  `production_approved=1, approval_source='CALL', approval_date=<hoje>,
+  approval_notes=<notas da chamada>, approved_by='HUMAN'` — desbloqueia diretamente o
+  botão "Gerar site"/"Redesenhar site" no dashboard (skill `dashboard-leads`, secção Fase 2)
+  sem precisar de conceito nem demo. Usa exatamente este `approval_source='CALL'` — o
+  modal "Autorizar produção" do dashboard usa `'MANUAL'` para distinguir uma autorização
+  registada fora de uma chamada.
+- `CLIENTE_INTERESSADO`/`CLIENTE_PEDIU_ORCAMENTO` só espelham em `interest_status` para
+  consistência de leitura — não autorizam o portão sozinhos (interesse genérico ou pedido
+  de orçamento não é o mesmo que aprovação explícita de produção).
+
 ## Regras
 
-- Nunca marcar `INTERESSADO_EM_DEMO`/`INTERESSADO_EM_CONCEITO` sem o utilizador confirmar explicitamente que foi isso que o lead disse — não inferir de um "talvez".
+- Nunca marcar `INTERESSADO_EM_DEMO`/`INTERESSADO_EM_CONCEITO`/`CLIENTE_AUTORIZOU_SITE` sem o utilizador confirmar explicitamente que foi isso que o lead disse — não inferir de um "talvez".
 - Atualizar sempre `last_call_at`/`last_contact_at` e, se agendado, `next_contact_at`.
 - Um lead com 3+ `NAO_ATENDEU` sem resposta deve ser sugerido para `HUMAN_REVIEW` ou descarte manual — nunca insistir indefinidamente sozinho.

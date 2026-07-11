@@ -23,7 +23,7 @@ import sys
 
 CAMPOS_GATE = [
     'slug', 'nome', 'demo_approved', 'concept_approved', 'interest_status',
-    'outreach_strategy', 'human_approved', 'human_override',
+    'outreach_strategy', 'human_approved', 'human_override', 'production_approved',
 ]
 
 INTERESSES_QUE_AUTORIZAM = {'INTERESSADO_EM_DEMO', 'INTERESSADO_EM_CONCEITO'}
@@ -31,7 +31,8 @@ INTERESSES_QUE_AUTORIZAM = {'INTERESSADO_EM_DEMO', 'INTERESSADO_EM_CONCEITO'}
 
 def avaliar_portao(d):
     """d: dict com (pelo menos) demo_approved, concept_approved, interest_status,
-    outreach_strategy, human_approved, human_override. Devolve dict de decisão."""
+    outreach_strategy, human_approved, human_override, production_approved. Devolve
+    dict de decisão."""
     nome = d.get('nome') or d.get('slug') or 'este lead'
     # bool(...) em vez de "is True": a SQLite guarda booleanos como INTEGER 0/1, não
     # como o tipo bool do Python — um lead lido de prospector.db teria sempre "1 is True"
@@ -39,6 +40,12 @@ def avaliar_portao(d):
 
     if bool(d.get('human_override')):
         return _autorizado('Override humano explícito registado para %s.' % nome)
+
+    # Fase 2: autorização registada explicitamente após uma chamada (call_status
+    # CLIENTE_AUTORIZOU_SITE) ou pelo modal "Autorizar produção" do dashboard — ver
+    # skills/cold-call/SKILL.md e skills/dashboard-leads/SKILL.md.
+    if bool(d.get('production_approved')):
+        return _autorizado('Produção autorizada manualmente para %s.' % nome)
 
     if bool(d.get('demo_approved')):
         return _autorizado('Demo aprovada para %s.' % nome)

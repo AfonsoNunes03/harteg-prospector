@@ -30,3 +30,16 @@ com o que corrigir). Se `BLOQUEADO`, é explícito que `/publicar` não deve ava
 corrigir. Atualiza `prospector.db`: `seo_score`, `aeo_score`, `geo_score`, `audit_status`,
 `factual_review_status`, e `status = 'auditoria'` (pipeline) enquanto o site ainda não
 tiver sido publicado — `/publicar` continua a mover para `status = 'publicado'` como hoje.
+
+**Regista também na tabela `sites` (Fase 2)** — é aqui, não em `leads`, que
+`performance_score` e `accessibility_score` finalmente ficam persistidos (antes da Fase 2
+eram calculados mas nunca gravados em lado nenhum): localiza a linha mais recente e não
+cancelada para este lead (`SELECT site_id FROM sites WHERE lead_id=? AND status<>'CANCELADO' ORDER BY site_id DESC LIMIT 1`)
+e faz `UPDATE sites SET seo_score=?, aeo_score=?, geo_score=?, performance_score=?,
+accessibility_score=?, audit_status=?, audit_date=date('now'), status='EM_AUDITORIA',
+updated_at=datetime('now','localtime') WHERE site_id=?` (só avança `status` para
+`EM_AUDITORIA` se ainda não estiver num estado mais avançado — nunca regredir um site já
+`DEMO_PRONTA`/`ENVIADO_AO_CLIENTE`/`PUBLICADO`). Insere também a linha correspondente em
+`sites_historico_estado` sempre que o `status` mudar. Se não existir nenhuma linha `sites`
+para o lead (uso direto do comando antes de qualquer `/criar-site`/`/redesenhar`), avisa o
+utilizador em vez de inventar uma — a auditoria pressupõe que o site já foi gerado.

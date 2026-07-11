@@ -1,0 +1,1199 @@
+{
+  "versao": 1,
+  "grupos": [
+    {
+      "grupo": "Saúde e Bem-estar",
+      "nichos": [
+        {
+          "nome": "Dentistas",
+          "prioridade_comercial": "ALTA"
+        },
+        {
+          "nome": "Clínicas dentárias",
+          "prioridade_comercial": "ALTA"
+        },
+        {
+          "nome": "Psicólogos",
+          "prioridade_comercial": "ALTA"
+        },
+        {
+          "nome": "Psicólogos clínicos",
+          "prioridade_comercial": "ALTA"
+        },
+        {
+          "nome": "Nutricionistas",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Fisioterapeutas",
+          "prioridade_comercial": "ALTA"
+        },
+        {
+          "nome": "Osteopatas",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Quiropráticos",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Terapeutas da fala",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Podologistas",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Clínicas médicas",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Clínicas privadas",
+          "prioridade_comercial": "ALTA"
+        },
+        {
+          "nome": "Centros de diagnóstico",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Clínicas de fertilidade",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Clínicas de saúde mental",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Farmácias",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Óticas",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Centros auditivos",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Medicina dentária estética",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Centros de reabilitação",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Massagistas",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Terapeutas",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Acupuntura",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Medicina tradicional chinesa",
+          "prioridade_comercial": "A_VALIDAR"
+        }
+      ]
+    },
+    {
+      "grupo": "Estética e Beleza",
+      "nichos": [
+        {
+          "nome": "Clínicas de estética",
+          "prioridade_comercial": "ALTA"
+        },
+        {
+          "nome": "Centros de estética",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Cabeleireiros",
+          "prioridade_comercial": "MEDIA"
+        },
+        {
+          "nome": "Barbearias",
+          "prioridade_comercial": "MEDIA"
+        },
+        {
+          "nome": "Salões de beleza",
+          "prioridade_comercial": "MEDIA"
+        },
+        {
+          "nome": "Manicure e pedicure",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Nail studios",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Extensão de pestanas",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Design de sobrancelhas",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Depilação a laser",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Maquilhadores",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Spas",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Centros de bem-estar",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Massagens",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Tratamentos faciais",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Micropigmentação",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Tatuadores",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Piercing studios",
+          "prioridade_comercial": "A_VALIDAR"
+        }
+      ]
+    },
+    {
+      "grupo": "Serviços Profissionais",
+      "nichos": [
+        {
+          "nome": "Advogados",
+          "prioridade_comercial": "ALTA"
+        },
+        {
+          "nome": "Solicitadores",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Notários",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Contabilistas",
+          "prioridade_comercial": "ALTA"
+        },
+        {
+          "nome": "Gabinetes de contabilidade",
+          "prioridade_comercial": "ALTA"
+        },
+        {
+          "nome": "Consultores financeiros",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Mediadores de seguros",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Empresas de seguros",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Consultores empresariais",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Consultores de recursos humanos",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Empresas de recrutamento",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Arquitetos",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Engenheiros",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Topógrafos",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Avaliadores imobiliários",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Empresas de certificação energética",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Tradutores",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Agências de marketing",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Designers gráficos",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Fotógrafos profissionais",
+          "prioridade_comercial": "MEDIA"
+        },
+        {
+          "nome": "Videógrafos",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Agências de comunicação",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Informática e suporte técnico",
+          "prioridade_comercial": "A_VALIDAR"
+        }
+      ]
+    },
+    {
+      "grupo": "Imobiliário",
+      "nichos": [
+        {
+          "nome": "Imobiliárias",
+          "prioridade_comercial": "ALTA"
+        },
+        {
+          "nome": "Mediadores imobiliários",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Consultores imobiliários",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Administração de condomínios",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Gestão de propriedades",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Alojamento local",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Empresas de arrendamento",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Construção e promoção imobiliária",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Home staging",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Fotografia imobiliária",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Limpeza de imóveis",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Avaliação imobiliária",
+          "prioridade_comercial": "A_VALIDAR"
+        }
+      ]
+    },
+    {
+      "grupo": "Construção e Casa",
+      "nichos": [
+        {
+          "nome": "Empresas de construção",
+          "prioridade_comercial": "ALTA"
+        },
+        {
+          "nome": "Remodelações",
+          "prioridade_comercial": "ALTA"
+        },
+        {
+          "nome": "Pintores",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Eletricistas",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Canalizadores",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Carpinteiros",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Serralheiros",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Empresas de alumínios",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Janelas e portas",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Cozinhas por medida",
+          "prioridade_comercial": "ALTA"
+        },
+        {
+          "nome": "Mobiliário por medida",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Casas de banho",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Pavimentos",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Telhados",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Isolamentos",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Impermeabilizações",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Jardinagem",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Paisagismo",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Piscinas",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Limpeza doméstica",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Limpeza industrial",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Desentupimentos",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Controlo de pragas",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Sistemas de segurança",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Alarmes",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Videovigilância",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Domótica",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Ar condicionado",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Climatização",
+          "prioridade_comercial": "ALTA"
+        },
+        {
+          "nome": "Bombas de calor",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Painéis solares",
+          "prioridade_comercial": "ALTA"
+        },
+        {
+          "nome": "Energias renováveis",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Certificação energética",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Mudanças e transportes",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Decoração de interiores",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Lojas de mobiliário",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Lojas de materiais de construção",
+          "prioridade_comercial": "A_VALIDAR"
+        }
+      ]
+    },
+    {
+      "grupo": "Automóvel e Mobilidade",
+      "nichos": [
+        {
+          "nome": "Oficinas automóveis",
+          "prioridade_comercial": "ALTA"
+        },
+        {
+          "nome": "Mecânicos",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Eletricistas automóveis",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Pneus",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Centros de inspeção",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Lavagem automóvel",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Detailing automóvel",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Stands automóveis",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Rent-a-car",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Reboques",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Reparação de motas",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Lojas de peças automóveis",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Escolas de condução",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Táxis",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Transfers",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Transportes privados",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Reparação de bicicletas",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Lojas de bicicletas",
+          "prioridade_comercial": "A_VALIDAR"
+        }
+      ]
+    },
+    {
+      "grupo": "Restauração e Hotelaria",
+      "nichos": [
+        {
+          "nome": "Restaurantes",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Restaurantes premium",
+          "prioridade_comercial": "ALTA"
+        },
+        {
+          "nome": "Cafés",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Pastelarias",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Padarias",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Bares",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Cocktail bars",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Discotecas",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Casas de petiscos",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Pizzarias",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Hamburguerias",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Sushi",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Take-away",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Catering",
+          "prioridade_comercial": "MEDIA"
+        },
+        {
+          "nome": "Food trucks",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Quintas para eventos",
+          "prioridade_comercial": "ALTA"
+        },
+        {
+          "nome": "Hotéis",
+          "prioridade_comercial": "ALTA"
+        },
+        {
+          "nome": "Hostels",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Pensões",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Turismo rural",
+          "prioridade_comercial": "ALTA"
+        },
+        {
+          "nome": "Alojamento local",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Parques de campismo",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Agências de viagens",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Operadores turísticos",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Experiências locais",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Enoturismo",
+          "prioridade_comercial": "A_VALIDAR"
+        }
+      ]
+    },
+    {
+      "grupo": "Fitness e Desporto",
+      "nichos": [
+        {
+          "nome": "Ginásios",
+          "prioridade_comercial": "ALTA"
+        },
+        {
+          "nome": "Personal trainers",
+          "prioridade_comercial": "MEDIA"
+        },
+        {
+          "nome": "Estúdios de treino",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "CrossFit",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Pilates",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Yoga",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Dança",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Artes marciais",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Escolas de futebol",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Clubes desportivos",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Campos de padel",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Campos de ténis",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Piscinas",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Centros equestres",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Lojas de desporto",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Nutrição desportiva",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Fisioterapia desportiva",
+          "prioridade_comercial": "A_VALIDAR"
+        }
+      ]
+    },
+    {
+      "grupo": "Educação e Formação",
+      "nichos": [
+        {
+          "nome": "Centros de estudos",
+          "prioridade_comercial": "MEDIA"
+        },
+        {
+          "nome": "Explicadores",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Escolas de línguas",
+          "prioridade_comercial": "MEDIA"
+        },
+        {
+          "nome": "Escolas de música",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Escolas de dança",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Creches",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Jardins de infância",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Colégios",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Formação profissional",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Centros de formação",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Cursos técnicos",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Escolas de condução",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Tutores",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Academias",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Formação empresarial",
+          "prioridade_comercial": "A_VALIDAR"
+        }
+      ]
+    },
+    {
+      "grupo": "Animais",
+      "nichos": [
+        {
+          "nome": "Clínicas veterinárias",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Veterinários",
+          "prioridade_comercial": "MEDIA"
+        },
+        {
+          "nome": "Pet shops",
+          "prioridade_comercial": "MEDIA"
+        },
+        {
+          "nome": "Grooming",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Hotéis para animais",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Dog walking",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Treino de cães",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Creches caninas",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Associações animais",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Criadores registados",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Serviços funerários para animais",
+          "prioridade_comercial": "A_VALIDAR"
+        }
+      ]
+    },
+    {
+      "grupo": "Eventos e Casamentos",
+      "nichos": [
+        {
+          "nome": "Quintas para casamentos",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Espaços para eventos",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Wedding planners",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Organizadores de eventos",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Catering",
+          "prioridade_comercial": "MEDIA"
+        },
+        {
+          "nome": "Fotógrafos de casamento",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Videógrafos",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "DJs",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Bandas",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Animação infantil",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Aluguer de equipamento",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Decoração de eventos",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Floristas",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Vestidos de noiva",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Fatos para cerimónia",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Convites personalizados",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Bolos de casamento",
+          "prioridade_comercial": "A_VALIDAR"
+        }
+      ]
+    },
+    {
+      "grupo": "Comércio Local",
+      "nichos": [
+        {
+          "nome": "Lojas de roupa",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Lojas de calçado",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Joalharias",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Ourivesarias",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Relojoarias",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Papelarias",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Livrarias",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Floristas",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Lojas de decoração",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Lojas de mobiliário",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Lojas de eletrodomésticos",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Lojas de informática",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Lojas de telemóveis",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Reparação de telemóveis",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Supermercados locais",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Mercearias",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Talhos",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Peixarias",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Frutarias",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Garrafeiras",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Produtos regionais",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Artesanato",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Lojas de presentes",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Lavandarias",
+          "prioridade_comercial": "MEDIA"
+        },
+        {
+          "nome": "Costureiras",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Alfaiates",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Sapateiros",
+          "prioridade_comercial": "A_VALIDAR"
+        }
+      ]
+    },
+    {
+      "grupo": "Serviços Locais",
+      "nichos": [
+        {
+          "nome": "Empresas de limpeza",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Lavandarias",
+          "prioridade_comercial": "MEDIA"
+        },
+        {
+          "nome": "Engomadorias",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Reparação de eletrodomésticos",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Reparação de computadores",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Reparação de telemóveis",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Chaveiros",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Funerárias",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Segurança privada",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Empresas de transporte",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Estafetas",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Mudanças",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Armazéns",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Self-storage",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Impressão e publicidade",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Gráficas",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Brindes personalizados",
+          "prioridade_comercial": "A_VALIDAR"
+        }
+      ]
+    },
+    {
+      "grupo": "Serviços B2B e Indústria",
+      "nichos": [
+        {
+          "nome": "Empresas industriais",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Metalomecânica",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Moldes",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Maquinação",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Logística",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Armazenamento",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Distribuição",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Embalagens",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Manutenção industrial",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Automação industrial",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Segurança no trabalho",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Higiene e segurança",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Formação empresarial",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Consultoria de qualidade",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Certificações",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Software empresarial",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Serviços informáticos",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Telecomunicações empresariais",
+          "prioridade_comercial": "A_VALIDAR"
+        },
+        {
+          "nome": "Energia empresarial",
+          "prioridade_comercial": "A_VALIDAR"
+        }
+      ]
+    }
+  ]
+}

@@ -21,7 +21,7 @@ nunca descartar automaticamente por não terem site.**
    - **Se `--sem-site` foi pedido explicitamente**: descarta candidatos com site próprio ativo — o utilizador só quer SEM_SITE nesta ronda.
    - Site próprio ativo → abrir numa nova aba e avaliar pelos critérios de "site fraco" abaixo para decidir entre `SITE_FRACO`, `SITE_RAZOAVEL` ou `SITE_BOM`.
 3. Parar ao atingir a meta de leads qualificados (config, padrão 10) ou após avaliar 25 estabelecimentos.
-4. Saltar estabelecimentos que já estão em `leads.md`/`prospector.db` (avaliados em procuras anteriores) — classifica como `DUPLICADO` se reaparecerem.
+4. **Antes de gravar cada candidato, verificar sempre por `dedup.py` (skill `deduplicacao-leads`)** — nunca confiar só na memória de resultados já vistos nesta sessão nem em "parece que já vi este". Ver a skill `deduplicacao-leads` para o comando exato e o que fazer com cada resultado (`NOVO` grava; `DUPLICADO_EXATO` atualiza o lead existente sem criar um novo; `DUPLICADO_PROVAVEL`/`NECESSITA_REVISAO` fica em espera para revisão humana, não se grava).
 
 ## Classificação (`opportunity_type` — escolher exatamente um)
 
@@ -58,9 +58,20 @@ O motivo anotado deve ser objetivo e verificável — vai ser citado na proposta
 
 ## Recolha por lead
 
-Nome, nicho, cidade, `opportunity_type`, nota, nº de avaliações, atualidade das avaliações,
-telefone, WhatsApp, e-mail, URL do site atual (se existir), redes sociais, motivo objetivo
+Nome, nicho, cidade, `concelho`, `distrito` (terminologia portuguesa — nunca "estado"),
+`morada` (endereço completo tal como aparece no perfil do Maps — alimenta a regra
+6 da deduplicação, nome+morada), `google_place_id` (do URL/dados do perfil do Maps —
+o identificador mais forte para deduplicação, recolhe sempre que disponível),
+`opportunity_type`, nota, nº de avaliações, atualidade das avaliações, telefone,
+WhatsApp, e-mail, URL do site atual (se existir), redes sociais, motivo objetivo
 (porque é `SEM_SITE`/`SITE_FRACO`/etc.), `public_sources`, `data_confidence`.
+
+Quando `concelho` não for óbvio a partir do endereço, confirma-o (não presumas que
+`cidade` e `concelho` são sempre iguais — ex.: uma localidade pode pertencer a um
+concelho com nome diferente). Se o negócio estiver fora das localidades já
+conhecidas (corredor Tomar-Coimbra + zona alargada), regista o nome tal como
+aparece — é acrescentado automaticamente ao catálogo de localidades, não é preciso
+pedir autorização nem alterar código.
 
 **WHATSAPP: recolhe SEMPRE, separado do telefone.** Fontes, por ordem: botão/link de WhatsApp no site do lead (procura `wa.me/`, `api.whatsapp.com` ou ícone de WhatsApp — extrai o número do link); número de telemóvel do perfil do Maps. Regista no formato internacional `351 + número` (ex.: `351912345678`), pronto para `wa.me`. O WhatsApp alimenta os botões do dashboard e é o principal canal de abordagem para leads `SEM_SITE` (estratégia padrão é `CALL_FIRST`, não e-mail).
 

@@ -11,6 +11,8 @@ Plugin para Claude (Cowork / Claude Code) que corre o ciclo completo de prospeç
 5. `/proposta` — escreve o e-mail de proposta (rapport real, sem preço) e cria o rascunho no teu Gmail.
 6. `/setup` — configura tudo uma única vez (assinatura, nichos, ligação à Hostinger).
 
+O dashboard local tem filtros por nicho/concelho (com o corredor Tomar–Coimbra em destaque), deduplicação automática de leads, e um botão "Gerar site"/"Redesenhar site" no Kanban — que cria um pedido e mostra o comando exato para correres tu mesmo no Claude Code (o dashboard nunca corre nada sozinho). A página Sites reúne o editor, o comparador, a auditoria e a validação de responsividade Desktop/Tablet/Mobile antes de qualquer proposta ser preparada.
+
 ## Como instalar
 
 No Claude Code:

@@ -23,6 +23,11 @@ id_ed25519.pub
 prospector-config.json
 **/prospector-config.json
 
+# --- Catálogos locais de nicho/localidade (Fase 1) — descobertas automáticas do
+#     scraping; o catálogo curado e versionado fica em *-catalogo.json ---
+**/nichos-catalogo.local.json
+**/localidades-catalogo.local.json
+
 # --- Dados de leads e clientes gerados localmente ---
 prospector.db
 *.db

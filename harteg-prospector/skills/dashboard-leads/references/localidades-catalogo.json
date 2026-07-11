@@ -1,0 +1,32 @@
+{
+  "versao": 1,
+  "corredor_prioritario": [
+    "Tomar",
+    "Ferreira do Zêzere",
+    "Alvaiázere",
+    "Ansião",
+    "Pombal",
+    "Soure",
+    "Condeixa-a-Nova",
+    "Coimbra"
+  ],
+  "zona_alargada": [
+    "Ourém",
+    "Fátima",
+    "Batalha",
+    "Leiria",
+    "Penela",
+    "Miranda do Corvo",
+    "Lousã",
+    "Montemor-o-Velho",
+    "Figueira da Foz",
+    "Cantanhede",
+    "Mealhada"
+  ],
+  "distritos_relevantes": [
+    "Santarém",
+    "Leiria",
+    "Coimbra",
+    "Aveiro"
+  ]
+}
