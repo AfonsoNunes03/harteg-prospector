@@ -43,7 +43,9 @@ Guarda tudo em `prospector-config.json` na pasta ligada, neste formato:
   "assinatura": { "nome": "", "apresentacao": "", "whatsapp": "" },
   "prospecao": { "nichos": ["nutricionistas", "psicologos", "advogados", "psicologos-clinicos"], "cidade": "", "leadsPorBusca": 10 },
   "envio": { "modo": "rascunho" },
-  "hostinger": { "usuario": "", "dominio": "", "servidor": "", "senha": "", "pastaBase": "clientes" }
+  "hostinger": { "usuario": "", "dominio": "", "servidor": "", "senha": "", "pastaBase": "clientes" },
+  "rondas": { "limiteDemos": 5, "limiteConceitos": 10, "periodicidadeDiasReferencia": 2 },
+  "rgpd": { "retencaoDias": 365 }
 }
 ```
 

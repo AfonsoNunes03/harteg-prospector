@@ -1,30 +1,51 @@
 ---
-description: Procura no Google Maps negócios bem avaliados com sites fracos e gera a lista de leads
-argument-hint: "[nicho] [cidade] — opcional, usa os padrões do config"
+description: Procura no Google Maps negócios sem website ou com website fraco e gera a lista de leads, com classificação e score
+argument-hint: "[nicho] [cidade] [--todos|--sem-site|--site-fraco] — padrão: --todos"
 ---
 
-Prospeta leads qualificados seguindo a skill `prospeccao-maps`.
+Prospeta leads seguindo a skill `prospeccao-maps` (que também define a classificação de
+cada negócio) e pontua-os pela skill `scoring-oportunidade`.
 
 ## Preparação
 
 1. Lê `prospector-config.json` na pasta ligada. Se não existir, orienta a correr `/setup` primeiro.
 2. Determina nicho e cidade: usa os argumentos `$ARGUMENTS` se indicados; senão, pergunta ao utilizador qual dos nichos padrão do config usar (e confirma a cidade). O utilizador pode SEMPRE trocar nicho e cidade na hora — nunca fiques preso aos padrões.
-3. Lê `leads.md` na pasta ligada (se existir) para saber quais profissionais já foram avaliados — estes devem ser EXCLUÍDOS da nova procura.
+3. Determina o modo a partir das flags em `$ARGUMENTS`:
+   - **`--todos`** (padrão — usa este modo se nenhuma flag for indicada): avalia negócios sem website E com website fraco.
+   - **`--sem-site`**: avalia só negócios sem presença web própria (`opportunity_type = SEM_SITE`).
+   - **`--site-fraco`**: avalia só negócios com site próprio ativo mas fraco (`opportunity_type = SITE_FRACO`).
+4. Lê `leads.md`/`prospector.db` na pasta ligada (se existirem) para saber quais negócios já foram avaliados — estes devem ser EXCLUÍDOS da nova procura (classificar como `DUPLICADO` se reaparecerem).
 
 ## Execução
 
-Usa as ferramentas do Claude in Chrome (carrega via ToolSearch se necessário) para abrir o Google Maps e executar o fluxo completo descrito na skill `prospeccao-maps`:
+Usa as ferramentas do Claude in Chrome (carrega via ToolSearch se necessário) para abrir o Google Maps e executar o fluxo completo descrito na skill `prospeccao-maps`, adaptado ao modo escolhido:
 
-- Procurar "[nicho] em [cidade]"
-- Avaliar até 25 estabelecimentos ou até atingir o número de leads qualificados do config (padrão 10), o que vier primeiro
-- Critério de ouro: nota alta (≥ 4.7) + muitas avaliações (≥ 40) + site ATIVO mas fraco + e-mail público. Os três eliminatórios: sem site (ou site fora do ar/diretório de terceiros) → passa à frente; site bom → passa à frente; sem e-mail → passa à frente. Regista sempre os descartados com o motivo e continua a procurar até bater a meta
-- Para cada candidato, abre o site numa nova aba e avalia a qualidade seguindo os critérios da skill
-- Recolhe: nome, nota, nº de avaliações, telefone, **WhatsApp em formato 351número** (link wa.me no site ou telemóvel do perfil do Maps — ver skill), e-mail, URL do site e o motivo objetivo pelo qual o site é fraco
+- Procurar "[nicho] em [cidade]".
+- Avaliar até 25 estabelecimentos ou até atingir o número de leads qualificados do config (padrão 10), o que vier primeiro.
+- **Negócios sem website NUNCA são descartados automaticamente** (isto muda o comportamento anterior do plugin) — classifica-os como `SEM_SITE` e continua a avaliação normalmente, salvo se o modo for `--site-fraco`.
+- Para cada candidato, classifica exatamente um `opportunity_type` seguindo a secção "Classificação" da skill `prospeccao-maps`: `SEM_SITE`, `SITE_FRACO`, `SITE_RAZOAVEL`, `SITE_BOM`, `INATIVO`, `DADOS_INSUFICIENTES`, `DIRETORIO_TERCEIROS` ou `DUPLICADO`.
+- Antes de qualificar, confirma o que for possível (regista o que NÃO foi possível confirmar em vez de inventar): negócio ativo, atividade pública nos últimos 3 anos, nota, nº e atualidade das avaliações, telefone, e-mail, WhatsApp (formato `351número`), localização, redes sociais, imagens utilizáveis, identidade visual, serviços verificáveis, e se há sinais de duplicação com um lead já avaliado.
+- Regista as fontes de cada facto (`public_sources`, ex.: `["google-maps-perfil", "site-oficial", "instagram"]`) e o nível de confiança global (`data_confidence`: ALTA se 2+ fontes concordantes, MEDIA se 1 fonte fiável, BAIXA se inferido/parcial).
+- **Nunca inventar dados ausentes** — campo sem confirmação fica `null`, não um palpite.
 
-## Saída — Google Sheets + dashboard + cópia local
+## Scoring (obrigatório, por cada lead qualificado — não descartado)
 
-1. **Google Sheets**: guarda os leads numa FOLHA DE CÁLCULO DO GOOGLE via conector do Google Drive — `create_file` com `contentMimeType: text/csv` e o CSV como `textContent` (a conversão automática cria uma folha nativa do Sheets). Título: `Leads Prospector — [nicho] [cidade]`. Colunas: #, Nome, Nota, Avaliações, E-mail, Telefone, Site atual, Motivo, Situação (Qualificado/Descartado + motivo), Estado, URL nova. Inclui TODOS os avaliados (qualificados E descartados), ordenados por potencial (melhor nota + pior site primeiro). Devolve o link da folha ao utilizador.
-2. **Cópia local**: mantém `leads.md` na pasta ligada como cópia de trabalho (o conector do Drive não edita células — os estados `novo → redesenhado → publicado → proposta enviada` são atualizados no leads.md local, e a folha do Google é regenerada com os dados acumulados no final de cada comando que muda o estado). Em rondas novas, soma os leads novos aos antigos numa única folha, nunca dupliques um cliente já avaliado.
-3. **Dashboard**: cria/atualiza `dashboard.html` na raiz da pasta ligada seguindo a skill `dashboard-leads` (template + merge do JSON incorporado) — leads novos entram com `status: novo`, descartados com `status: descartado`.
+Depois de recolher os sinais de um lead, calcula o score chamando a skill `scoring-oportunidade`:
 
-A entrega final DEVE incluir a confirmação explícita "Dashboard atualizado: [N] leads" (criando o dashboard pela skill `dashboard-leads` se a pasta não tiver um — obrigatório, nunca saltes este passo). Mostra a tabela ao utilizador com o link da folha e do `dashboard.html`, e sugere o próximo passo: `/redesenhar` para os 5+ melhores leads.
+```bash
+python3 "[caminho da skill scoring-oportunidade]/references/scoring.py" '{"opportunity_type": "...", "nota": ..., ...}'
+```
+
+Guarda o resultado (`opportunity_score`, `score_breakdown`, `outreach_strategy`,
+`outreach_strategy_reason`, `qualification_reason`/`discard_reason`, `human_review_required`)
+junto com os restantes campos do lead. O score e a estratégia são uma **recomendação** —
+nunca autorizam produção de site (isso é sempre do portão de produção, noutro comando).
+
+## Saída — base de dados + Google Sheets + dashboard + cópia local
+
+1. **Base de dados**: upsert em `prospector.db` (skill `dashboard-leads`) com todos os campos recolhidos e calculados: `opportunity_type`, `has_website`, `current_website_url`, `public_sources`, `social_profiles`, `recent_activity`, `data_confidence`, `source_count`, `verified_at` (agora), `opportunity_score`, `score_breakdown`, `qualification_reason`, `discard_reason`, `outreach_strategy`, `outreach_strategy_reason`, `human_review_required`. Estado inicial: `novo` para qualificados, `descartado` para os eliminados (`DUPLICADO`, `SITE_BOM`, ou dados insuficientes mesmo após tentativa de confirmação).
+2. **Google Sheets**: guarda os leads numa FOLHA DE CÁLCULO DO GOOGLE via conector do Google Drive — `create_file` com `contentMimeType: text/csv` e o CSV como `textContent`. Título: `Leads Prospector — [nicho] [cidade]`. Colunas: #, Nome, Tipo, Nota, Avaliações, E-mail, Telefone, Site atual, Score, Estratégia, Motivo, Situação, Estado, URL nova. Inclui TODOS os avaliados (qualificados E descartados), ordenados por score decrescente. Devolve o link da folha ao utilizador.
+3. **Cópia local**: mantém `leads.md` na pasta ligada como cópia de trabalho, com as mesmas colunas. Em rondas novas, soma os leads novos aos antigos numa única folha, nunca dupliques um negócio já avaliado (classifica como `DUPLICADO` e descarta).
+4. **Dashboard**: cria/atualiza `dashboard.html` na raiz da pasta ligada seguindo a skill `dashboard-leads`.
+
+A entrega final DEVE incluir a confirmação explícita "Dashboard atualizado: [N] leads" (criando o dashboard pela skill `dashboard-leads` se a pasta não tiver um — obrigatório, nunca saltes este passo). Mostra a tabela ao utilizador (nome, tipo, score, estratégia recomendada) com o link da folha e do `dashboard.html`, e sugere o próximo passo: `/selecionar-ronda` para montar a próxima ronda comercial.

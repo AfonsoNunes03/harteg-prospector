@@ -1,0 +1,32 @@
+---
+description: Audita um site criado/redesenhado — SEO, AEO, GEO, performance, acessibilidade, factualidade e segurança
+argument-hint: "[cliente]"
+---
+
+Audita a página do cliente seguindo as skills `seo-aeo-geo` e `redesign-premium`.
+
+## Passos
+
+1. Identifica o cliente por `$ARGUMENTS` e lê `sites/[slug]/[slug].html` (e `entidade.md`, se existir).
+2. Avalia e atribui, cada um de 0 a 100, com justificação curta:
+   - `seo_score` — checklist SEO da skill `seo-aeo-geo`.
+   - `aeo_score` — checklist AEO da skill `seo-aeo-geo`.
+   - `geo_score` — checklist GEO da skill `seo-aeo-geo` + completude da ficha de entidade.
+   - `performance_score` — ficheiro único, sem bibliotecas pesadas, imagens otimizadas, poucas fontes.
+   - `accessibility_score` — contraste, `alt`, labels, hierarquia de headings.
+3. Avalia factualidade e segurança (booleanos que determinam o `audit_status`):
+   - `factual_review_status`: procura qualquer facto que pareça inventado (serviço/preço/testemunho/prémio/credencial não confirmado na base de dados) e qualquer placeholder apresentado como facto real.
+   - `schema_status`: o `Schema.org` usado corresponde só a dados confirmados (nunca `AggregateRating`/testemunhos fabricados).
+   - `security_status`: nenhum segredo (chaves, tokens, credenciais) no HTML/JS do frontend; formulário (se existir) não está avariado; a página não está acidentalmente indexável se for uma demo/rascunho.
+4. Determina `audit_status`:
+   - **`BLOQUEADO`** se houver qualquer um destes: informação inventada, schema falso, testemunhos/avaliações falsas, credenciais não confirmadas, placeholders apresentados como factos, incoerências factuais, conteúdo duplicado em massa entre clientes, segredos no frontend, formulário avariado, demo indexável, ou problema legal grave (ex.: claim de resultado clínico não sustentado).
+   - **`AVISO`** se houver problemas menores (ex.: meta description em falta, imagem sem `alt`, score de performance médio) sem risco factual/legal.
+   - **`PASSOU`** se tudo o resto estiver dentro dos critérios.
+
+## Saída
+
+Tabela com os 5 scores + `audit_status` + lista de problemas encontrados (um por linha,
+com o que corrigir). Se `BLOQUEADO`, é explícito que `/publicar` não deve avançar até
+corrigir. Atualiza `prospector.db`: `seo_score`, `aeo_score`, `geo_score`, `audit_status`,
+`factual_review_status`, e `status = 'auditoria'` (pipeline) enquanto o site ainda não
+tiver sido publicado — `/publicar` continua a mover para `status = 'publicado'` como hoje.
